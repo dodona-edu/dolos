@@ -3,26 +3,21 @@
  */
 export interface MetadataRow {
   property: string;
-  value?: string;
-  type?: string;
+  value: string;
 }
 
-/**
- * A metadata value, cast to the type in its `type` column.
- */
-export type MetadataValue = string | number | boolean | null;
-
-/**
- * A metadata row with its value cast to its type.
- */
-export interface MetaRowType {
-  type?: string;
-  value?: MetadataValue;
-}
-
-/**
- * The report metadata, by property name.
- */
 export interface Metadata {
-  [property: string]: MetadataValue | undefined;
+  reportName: string;
+  createdAt: string;
+  language: string;
+  kgramLength: number;
+  kgramsInWindow: number;
+  minLengthMatch: number;
+  includeComments: boolean;
+  includeFragments: boolean;
+  includeAnalysisData: boolean;
+  maxFingerprintFileCount: number | null;
+  sortBy: string;
+  fragmentSortBy: string;
+  template: string[];
 }
