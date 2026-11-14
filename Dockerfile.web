@@ -21,7 +21,7 @@ FROM node:26.12.0-alpine3.24 AS build
 WORKDIR /repo
 
 # Install the dependencies in their own layer, so a source change does not install them again.
-COPY package.json package-lock.json tsconfig.global.json ./
+COPY package.json package-lock.json ./
 COPY cli/package.json cli/
 COPY core/package.json core/
 COPY lib/package.json lib/
@@ -31,11 +31,9 @@ COPY --from=wasm /engine/core-wasm/pkg engine/core-wasm/pkg
 RUN --mount=type=cache,target=/root/.npm \
     npm ci --ignore-scripts --no-audit --no-fund
 
-COPY core/ core/
 COPY web/ web/
 # The API URL is a placeholder. The container fills it in when it starts.
-RUN npm run build --workspace core \
-    && VITE_MODE=server VITE_API_URL=__DOLOS_API_URL__ npm run build --workspace web
+RUN VITE_MODE=server VITE_API_URL=__DOLOS_API_URL__ npm run build --workspace web
 
 
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
