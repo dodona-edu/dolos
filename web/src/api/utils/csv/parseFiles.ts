@@ -98,7 +98,6 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
       path: row.path,
       content: row.content,
       analysisData,
-      amountOfKgrams: analysisData?.fingerprints.length ?? 0,
       extra,
     } as File;
 
