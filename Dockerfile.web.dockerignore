@@ -2,9 +2,8 @@
 *
 !package.json
 !package-lock.json
-!tsconfig.global.json
 !cli/package.json
-!core/
+!core/package.json
 !lib/package.json
 !parsers/package.json
 !web/
