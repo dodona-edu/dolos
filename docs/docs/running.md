@@ -127,13 +127,18 @@ The report should look like [this](https://dolos.ugent.be/demo/sample/).
 
 ## Serving generated reports
 
-Running Dolos with `-f web` or `-f csv` creates a new directory in the current working directory containing the analysis report in CSV-format.
+Running Dolos with `-f web` or `-f csv` writes the analysis report as CSV files to a new directory,
+named `dolos-report-<timestamp>-<name>` in the current working directory unless you choose another directory with `-o`.
 
-You can manually launch an interactive web app to explore to these analysis results,
-without having to re-analyze the source files, by running the following command:
+You can explore these results again in the interactive web app, without analyzing the source files again:
 
 ```shell
-dolos serve dolos-report-20210831T141228596Z/
+dolos serve dolos-report-20261130T091943248Z-simple-dataset/
 ```
 
-This will open the same web app as if you launched Dolos with the `-f web` option.
+This opens the same web app as the `-f web` option, at <http://localhost:3000> by default.
+Use `-p` and `-H` to choose another port and host, and `--no-open` to keep Dolos from opening your browser.
+
+The web app needs the analysis data of the report to compare two files side by side.
+`-f web` always includes this data, but `-f csv` only includes it with `--include-analysis-data`.
+A report without it still opens, but its pair view cannot compare the two files.

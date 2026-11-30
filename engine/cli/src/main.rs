@@ -34,6 +34,10 @@ fn run(command: Command) -> anyhow::Result<()> {
             let report = Dolos::new(files, dolos_args.try_into()?)?.build_report();
             views::show(output_args, &report)?;
         }
+        Command::Serve { report_dir, server_args } => {
+            views::require_web_frontend()?;
+            views::serve_report(report_dir, &server_args.into())?;
+        }
     }
     Ok(())
 }
