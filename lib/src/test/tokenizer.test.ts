@@ -6,7 +6,7 @@ import { readPath } from "../lib/reader.js";
 const languageFiles = {
   "bash": "../samples/bash/caesar.sh",
   "c": "../samples/c/caesar.c",
-  "c-sharp": "../samples/c-sharp/Caesar.cs",
+  "c-sharp": "../samples/csharp/Caesar.cs",
   "char": "../samples/char/caesar.txt",
   "cpp": "../samples/cpp/caesar.cpp",
   "elm": "../samples/elm/Caesar.elm",
