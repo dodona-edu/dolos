@@ -79,7 +79,10 @@ impl<'task> ScopedTask<'task> for BuildReport {
     type JsValue = Report<'task>;
 
     fn compute(&mut self) -> Result<ReportData> {
-        let dolos = self.0.take().expect("napi runs compute once");
+        let dolos = self
+            .0
+            .take()
+            .ok_or_else(|| napi::Error::from_reason("the report task ran twice"))?;
         Ok(ReportData::from(dolos.build_report()))
     }
 
