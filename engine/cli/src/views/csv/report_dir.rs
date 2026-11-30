@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 const REPORT_FILES: [&str; 3] = ["metadata.csv", "files.csv", "pairs.csv"];
 
 /// A directory that holds the files of one report.
+#[derive(Debug)]
 pub struct ReportDirectory {
     path: PathBuf,
 }
@@ -84,9 +85,7 @@ mod tests {
         std::fs::write(dir.path().join("metadata.csv"), "").unwrap();
         std::fs::write(dir.path().join("files.csv"), "").unwrap();
 
-        let error = ReportDirectory::open(dir.path().to_path_buf())
-            .err()
-            .unwrap();
+        let error = ReportDirectory::open(dir.path().to_path_buf()).unwrap_err();
         assert!(
             error.to_string().contains("pairs.csv is missing"),
             "{error}"
