@@ -1,8 +1,7 @@
 //! JavaScript copies of the configuration and report types of `dolos-lib`,
 //! with the conversions from and to the Rust types.
 //!
-//! napi-rs copies the doc comments into `index.d.ts`. They are written for
-//! the TypeScript reader.
+//! napi-rs copies the doc comments into `index.d.ts`.
 
 use napi::JsDate;
 use napi::bindgen_prelude::{Env, Result, ToNapiValue, Unknown};
@@ -405,8 +404,8 @@ impl From<dolos::Point> for Point {
     }
 }
 
-/// A [`dolos::Report`] without `Rc`, so it can leave the thread pool. The
-/// pairs refer to their files by index.
+/// The data of a [`dolos::Report`] without `Rc`. The pairs refer to their
+/// files by index.
 pub struct ReportData {
     metadata: dolos::Metadata,
     files: Vec<File>,
