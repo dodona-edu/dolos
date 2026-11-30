@@ -226,6 +226,13 @@ pub struct OutputArgs {
     )]
     pub output_destination: Option<PathBuf>,
 
+    #[command(flatten)]
+    pub server: ServerArgs,
+}
+
+/// Options of the web server for web output and `dolos serve`.
+#[derive(Args, Debug)]
+pub struct ServerArgs {
     #[arg(
         short = 'p',
         long,
@@ -243,10 +250,7 @@ pub struct OutputArgs {
     )]
     pub host: String,
 
-    #[arg(
-        long,
-        long_help = "Do not open the web page in your browser for web output."
-    )]
+    #[arg(long, long_help = "Do not open the web page in your browser.")]
     pub no_open: bool,
 }
 
@@ -275,6 +279,14 @@ pub enum Command {
         #[clap(flatten)]
         output_args: OutputArgs,
     },
+    /// Serve the web frontend with a report that an earlier run wrote as CSV files.
+    Serve {
+        /// The report directory, with metadata.csv, files.csv and pairs.csv.
+        report_dir: PathBuf,
+
+        #[clap(flatten)]
+        server_args: ServerArgs,
+    },
 }
 
 #[cfg(test)]
@@ -291,16 +303,18 @@ mod tests {
 
     /// The `DolosConfig` of the parsed options. Panics if clap rejects them.
     fn config(extra: &[&str]) -> std::io::Result<DolosConfig> {
-        match parse(extra).unwrap().command {
-            Command::Run { dolos_args, .. } => dolos_args.try_into(),
-        }
+        let Command::Run { dolos_args, .. } = parse(extra).unwrap().command else {
+            panic!("expected the run command");
+        };
+        dolos_args.try_into()
     }
 
     /// The `OutputArgs` of the parsed options. Panics if clap rejects them.
     fn output(extra: &[&str]) -> OutputArgs {
-        match parse(extra).unwrap().command {
-            Command::Run { output_args, .. } => output_args,
-        }
+        let Command::Run { output_args, .. } = parse(extra).unwrap().command else {
+            panic!("expected the run command");
+        };
+        output_args
     }
 
     #[test]
@@ -362,9 +376,9 @@ mod tests {
     fn run_without_output_options_uses_the_defaults() {
         let args = output(&[]);
         assert_eq!(args.output_format, OutputFormat::Terminal);
-        assert_eq!(args.port, 3000);
-        assert_eq!(args.host, "localhost");
-        assert!(!args.no_open);
+        assert_eq!(args.server.port, 3000);
+        assert_eq!(args.server.host, "localhost");
+        assert!(!args.server.no_open);
     }
 
     #[test]
@@ -378,9 +392,29 @@ mod tests {
         ]);
 
         assert_eq!(args.output_format, OutputFormat::Web);
-        assert_eq!(args.port, 8080);
-        assert_eq!(args.host, "0.0.0.0");
-        assert!(args.no_open);
+        assert_eq!(args.server.port, 8080);
+        assert_eq!(args.server.host, "0.0.0.0");
+        assert!(args.server.no_open);
+    }
+
+    #[test]
+    fn serve_options_set_the_report_dir_and_the_server_args() {
+        #[rustfmt::skip]
+        let opts = Opts::try_parse_from([
+            "dolos", "serve", "report",
+            "-p", "8080",
+            "-H", "0.0.0.0",
+            "--no-open",
+        ])
+        .unwrap();
+
+        let Command::Serve { report_dir, server_args } = opts.command else {
+            panic!("expected the serve command");
+        };
+        assert_eq!(report_dir, PathBuf::from("report"));
+        assert_eq!(server_args.port, 8080);
+        assert_eq!(server_args.host, "0.0.0.0");
+        assert!(server_args.no_open);
     }
 
     #[rstest]

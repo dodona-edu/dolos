@@ -18,7 +18,7 @@ pub fn show(args: OutputArgs, report: &Report) -> Result<()> {
         OutputFormat::Csv => CsvView::new(args.output_destination).show(report),
         OutputFormat::Terminal | OutputFormat::Console => TerminalView.show(report),
         OutputFormat::Html | OutputFormat::Web => {
-            WebView::new(args.output_destination, args.host, args.port, !args.no_open).show(report)
+            WebView::new(args.output_destination, args.server.into()).show(report)
         }
     }
 }
