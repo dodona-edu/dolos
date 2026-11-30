@@ -1,7 +1,11 @@
-use dolos::{AnalysisData, Dolos, DolosConfig, File, Language, PairSortBy, Report};
+use dolos::{
+    AnalysisData, Dolos, DolosConfig, DolosConfigBuilder, File, Language, PairSortBy, Report,
+};
 use dolos_core::AnalysisOptions;
 use rstest::rstest;
-use std::path::PathBuf;
+use std::fs;
+use std::path::{Path, PathBuf};
+use tree_sitter::Parser;
 
 const SAMPLE12: &[&str] = &["fixtures/sample1.js", "fixtures/sample2.js"];
 const SAMPLE123: &[&str] = &[
@@ -30,6 +34,9 @@ const JS_AND_PY: &[&str] = &[
     "fixtures/sample1.py",
     "fixtures/sample2.py",
 ];
+
+/// The `samples/` directory at the root of the repository, with one directory per language.
+const SAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../samples");
 
 fn to_path_buf(names: &[&str]) -> Vec<PathBuf> {
     names.iter().map(PathBuf::from).collect()
@@ -101,6 +108,16 @@ fn analysis_options(report: &Report) -> AnalysisOptions {
 /// The exported analysis data of `file`.
 fn analysis_data(file: &File) -> &AnalysisData {
     file.analysis_data.as_ref().unwrap()
+}
+
+/// The number of fingerprints of `sample` in `language`, analysed against itself.
+fn fingerprint_count(sample: &Path, language: Language, config: DolosConfigBuilder) -> usize {
+    let config = config.language(language).include_analysis_data(true);
+    let files = vec![sample.to_path_buf(), sample.to_path_buf()];
+    let report = Dolos::new(files, config.build().unwrap())
+        .unwrap()
+        .build_report();
+    analysis_data(&report.files[0]).fingerprints.len()
 }
 
 #[rstest]
@@ -367,4 +384,79 @@ fn rerun_without_the_exported_positions_disagrees() {
     let blind = dolos_core::analyze(&sequences, None, &options).unwrap();
 
     assert_ne!(blind.metrics().get(0, 1), Some(&pair.metrics));
+}
+
+#[rstest]
+#[ignore = "tree-sitter-bash cannot parse the substring expansion ${1:$i:1}"]
+#[case::bash(Language::Bash, "bash/caesar.sh", 1161, 146)]
+#[case::c(Language::C, "c/caesar.c", 582, 61)]
+#[case::char(Language::Char, "char/caesar.txt", 3700, 407)]
+#[ignore = "tree-sitter-cpp cannot parse `operator( )` with a space between the parentheses"]
+#[case::cpp(Language::Cpp, "cpp/caesar.cpp", 795, 80)]
+#[case::csharp(Language::CSharp, "csharp/Caesar.cs", 603, 68)]
+#[case::dart(Language::Dart, "dart/caesar.dart", 429, 47)]
+#[case::elixir(Language::Elixir, "elixir/caesar.exs", 483, 56)]
+#[case::elm(Language::Elm, "elm/Caesar.elm", 753, 78)]
+#[case::go(Language::Go, "go/Caesar.go", 1098, 117)]
+#[ignore = "tree-sitter-groovy cannot parse untyped method parameters, such as `def f(a, b)`"]
+#[case::groovy(Language::Groovy, "groovy/caesar.groovy", 114, 10)]
+#[case::haskell(Language::Haskell, "haskell/Caesar.hs", 429, 43)]
+#[case::java(Language::Java, "java/Caesar.java", 519, 60)]
+#[case::javascript(Language::Javascript, "javascript/sample.js", 858, 96)]
+#[case::julia(Language::Julia, "julia/caesar.jl", 276, 30)]
+#[case::kotlin(Language::Kotlin, "kotlin/Caesar.kt", 390, 41)]
+#[case::lua(Language::Lua, "lua/caesar.lua", 339, 34)]
+#[case::modelica(Language::Modelica, "modelica/sample.mo", 7533, 817)]
+#[case::ocaml(Language::Ocaml, "ocaml/Caesar.ml", 585, 72)]
+#[case::perl(Language::Perl, "perl/caesar.pl", 354, 40)]
+#[case::php(Language::Php, "php/caesar.php", 414, 49)]
+#[case::python(Language::Python, "python/caesar.py", 306, 31)]
+#[case::r(Language::R, "r/caesar.R", 657, 70)]
+#[case::ruby(Language::Ruby, "ruby/caesar.rb", 204, 22)]
+#[case::rust(Language::Rust, "rust/caesar.rs", 762, 87)]
+#[case::scala(Language::Scala, "scala/Caesar.scala", 366, 37)]
+#[case::sql(Language::Sql, "sql/sample.sql", 564, 56)]
+#[case::swift(Language::Swift, "swift/Caesar.swift", 549, 55)]
+#[case::tsx(Language::Tsx, "tsx/sample.tsx", 1656, 193)]
+#[case::typescript(Language::Typescript, "typescript/caesar.ts", 375, 40)]
+#[ignore = "tree-sitter-verilog cannot parse directives in port lists and macros in expressions"]
+#[case::verilog(Language::Verilog, "verilog/module.v", 2448, 274)]
+fn sample_parses_and_has_the_expected_counts(
+    #[case] language: Language,
+    #[case] sample: &str,
+    #[case] tokens: usize,
+    #[case] fingerprints: usize,
+) {
+    let path = Path::new(SAMPLES).join(sample);
+
+    if let Some(grammar) = language.tree_sitter_language() {
+        let mut parser = Parser::new();
+        parser.set_language(&grammar.into()).unwrap();
+        let tree = parser.parse(fs::read(&path).unwrap(), None).unwrap();
+        // `has_error` also finds `MISSING` nodes.
+        assert!(!tree.root_node().has_error(), "{sample} has a syntax error");
+    }
+
+    // With k-grams of one token and windows of one k-gram, every token is one fingerprint.
+    let one_token = DolosConfig::builder().kgram_length(1).kgrams_in_window(1);
+    let actual = (
+        fingerprint_count(&path, language, one_token),
+        fingerprint_count(&path, language, DolosConfig::builder()),
+    );
+    assert_eq!(actual, (tokens, fingerprints));
+}
+
+#[test]
+fn every_language_has_a_sample_directory() {
+    let named: Vec<Language> = fs::read_dir(SAMPLES)
+        .unwrap()
+        .filter_map(|entry| Language::from_name(entry.unwrap().file_name().to_str()?))
+        .collect();
+    let missing: Vec<Language> = Language::ALL
+        .iter()
+        .copied()
+        .filter(|language| !named.contains(language))
+        .collect();
+
+    assert_eq!(missing, []);
 }
