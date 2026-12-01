@@ -1,0 +1,43 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'engine/**/Cargo.toml'
+      - 'engine/Cargo.lock'
+      - '.github/workflows/audit.yml'
+  pull_request:
+    paths:
+      - 'engine/**/Cargo.toml'
+      - 'engine/Cargo.lock'
+      - '.github/workflows/audit.yml'
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: "Audit 🛡️ - Rust dependencies 🦀"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      issues: write
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Audit with RustSec 🔎
+        uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          working-directory: engine
