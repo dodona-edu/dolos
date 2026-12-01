@@ -1,8 +1,0 @@
-.git
-*.iml
-*.tsbuildinfo
-**/node_modules/
-**/dist/
-**/target/
-**/pkg/
-**/dolos-report-*/

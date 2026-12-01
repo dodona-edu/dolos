@@ -1,0 +1,8 @@
+# Send only the engine to the build.
+*
+!engine/
+engine/target/
+engine/**/node_modules/
+engine/core-wasm/pkg/
+engine/cli/web-dist/
+**/dolos-report-*/

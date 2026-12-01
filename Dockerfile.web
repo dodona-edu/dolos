@@ -9,42 +9,57 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 WORKDIR /engine
 COPY engine/ ./
 
-# Cache the crates and the build output between builds.
+# Cache only the downloaded crates and the tools that wasm-pack downloads, not the build output.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
-    --mount=type=cache,target=/engine/target \
     --mount=type=cache,target=/root/.cache/.wasm-pack \
-    wasm-pack build core-wasm --target web --release
+    wasm-pack build core-wasm --target web --release -- --locked
 
 
-FROM node:26.12.0-alpine3.24
+FROM node:26.12.0-alpine3.24 AS build
 
-WORKDIR /repo/
+WORKDIR /repo
 
-RUN apk add --no-cache curl
+# Install the dependencies in their own layer, so a source change does not install them again.
+COPY package.json package-lock.json tsconfig.global.json ./
+COPY cli/package.json cli/
+COPY core/package.json core/
+COPY lib/package.json lib/
+COPY parsers/package.json parsers/
+COPY web/package.json web/
+COPY --from=wasm /engine/core-wasm/pkg engine/core-wasm/pkg
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --ignore-scripts --no-audit --no-fund
 
-ADD package-lock.json package.json tsconfig.global.json /repo/
-ADD core/ /repo/core
+COPY core/ core/
+COPY web/ web/
+# The API URL is a placeholder. The container fills it in when it starts.
+RUN npm run build --workspace core \
+    && VITE_MODE=server VITE_API_URL=__DOLOS_API_URL__ npm run build --workspace web
 
-ADD web/index.d.ts web/index.js web/index.html web/package.json web/tsconfig.json web/vite.config.ts web/tsconfig.node.json /repo/web/
-ADD web/src /repo/web/src
-ADD web/public /repo/web/public
-COPY --from=wasm /engine/core-wasm/pkg /repo/engine/core-wasm/pkg
 
-RUN npm install
-RUN npm run build --workspace core
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
-ENV VITE_HOST=0.0.0.0
-ENV VITE_PORT=8080
-ENV VITE_MODE=server
-ENV DEFAULT_VITE_API_URL=http://localhost:3000
+LABEL org.opencontainers.image.source=https://github.com/dodona-edu/dolos
+LABEL org.opencontainers.image.description="The web frontend of Dolos, a source code plagiarism detection tool."
+LABEL org.opencontainers.image.licenses=MIT
+
+USER root
+RUN rm -rf /usr/share/nginx/html/* && chown nginx:nginx /usr/share/nginx/html
+USER nginx
+
+COPY --from=build /repo/web/dist /opt/dolos-web
+
+# The nginx entrypoint runs this script before nginx starts.
+COPY --chmod=755 <<'EOF' /docker-entrypoint.d/40-dolos-api-url.sh
+#!/bin/sh
+set -eu
+# An empty URL makes the frontend call the API on its own host name.
+VITE_API_URL="${VITE_API_URL-http://localhost:3000}"
+rm -rf /usr/share/nginx/html/*
+cp -R /opt/dolos-web/. /usr/share/nginx/html/
+find /usr/share/nginx/html -type f -name '*.js' \
+  -exec sed -i "s|__DOLOS_API_URL__|${VITE_API_URL}|g" {} +
+EOF
+
 EXPOSE 8080/tcp
-
-WORKDIR /repo/web
-
-RUN VITE_API_URL="$DEFAULT_VITE_API_URL" npm run build
-
-
-SHELL ["/bin/sh", "-c"]
-
-CMD (test "$VITE_API_URL" == "$DEFAULT_VITE_API_URL" || npm run build) && npm run preview -- --host "$VITE_HOST" --port "$VITE_PORT" --strictPort

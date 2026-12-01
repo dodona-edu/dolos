@@ -5,13 +5,10 @@ FROM rust:1.100.0-slim-trixie AS build
 WORKDIR /engine
 COPY engine/ ./
 
-# Cache the crates and the build output between builds.
-# Copy the binary out of the target cache in the same step.
+# Cache only the downloaded crates. The build output is not cached, so the image always holds the code of the context.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
-    --mount=type=cache,target=/engine/target \
-    cargo build --release --locked -p dolos-cli \
-    && cp target/release/dolos /usr/local/bin/dolos
+    cargo build --release --locked -p dolos-cli
 
 
 # The binary needs only libc and libgcc.
@@ -21,9 +18,10 @@ LABEL org.opencontainers.image.source=https://github.com/dodona-edu/dolos
 LABEL org.opencontainers.image.description="The command line interface of Dolos, a source code plagiarism detection tool."
 LABEL org.opencontainers.image.licenses=MIT
 
-COPY --from=build /usr/local/bin/dolos /usr/local/bin/dolos
+COPY --from=build /engine/target/release/dolos /usr/local/bin/dolos
 
-WORKDIR /dolos
+# The usual UID of the first user on Linux, so a report in a bind mount belongs to that user.
 USER 1000:1000
+WORKDIR /dolos
 EXPOSE 3000/tcp
 ENTRYPOINT ["dolos"]
