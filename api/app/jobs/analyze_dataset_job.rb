@@ -136,12 +136,11 @@ class AnalyzeDatasetJob < ApplicationJob
     after_time = Time.zone.now
     outlines = []
     errlines = []
-    container.streaming_logs(stdout: true, stderr: true) do |stream, chunk|
+    container.streaming_logs(stdout: true, stderr: true, stack_size: 0) do |stream, chunk|
       (stream == :stderr ? errlines : outlines) << chunk
     end
     stdout = truncate(outlines.join.force_encoding('utf-8'))
     stderr = truncate(errlines.join.force_encoding('utf-8'))
-    container.delete
 
     @report.update(
       stdout: stdout,
@@ -162,6 +161,9 @@ class AnalyzeDatasetJob < ApplicationJob
     else
       @report.update(status: 'finished')
     end
+  ensure
+    # Also remove the container when a step above fails.
+    container&.delete(force: true)
   end
 
   def finalize
