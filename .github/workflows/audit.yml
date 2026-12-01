@@ -13,8 +13,8 @@ on:
       - 'engine/Cargo.lock'
       - '.github/workflows/audit.yml'
   schedule:
-    # Every Monday at 06:05 UTC, just after the Dependabot run (Monday 07:00 Europe/Brussels).
-    - cron: '5 6 * * 1'
+    # Every Monday at 06:00 UTC.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 concurrency:
