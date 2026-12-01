@@ -45,7 +45,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "luxon": "^3.4.4",
-    "monaco-editor": "^0.57.0",
+    "monaco-editor": "^0.58.0",
     "papaparse": "^5.7.1",
     "pinia": "^4.1.0",
     "roboto-fontface": "*",
