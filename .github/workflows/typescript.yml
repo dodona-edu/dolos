@@ -1,0 +1,153 @@
+name: TypeScript packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  cli-build:
+    name: "CLI 💻️ - build 🔧"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24", "26"]
+      fail-fast: false
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: ${{ matrix.node }}
+          ignore-scripts: "true"
+
+      - name: Build 🔧
+        working-directory: cli
+        run: npm run build -- --force
+
+  cli-lint:
+    name: "CLI 💻️ - lint 📏"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          ignore-scripts: "true"
+
+      - name: Lint 📏
+        working-directory: cli
+        run: npm run lint
+
+  core-build-test:
+    name: "Core ❤️ - build & test 🔧"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24", "26"]
+      fail-fast: false
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: ${{ matrix.node }}
+          ignore-scripts: "true"
+
+      - name: Build & test 🔧
+        working-directory: core
+        run: |
+          npm run build
+          npm run test -- -v --serial
+
+  core-lint:
+    name: "Core ❤️ - lint 📏"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          ignore-scripts: "true"
+
+      - name: Lint 📏
+        working-directory: core
+        run: npm run lint
+
+  lib-build-test:
+    name: "Lib 📚 - build & test 🔧"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24", "26"]
+      fail-fast: false
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Build & test 🔧
+        working-directory: lib
+        run: |
+          npm run build
+          npm run test -- -v --serial
+
+  lib-lint:
+    name: "Lib 📚 - lint 📏"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          ignore-scripts: "true"
+
+      - name: Lint 📏
+        working-directory: lib
+        run: npm run lint
+
+  parsers-build:
+    name: "Parsers 👓 - build 🔧"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24", "26"]
+      fail-fast: false
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+        with:
+          node-version: ${{ matrix.node }}
+          ignore-scripts: "true"
+
+      - name: Build 🔧
+        working-directory: parsers
+        run: npm run build

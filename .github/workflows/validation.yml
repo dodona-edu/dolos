@@ -1,29 +1,17 @@
 name: Validation
+
 on:
   push:
     branches: [main]
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  flake-build-check:
-    name: "Nix Flake ❄️"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-        with:
-          submodules: true
-
-      - name: Setup Nix 📚
-        uses: cachix/install-nix-action@v31
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build & check 🧪
-        run: nix build -L '.?submodules=1#checks.x86_64-linux.dolos-cli'
-
   install-cli:
     name: "Install and run CLI on ${{ matrix.os }}"
     strategy:
@@ -34,6 +22,7 @@ jobs:
           - ubuntu-latest
       fail-fast: false
     runs-on: ${{ matrix.os }}
+    permissions: {}
     steps:
       - name: Setup Node 📚
         uses: actions/setup-node@v7
@@ -54,51 +43,8 @@ jobs:
         run: |
           dolos simple-dataset.zip
 
-  self-hosting:
-    name: "Test docker-compose for self-hosting Dolos web app"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Run test script
-        run: ./test_compose.sh
-
-  packaging:
-    name: "Test packing and installing Dolos"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Run test script
-        run: ./test_package.sh
-
-  docker-api:
-    name: "Build dolos-api docker container"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Build API container
-        run: |
-          cd api
-          docker build .
-
-  docker-web:
-    name: "Build dolos-web docker container"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Build WEB container
-        run: |
-          docker build . -f Dockerfile.web
-
-  docker-cli:
-    name: "Build dolos-cli docker container"
+  flake-build-check:
+    name: "Nix Flake ❄️"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -106,6 +52,20 @@ jobs:
         with:
           submodules: true
 
-      - name: Build CLI container
-        run: |
-          docker build . -f Dockerfile.cli
+      - name: Setup Nix 📚
+        uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build & check 🧪
+        run: nix build -L '.?submodules=1#checks.x86_64-linux.dolos-cli'
+
+  packaging:
+    name: "Test packing and installing Dolos 📦"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Run test script 🧪
+        run: ./test_package.sh

@@ -1,0 +1,57 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: "Docker 🚢 - build dolos-cli 🔧"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Build the CLI image 🔧
+        run: docker build . -f Dockerfile.cli
+
+  web:
+    name: "Docker 🚢 - build dolos-web 🔧"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Build the web image 🔧
+        run: docker build . -f Dockerfile.web
+
+  api:
+    name: "Docker 🚢 - build dolos-api 🔧"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Build the API image 🔧
+        working-directory: api
+        run: docker build .
+
+  self-hosting:
+    name: "Docker 🚢 - test docker-compose for self-hosting 🧪"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Run test script 🧪
+        run: ./test_compose.sh

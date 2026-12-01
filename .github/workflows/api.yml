@@ -1,0 +1,70 @@
+name: API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "API 📡 - test 🧪"
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      TEST_DATABASE_URL: mysql2://root:dolos@127.0.0.1:3306/dolos_test
+    services:
+      mysql:
+        image: mariadb
+        env:
+          MARIADB_ROOT_PASSWORD: dolos
+          MARIADB_DATABASE: dolos_test
+          MARIADB_HOST: localhost
+          MARIADB_MYSQL_LOCALHOST_USER: 1
+          MARIADB_MYSQL_LOCALHOST_GRANTS: USAGE
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --su-mysql --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=5
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Ruby 📚
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: api/
+          bundler-cache: true
+
+      - name: Pull the CLI image 🐳
+        run: docker pull ghcr.io/dodona-edu/dolos-cli:latest
+
+      - name: Run tests 🧪
+        run: |
+          bundle exec rails db:prepare
+          bundle exec rails test
+
+  lint:
+    name: "API 📡 - lint 📏"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Ruby 📚
+        uses: ruby/setup-ruby@v1
+        with:
+          working-directory: api/
+          bundler-cache: true
+
+      - name: Run rubocop 📏
+        working-directory: api
+        run: bundle exec rubocop

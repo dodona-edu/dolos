@@ -1,10 +1,16 @@
 name: Engine
 
-on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -14,7 +20,6 @@ defaults:
     working-directory: engine
 
 jobs:
-
   build:
     name: "Engine ⚙️ - build 🔧 (${{ matrix.toolchain }})"
     runs-on: ubuntu-latest
