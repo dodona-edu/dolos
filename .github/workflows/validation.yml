@@ -59,3 +59,13 @@ jobs:
 
       - name: Build & check 🧪
         run: nix build -L '.?submodules=1#checks.x86_64-linux.dolos-cli'
+
+  packaging:
+    name: "Test packing and installing Dolos 📦"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Run test script 🧪
+        run: ./test_package.sh
