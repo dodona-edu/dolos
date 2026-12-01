@@ -20,9 +20,6 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      - name: Build the WebAssembly core 🕸
-        uses: ./.github/actions/build-core-wasm
-
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
         with:
@@ -65,9 +62,6 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      - name: Build the WebAssembly core 🕸
-        uses: ./.github/actions/build-core-wasm
-
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
         with:
@@ -83,9 +77,6 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-
-      - name: Build the WebAssembly core 🕸
-        uses: ./.github/actions/build-core-wasm
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
@@ -106,9 +97,6 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-
-      - name: Build the WebAssembly core 🕸
-        uses: ./.github/actions/build-core-wasm
 
       # Provide Playwright's browser (Firefox) through Nix, exactly as locally.
       # The flake's devshell pins it via flake.lock, so CI renders identically
