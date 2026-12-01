@@ -20,6 +20,11 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
+      # Temporary: web/package.json uses the local WebAssembly package until the 3.0 release.
+      # Remove this step when the web depends on the npm package.
+      - name: Build the WebAssembly core 🕸
+        uses: ./.github/actions/build-core-wasm
+
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
         with:
@@ -58,6 +63,11 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
+      # Temporary: web/package.json uses the local WebAssembly package until the 3.0 release.
+      # Remove this step when the web depends on the npm package.
+      - name: Build the WebAssembly core 🕸
+        uses: ./.github/actions/build-core-wasm
+
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
         with:
@@ -74,6 +84,11 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
+      # Temporary: web/package.json uses the local WebAssembly package until the 3.0 release.
+      # Remove this step when the web depends on the npm package.
+      - name: Build the WebAssembly core 🕸
+        uses: ./.github/actions/build-core-wasm
+
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
         with:
@@ -89,6 +104,11 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
+
+      # Temporary: web/package.json uses the local WebAssembly package until the 3.0 release.
+      # Remove this step when the web depends on the npm package.
+      - name: Build the WebAssembly core 🕸
+        uses: ./.github/actions/build-core-wasm
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
