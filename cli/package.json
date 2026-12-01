@@ -28,8 +28,8 @@
     "access": "public"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "typescript-eslint": "^8.72.2" ,
+    "@types/node": "^26.6.11",
+    "typescript-eslint": "^8.74.0" ,
     "eslint": "^10.15.0",
     "@eslint/js": "^10.0.1",
     "typescript": "7.0.2"
