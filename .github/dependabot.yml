@@ -6,6 +6,9 @@ updates:
     directory: "/api"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     groups:
@@ -25,6 +28,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     groups:
@@ -42,6 +48,9 @@ updates:
     directory: "/docs"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     groups:
@@ -59,6 +68,9 @@ updates:
     directory: "/api"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     groups:
@@ -76,6 +88,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     groups:
@@ -93,6 +108,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Europe/Brussels"
     cooldown:
       default-days: 5
     allow:
