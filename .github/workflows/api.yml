@@ -13,31 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  changes:
-    name: "API 📡 - changes 🔎"
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      api: ${{ steps.filter.outputs.api }}
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Detect changes 🔎
-        id: filter
-        uses: dorny/paths-filter@v4
-        with:
-          filters: |
-            api:
-              - 'api/**'
-              - '.github/workflows/api.yml'
-
   test:
     name: "API 📡 - test 🧪"
-    needs: changes
-    if: needs.changes.outputs.api == 'true'
     runs-on: ubuntu-latest
     env:
       RAILS_ENV: test
@@ -77,8 +54,6 @@ jobs:
 
   lint:
     name: "API 📡 - lint 📏"
-    needs: changes
-    if: needs.changes.outputs.api == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -93,16 +68,3 @@ jobs:
       - name: Run rubocop 📏
         working-directory: api
         run: bundle exec rubocop
-
-  result:
-    name: "API 📡 - all checks ✅"
-    needs: [changes, test, lint]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Check the job results 🔎
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: |
-          echo "A job of this workflow failed or was cancelled."
-          exit 1

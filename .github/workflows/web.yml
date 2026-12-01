@@ -13,45 +13,8 @@ permissions:
   contents: read
 
 jobs:
-  changes:
-    name: "Web 🌐 - changes 🔎"
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      web: ${{ steps.filter.outputs.web }}
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
-
-      - name: Detect changes 🔎
-        id: filter
-        uses: dorny/paths-filter@v4
-        with:
-          filters: |
-            web:
-              - 'web/**'
-              - 'core/**'
-              - 'engine/Cargo.toml'
-              - 'engine/Cargo.lock'
-              - 'engine/core/**'
-              - 'engine/core-wasm/**'
-              - 'package.json'
-              - 'package-lock.json'
-              - 'tsconfig.global.json'
-              - 'flake.nix'
-              - 'flake.lock'
-              - 'shell.nix'
-              - '.github/workflows/web.yml'
-              - '.github/actions/build-core-wasm/**'
-              - '.github/actions/setup-node-deps/**'
-              - '.github/actions/setup-ssh/**'
-
   build:
     name: "Web 🌐 - build & deploy 🔧"
-    needs: changes
-    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -97,8 +60,6 @@ jobs:
 
   lint:
     name: "Web 🌐 - lint 📏"
-    needs: changes
-    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -118,8 +79,6 @@ jobs:
 
   test:
     name: "Web 🌐 - test 🧪"
-    needs: changes
-    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -143,8 +102,6 @@ jobs:
 
   visual-test:
     name: "Web 🌐 - visual tests 📸"
-    needs: changes
-    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
@@ -192,16 +149,3 @@ jobs:
           name: playwright-report
           path: web/playwright-report/
           retention-days: 14
-
-  result:
-    name: "Web 🌐 - all checks ✅"
-    needs: [changes, build, lint, test, visual-test]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Check the job results 🔎
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: |
-          echo "A job of this workflow failed or was cancelled."
-          exit 1
