@@ -98,37 +98,19 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      # Provide Playwright's browser (Firefox) through Nix, exactly as locally.
-      # The flake's devshell pins it via flake.lock, so CI renders identically
-      # to `nix develop` on a developer machine and the committed baselines
-      # hold. Keep @playwright/test in web/package.json pinned to the same
-      # version as the nixpkgs playwright-driver (see shell.nix).
-      - name: Install Nix ❄️
-        uses: cachix/install-nix-action@v31
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
         with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
+          ignore-scripts: "true"
 
-      # Cache the Nix store (devshell closure incl. the Playwright browsers)
-      # keyed on flake.lock, so warm runs skip the ~40s download from
-      # cache.nixos.org. The key changes only when the pinned inputs change.
-      - name: Cache Nix store 📦
-        uses: nix-community/cache-nix-action@v7
-        with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
+      - name: Build core 🔧
+        working-directory: core
+        run: npm run build
 
-      # Run everything inside the devshell so PLAYWRIGHT_BROWSERS_PATH and the
-      # skip-validation flags are set. Native build scripts (parsers) are
-      # skipped: building/previewing web only needs JS deps.
+      # Runs the tests in the Playwright Docker image that matches @playwright/test.
       - name: Visual regression tests 📸
-        run: |
-          nix develop --command bash -c '
-            npm ci --ignore-scripts
-            npm run build --workspace=@dodona/dolos-core
-            cd web
-            npx playwright test
-          '
+        working-directory: web
+        run: npm run test:visual:docker
 
       - name: Upload Playwright report 📤
         if: ${{ !cancelled() }}
