@@ -1,8 +1,7 @@
-# Purges every report of Dolos 2, with its kgrams.csv file.
+# Purges the reports of Dolos 2 that are not queued or running, and all kgrams.csv files.
 class PurgeDolos2Reports < ActiveRecord::Migration[8.1]
   def up
-    Report.find_each(&:purge_files!)
-    # Report no longer declares the kgrams attachment, so Report#purge_files! skips it.
+    Report.where.not(status: %i[queued running]).find_each(&:purge_files!)
     ActiveStorage::Attachment.where(record_type: 'Report', name: 'kgrams').find_each(&:purge)
   end
 
