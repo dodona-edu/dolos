@@ -10,7 +10,7 @@ buildNpmPackage rec {
 
   src = ./.;
 
-  npmDepsHash = "sha256-3ZTwlc5NqgktUG3cP0kf99BReBcU1kHwWiH2X4yEfYs=";
+  npmDepsHash = "sha256-7JDEINelPcRVVdpeZxyBW3CjpJVSN306fKCjkXS/igI=";
 
   npmWorkspace="cli";
 
