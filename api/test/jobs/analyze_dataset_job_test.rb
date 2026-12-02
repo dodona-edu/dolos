@@ -18,7 +18,7 @@ class AnalyzeDatasetJobTest < ActiveJob::TestCase
 
     AnalyzeDatasetJob.perform_now(@report)
 
-    assert_equal 'javascript', @report.reload.dataset.programming_language
+    assert_equal 'Javascript', @report.reload.dataset.programming_language
   end
 
   test 'should have correct report name' do

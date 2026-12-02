@@ -28,13 +28,11 @@ class Report < ApplicationRecord
   RESULT_FILES = {
     'metadata.csv' => :metadata,
     'files.csv' => :files,
-    'kgrams.csv' => :kgrams,
     'pairs.csv' => :pairs
   }.freeze
 
   has_one_attached :metadata
   has_one_attached :files
-  has_one_attached :kgrams
   has_one_attached :pairs
 
   enum :status, { unknown: 0, queued: 1, running: 2, failed: 3, error: 4, finished: 5, purged: 6 }
