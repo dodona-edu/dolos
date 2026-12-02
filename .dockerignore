@@ -1,5 +1,0 @@
-*.tsbuildinfo
-dist/
-node_modules/
-*.iml
-engine/target/

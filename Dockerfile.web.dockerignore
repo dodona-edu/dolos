@@ -1,0 +1,19 @@
+# Send only the files that the web build needs.
+*
+!package.json
+!package-lock.json
+!tsconfig.global.json
+!cli/package.json
+!core/
+!lib/package.json
+!parsers/package.json
+!web/
+!engine/
+engine/target/
+engine/core-wasm/pkg/
+engine/cli/web-dist/
+**/node_modules/
+**/dist/
+**/dolos-report-*/
+web/playwright-report/
+web/test-results/
