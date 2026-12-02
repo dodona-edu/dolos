@@ -1,0 +1,28 @@
+# Development tools for Dolos. Run `mise install` to install them.
+# The Ruby version comes from api/.ruby-version. Run `mise install` in api/ to install it.
+# See https://mise.jdx.dev for how to install mise.
+
+[tools]
+node = "26.12.0"
+rust = { version = "1.100.0", components = ["rustfmt", "clippy"], targets = ["wasm32-unknown-unknown"] }
+"github:wasm-bindgen/wasm-pack" = "0.15.1"
+
+[env]
+DATABASE_URL = "mysql2://root:dolos@127.0.0.1:3306/dolos"
+TEST_DATABASE_URL = "mysql2://root:dolos@127.0.0.1:3306/dolos_test"
+
+[tasks.db]
+description = "Start the development database (MariaDB in Docker) on port 3306"
+run = "docker run --name dolos-db --rm -p 3306:3306 -v dolos-db-data:/var/lib/mysql -e MARIADB_ROOT_PASSWORD=dolos mariadb"
+
+[tasks.db-console]
+description = "Open a console on the development database"
+run = "docker exec -it dolos-db mariadb -uroot -pdolos"
+
+[tasks.visual-test]
+description = "Run the visual tests of the web app in the Playwright Docker image"
+dir = "web"
+run = "npm run test:visual:docker --"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]

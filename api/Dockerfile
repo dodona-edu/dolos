@@ -4,7 +4,7 @@ RUN apt-get update -qq && apt-get -y install mariadb-client
 
 LABEL org.opencontainers.image.source=https://github.com/dodona-edu/dolos
 
-ADD config.ru Gemfile Gemfile.lock Rakefile /dolos/
+ADD config.ru Gemfile Gemfile.lock Rakefile .ruby-version /dolos/
 WORKDIR /dolos
 RUN bundle install && mkdir log
 
