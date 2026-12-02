@@ -78,7 +78,7 @@ class Report < ApplicationRecord
 
       if name == :metadata && read_programming_language
         lang = CSV.read(path).filter_map { |k, v, _| v if k == 'language' }.first
-        dataset.update(programming_language: lang&.downcase)
+        dataset.update(programming_language: lang)
       end
 
       File.open(path, 'rb') do |io|
