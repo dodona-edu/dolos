@@ -39,7 +39,7 @@ Ports 80 and 443 of the server must be reachable from the internet: Caddy uses t
 
 Dolos is now available on `https://dolos.example.com`.
 
-The images use the release in `DOLOS_VERSION`. To update Dolos, change `DOLOS_VERSION` in `.env`, then run `docker compose pull` and `docker compose up --detach` again.
+The web and API images use the release in `DOLOS_VERSION`. The worker always uses the latest CLI image. To update Dolos, change `DOLOS_VERSION` in `.env`, then run `docker compose pull` and `docker compose up --detach` again.
 
 ### On your own computer
 
@@ -60,7 +60,7 @@ This grants the worker full control over your docker instance.
 
 All configuration is in the `.env` file:
 
-- `DOLOS_VERSION`: the release of the Dolos images, for example `3.0.0`.
+- `DOLOS_VERSION`: the release of the web and API images, for example `3.0.0`.
 - `DOLOS_PROTOCOL`: `https` on a server, `http` on your own computer.
 - `DOLOS_HOST`: the host name of Dolos in the browser.
 - `DATABASE_USER` and `DATABASE_PASSWORD`: the user of the database.

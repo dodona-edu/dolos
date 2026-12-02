@@ -50,7 +50,6 @@ services:
       DOLOS_API_DATABASE_USERNAME: ${DATABASE_USER:?}
       DOLOS_API_DATABASE_PASSWORD: ${DATABASE_PASSWORD:?}
       DOLOS_API_DATABASE_HOST: db
-      DOLOS_API_CLI_IMAGE: ghcr.io/dodona-edu/dolos-cli:${DOLOS_VERSION:?}
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?}
       RAILS_ENV: production
       RAILS_LOG_TO_STDOUT: true
@@ -92,10 +91,10 @@ services:
       test: ruby -e true || exit 1
     restart: always
 
-  # The worker starts a container of this image for each analysis.
+  # The worker starts a container of this image for each analysis. The API always uses the latest CLI image.
   # This service only pulls or builds the image and checks that it runs.
   cli:
-    image: ghcr.io/dodona-edu/dolos-cli:${DOLOS_VERSION:?}
+    image: ghcr.io/dodona-edu/dolos-cli:latest
     build:
       context: .
       dockerfile: Dockerfile.cli
