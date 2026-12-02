@@ -8,9 +8,7 @@ class AnalyzeDatasetJob < ApplicationJob
 
   TMPDIR_PATH = '/tmp'.freeze
   OUTPUT_DIRNAME = 'result'.freeze
-  # Dolos release of this API. The default CLI image has this tag.
-  DOLOS_VERSION = '3.0.0'.freeze
-  DOLOS_IMAGE = ENV.fetch('DOLOS_API_CLI_IMAGE', "ghcr.io/dodona-edu/dolos-cli:#{DOLOS_VERSION}").freeze
+  DOLOS_IMAGE = ENV.fetch('DOLOS_API_CLI_IMAGE', 'ghcr.io/dodona-edu/dolos-cli:latest').freeze
   TIMEOUT = 60.seconds
   # Time that a container can take to stop after the timeout.
   STOP_MARGIN = 30.seconds

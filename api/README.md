@@ -57,12 +57,11 @@ Useful commands that you might need to perform these steps manually:
 You can start the server with `rails server`. This will start the API server on http://localhost:3000.
 
 To be able to analyze datasets, you need the Docker image of the Dolos CLI.
-The API uses the image of its own release, `ghcr.io/dodona-edu/dolos-cli:<version>`.
-`DOLOS_VERSION` in `app/jobs/analyze_dataset_job.rb` gives the version.
-Set `DOLOS_API_CLI_IMAGE` to use another image.
+The API uses `ghcr.io/dodona-edu/dolos-cli:latest`.
+Set `DOLOS_API_CLI_IMAGE` to use another image, for example the image of one release.
 
 ```bash
-docker pull ghcr.io/dodona-edu/dolos-cli:<version>
+docker pull ghcr.io/dodona-edu/dolos-cli:latest
 ```
 
 You can start the job worker with `rails jobs:work`.
