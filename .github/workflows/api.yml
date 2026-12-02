@@ -38,8 +38,6 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Setup Ruby 📚
         uses: ruby/setup-ruby@v1
@@ -47,9 +45,19 @@ jobs:
           working-directory: api/
           bundler-cache: true
 
+      - name: Set up Docker Buildx 🐳
+        uses: docker/setup-buildx-action@v4
+
+      # Shares its cache with the CLI image build of the Docker workflow.
       - name: Build the CLI image 🐳
-        working-directory: .
-        run: docker build . -f Dockerfile.cli -t "$DOLOS_API_CLI_IMAGE"
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.cli
+          tags: ${{ env.DOLOS_API_CLI_IMAGE }}
+          load: true
+          cache-from: type=gha,scope=dolos-cli
+          cache-to: type=gha,scope=dolos-cli,mode=max
 
       - name: Run tests 🧪
         run: |
