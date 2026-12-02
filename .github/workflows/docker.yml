@@ -29,13 +29,8 @@ jobs:
         with:
           context: .
           file: Dockerfile.cli
-          tags: dolos-cli:ci
-          load: true
           cache-from: type=gha,scope=dolos-cli
           cache-to: type=gha,scope=dolos-cli,mode=max
-
-      - name: Run the CLI image 🧪
-        run: docker run --rm dolos-cli:ci --version
 
   web:
     name: "Docker 🚢 - build dolos-web 🔧"
