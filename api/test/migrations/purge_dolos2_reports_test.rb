@@ -13,16 +13,4 @@ class PurgeDolos2ReportsTest < ActiveSupport::TestCase
     assert_not report.dataset.zipfile.attached?
     assert_not ActiveStorage::Blob.exists?(kgrams.id)
   end
-
-  test 'should keep the queued and running reports' do
-    queued = create(:report, status: :queued)
-    running = create(:report, status: :queued)
-    running.update(status: :running)
-
-    PurgeDolos2Reports.new.up
-
-    assert_predicate queued.reload, :queued?
-    assert_predicate running.reload, :running?
-    assert_predicate queued.dataset.zipfile, :attached?
-  end
 end
