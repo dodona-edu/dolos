@@ -90,3 +90,26 @@ jobs:
           cache-dependency-path: engine/core-wasm/tests-typescript/package-lock.json
       - working-directory: engine/core-wasm/tests-typescript
         run: npm ci && npm run typecheck && npm test
+
+  node:
+    name: "Engine ⚙️ - node 🟢"
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engine/lib-node
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engine/lib-node/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
