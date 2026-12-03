@@ -1,8 +1,8 @@
-# Purges every report of Dolos 2, with its kgrams.csv file.
+# Purges every report of Dolos 2.
 class PurgeDolos2Reports < ActiveRecord::Migration[8.1]
   def up
-    Report.find_each(&:purge_files!)
-    ActiveStorage::Attachment.where(record_type: 'Report', name: 'kgrams').find_each(&:purge)
+    ActiveStorage::Attachment.find_each(&:purge)
+    Report.find_each { |report| report.update!(status: :purged) }
   end
 
   def down
