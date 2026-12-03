@@ -116,7 +116,7 @@ const isDone = computed(
           <v-textarea
             readonly
             hide-details
-            :rows="Math.min(15, props.report.stderr?.split('\n').length ?? 1)"
+            :rows="Math.min(15, props.report.stderr!.trimEnd().split('\n').length)"
             :model-value="props.report.stderr"
           />
         </v-card-text>
