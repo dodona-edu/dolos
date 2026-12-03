@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { shallowRef, computed, watch } from "vue";
 import { useReportsStore } from "@/stores";
+import { LANGUAGES } from "@/util/Languages";
 
 const reports = useReportsStore();
 
@@ -37,132 +38,7 @@ watch(file, (file) => {
 const language = shallowRef<string | null>(null);
 
 // List with available programming languages.
-const languages = [
-  {
-    name: "Automatic",
-    value: null,
-  },
-  {
-    name: "Bash",
-    value: "bash",
-  },
-  {
-    name: "C",
-    value: "c",
-  },
-  {
-    name: "C++",
-    value: "cpp",
-  },
-  {
-    name: "C#",
-    value: "csharp",
-  },
-  {
-    name: "Dart",
-    value: "dart",
-  },
-  {
-    name: "Elixir",
-    value: "elixir",
-  },
-  {
-    name: "Elm",
-    value: "elm",
-  },
-  {
-    name: "Go",
-    value: "go",
-  },
-  {
-    name: "Groovy",
-    value: "groovy",
-  },
-  {
-    name: "Haskell",
-    value: "haskell",
-  },
-  {
-    name: "Java",
-    value: "java",
-  },
-  {
-    name: "JavaScript",
-    value: "javascript",
-  },
-  {
-    name: "Julia",
-    value: "julia",
-  },
-  {
-    name: "Kotlin",
-    value: "kotlin",
-  },
-  {
-    name: "Lua",
-    value: "lua",
-  },
-  {
-    name: "Modelica",
-    value: "modelica"
-  },
-  {
-    name: "OCaml",
-    value: "ocaml"
-  },
-  {
-    name: "Perl",
-    value: "perl",
-  },
-  {
-    name: "PHP",
-    value: "php"
-  },
-  {
-    name: "Python",
-    value: "python",
-  },
-  {
-    name: "R",
-    value: "r"
-  },
-  {
-    name: "Ruby",
-    value: "ruby",
-  },
-  {
-    name: "Rust",
-    value: "rust"
-  },
-  {
-    name: "Scala",
-    value: "scala"
-  },
-  {
-    name: "SQL",
-    value: "sql"
-  },
-  {
-    name: "Swift",
-    value: "swift",
-  },
-  {
-    name: "Text / Markdown",
-    value: "char",
-  },
-  {
-    name: "TypeScript",
-    value: "typescript",
-  },
-  {
-    name: "TSX",
-    value: "tsx",
-  },
-  {
-    name: "Verilog",
-    value: "verilog"
-  }
-];
+const languages = [{ name: "Automatic", value: null }, ...LANGUAGES];
 
 const accept = shallowRef<boolean>(false);
 const acceptRules = [
