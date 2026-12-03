@@ -2,6 +2,7 @@
   zoo module
 */
 package mypkg;
+endpackage
 
 `resetall
 `undefineall

@@ -15,7 +15,7 @@ FROM my_table m
 WHERE m.status = "success"
   AND m.name = "foobar"
   OR m.id = 5
-  AND m.is_not_deleted
+  AND m.is_not_deleted;
 
 ALTER TABLE IF EXISTS my_table
   ADD COLUMN IF NOT EXISTS val4 DATE,
