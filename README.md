@@ -113,8 +113,7 @@ The arguments passed to docker serve the following purpose:
 ## Development setup
 
 Install [mise](https://mise.jdx.dev/getting-started.html) and [Docker](https://docs.docker.com/get-started/get-docker/) once, and [activate mise in your shell](https://mise.jdx.dev/getting-started.html#activate-mise).
-Then run `mise install` in the root of this repository, it installs the versions of Node.js, Rust and wasm-pack that `mise.toml` sets.
-The API also needs Ruby, run `mise install` in `api/` to install the version of `api/.ruby-version`.
+Then run `mise install` in the root of this repository, it installs the versions of Node.js, Ruby, Rust and wasm-pack that `mise.toml` sets.
 
 mise does not install everything:
 - Docker, for the development database and the visual tests
@@ -125,7 +124,7 @@ After that, use the usual commands of each part:
 - **Engine**: run `cargo build --features all-languages` and `cargo test --features all-languages` in `engine/`, see the [engine README](engine/README.md)
 - **Web**: run `npm ci` in the root, build the core with `npm run build --workspace=@dodona/dolos-core` and start the web app with `npm run dev` in `web/`.
   `mise run visual-test` runs the visual tests in the Playwright Docker image, see the [web contributing guide](web/CONTRIBUTING.md)
-- **API**: run `mise install` in `api/`, start the development database with `mise run db`, then run `bundle install` and `bin/rails server` in `api/`, see the [API README](api/README.md)
+- **API**: start the development database with `mise run db`, then run `bundle install` and `bin/rails server` in `api/`, see the [API README](api/README.md)
 
 ## Components
 

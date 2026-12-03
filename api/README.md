@@ -16,8 +16,8 @@ This is a Rails 7 running on Ruby 3. We use a MariaDB / MySQL database and have 
 
 #### Using mise
 
-Install [mise](https://mise.jdx.dev/getting-started.html) and Docker, and run `mise install` in this directory.
-mise installs the Ruby version of `.ruby-version` and sets `DATABASE_URL` and `TEST_DATABASE_URL` for the development database.
+Install [mise](https://mise.jdx.dev/getting-started.html) and Docker, and run `mise install` in the root of this repository.
+mise installs Ruby and sets `DATABASE_URL` and `TEST_DATABASE_URL` for the development database.
 On Linux (x86_64 and arm64) and on macOS with Apple Silicon, mise downloads a precompiled Ruby, on other systems it compiles Ruby.
 The Ruby gems also need the MySQL client library and libyaml, install them with the package manager of your system.
 
