@@ -113,7 +113,7 @@ The arguments passed to docker serve the following purpose:
 ## Development setup
 
 Install [mise](https://mise.jdx.dev/getting-started.html) and [Docker](https://docs.docker.com/get-started/get-docker/) once, and [activate mise in your shell](https://mise.jdx.dev/getting-started.html#activate-mise).
-Then run `mise install` in the root of this repository, it installs the versions of Node.js, Ruby, Rust and wasm-pack that `mise.toml` sets.
+Then run `mise install` in the root of this repository, it installs the versions of Node.js, Ruby and Rust that `mise.toml` sets.
 
 mise does not install everything:
 - Docker, for the development database and the visual tests

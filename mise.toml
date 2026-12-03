@@ -6,7 +6,6 @@ node = "26.12.0"
 # Same version as api/.ruby-version.
 ruby = "4.0.10"
 rust = { version = "1.100.0", profile = "default", targets = ["wasm32-unknown-unknown"] }
-"github:wasm-bindgen/wasm-pack" = "0.15.1"
 
 [env]
 DATABASE_URL = "mysql2://root:dolos@127.0.0.1:3306/dolos"
