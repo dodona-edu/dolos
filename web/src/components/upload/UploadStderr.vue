@@ -6,10 +6,10 @@ type Props = {
 };
 const props = defineProps<Props>();
 
-// Prefixes that the CLI writes in color, with the CSS class of that color.
+// Prefixes that the CLI writes in color, with the class of that color.
 const PREFIXES: Record<string, string> = {
-  "warning:": "upload-stderr-warning",
-  "error:": "upload-stderr-error",
+  "warning:": "text-warning",
+  "error:": "text-error",
 };
 
 // Lines of stderr, with the colored prefix split off.
@@ -24,34 +24,11 @@ const lines = computed(() =>
 </script>
 
 <template>
-  <pre class="upload-stderr"><span v-for="(line, i) in lines" :key="i" class="upload-stderr-line"><span v-if="line.prefix" :class="line.prefixClass">{{ line.prefix }}</span>{{ line.text }}</span></pre>
+  <v-sheet color="grey-lighten-4" rounded max-height="20em" class="pa-3 overflow-y-auto">
+    <pre class="text-pre-wrap text-break text-mono text-body-small"><span
+      v-for="(line, i) in lines"
+      :key="i"
+      class="d-block"
+    ><span v-if="line.prefix" class="font-weight-bold" :class="line.prefixClass">{{ line.prefix }}</span>{{ line.text }}</span></pre>
+  </v-sheet>
 </template>
-
-<style lang="scss" scoped>
-.upload-stderr {
-  max-height: 20em;
-  overflow: auto;
-  padding: 0.75em 1em;
-  border-radius: 4px;
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  font-size: 0.85em;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.upload-stderr-line {
-  display: block;
-  padding-left: 2ch;
-  text-indent: -2ch;
-}
-
-.upload-stderr-warning {
-  color: #c19c00;
-  font-weight: bold;
-}
-
-.upload-stderr-error {
-  color: #c50f1f;
-  font-weight: bold;
-}
-</style>
