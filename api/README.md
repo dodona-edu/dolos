@@ -14,16 +14,18 @@ The next steps will guide you through the installation process to start developi
 
 This is a Rails 7 running on Ruby 3. We use a MariaDB / MySQL database and have a `delayed_job` job worker that will spawn docker containers.
 
-#### Using Nix
+#### Using mise
 
-If you have [Nix installed](https://nixos.org/download.html#download-nix), you can use the provided `flake.nix` to get a shell with all dependencies (except docker) using with the following command:
+Install [mise](https://mise.jdx.dev/getting-started.html) and Docker, and run `mise install` in the root of this repository.
+mise installs Ruby and sets `DATABASE_URL` and `TEST_DATABASE_URL` for the development database.
+On Linux (x86_64 and arm64) and on macOS with Apple Silicon, mise downloads a precompiled Ruby, on other systems it compiles Ruby.
+The Ruby gems also need the MySQL client library and libyaml, install them with the package manager of your system.
 
 ```bash
-nix develop    # provides a shell with all dependencies
-bundle install # conventionally install ruby dependencies
+mise run db         # starts the development database (MariaDB in Docker), keep it running in a separate terminal
+bundle install      # installs the Ruby dependencies
+mise run db-console # opens a console on the development database
 ```
-
-The flake also provides the command `server:start` to start the database and job worker services. However, you need to set up the database first (see step 2). 
 
 #### Using docker-compose
 

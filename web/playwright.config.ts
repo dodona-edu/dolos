@@ -7,8 +7,8 @@ import { defineConfig, devices } from "@playwright/test";
  * report from `public/data`, so the whole pipeline — CSV parsing, Comlink
  * workers, Pinia stores, views — is exercised exactly as in development.
  *
- * On NixOS the browser comes from nixpkgs via PLAYWRIGHT_BROWSERS_PATH (set in
- * the dev shell); the npm-downloaded binaries can't run here.
+ * The baselines are made in the official Playwright Docker image. Run the tests
+ * there with `npm run test:visual:docker`.
  */
 export default defineConfig({
   testDir: "./tests/visual",

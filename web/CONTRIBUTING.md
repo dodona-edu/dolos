@@ -75,6 +75,8 @@ When everything is set up, you can use the following commands during development
 - `npm run build`: builds the UI for production in analysis mode
 - `npm run build:server` builds the UI for production in server mode
 - `npm run preview`: will preview the UI by statically hosting the contents in the `dist/` folder
+- `npm run test:visual:docker`: runs the visual tests in the Playwright Docker image that made the screenshot baselines, add `-- --update-snapshots` to update them.
+  `npm run test:visual` runs the same tests with the browser of `npx playwright install firefox`, but its screenshots can differ from the baselines
 
 You can change the following environment variables to alter how the UI works:
 - `VITE_API_URL` (default: http://localhost:3000) points to the Dolos API url

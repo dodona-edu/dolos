@@ -8,7 +8,7 @@ import { test, expect, Page } from "@playwright/test";
  * run fails automatically when a route changes; the HTML report
  * (`npx playwright show-report`) then shows an Expected/Actual/Diff slider.
  *
- * Update baselines intentionally with:  npm run test:visual -- --update-snapshots
+ * Update baselines intentionally with:  npm run test:visual:docker -- --update-snapshots
  *
  * Each route is its own test (fresh hydration via hash routing) so the report
  * lists per-route pass/fail and diffs independently.
