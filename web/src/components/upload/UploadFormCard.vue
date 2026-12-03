@@ -223,7 +223,9 @@ watch(
 
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
-        handleError(`An error occurred while analyzing the dataset (${report.error})`);
+        handleError(report.stderr?.trim()
+          ? "An error occurred during the analysis."
+          : `An error occurred during the analysis (${report.error}).`);
       }
     }
   },

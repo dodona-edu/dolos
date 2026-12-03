@@ -93,9 +93,7 @@ const isDone = computed(
       >
         <v-card-text color="error">
           <v-alert type="error" variant="tonal" class="mt-2 mb-2">
-            <p class="font-weight-bold">
-              Unable to execute the analysis for the uploaded file.
-            </p>
+            An error occurred during the analysis.
           </v-alert>
           <v-expand-transition>
             <div>
