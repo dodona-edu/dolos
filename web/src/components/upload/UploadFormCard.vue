@@ -95,6 +95,8 @@ const handleError = (message: string): void => {
 const onSubmit = async (): Promise<void> => {
   // Make sure the form is valid.
   if (valid.value) {
+    error.value = undefined;
+    stderr.value = undefined;
 
     // Go to the next step.
     step.value = 2;
@@ -133,7 +135,9 @@ watch(
 
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
-        handleError(`An error occurred while analyzing the dataset (${report.error})`);
+        handleError(report.stderr?.trim()
+          ? "An error occurred during the analysis."
+          : `An error occurred during the analysis (${report.error}).`);
       }
     }
   },
@@ -161,7 +165,7 @@ watch(
           <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
             {{ error }}
           </v-alert>
-          <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr?.split('\n').length)" :model-value="stderr" />
+          <upload-stderr v-if="stderr" :stderr="stderr" />
 
           </div>
 
@@ -280,7 +284,19 @@ watch(
         </v-window-item>
 
         <v-window-item :value="4">
+          <template v-if="reportActive?.hasWarnings()">
+            <v-alert
+              type="warning"
+              border="start"
+              class="flex-grow-1 mb-2"
+              variant="tonal"
+            >
+              Your dataset has been analysed with warnings.
+            </v-alert>
+            <upload-stderr :stderr="reportActive.stderr!" />
+          </template>
           <v-alert
+            v-else
             type="success"
             border="start"
             class="flex-grow-1"
