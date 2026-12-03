@@ -251,7 +251,7 @@ watch(
           <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
             {{ error }}
           </v-alert>
-          <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr.trimEnd().split('\n').length)" :model-value="stderr" />
+          <upload-stderr v-if="stderr" :stderr="stderr" />
 
           </div>
 
@@ -379,12 +379,7 @@ watch(
             >
               Your dataset has been analysed with warnings.
             </v-alert>
-            <v-textarea
-              readonly
-              hide-details
-              :rows="Math.min(15, reportActive.stderr!.trimEnd().split('\n').length)"
-              :model-value="reportActive.stderr"
-            />
+            <upload-stderr :stderr="reportActive.stderr!" />
           </template>
           <v-alert
             v-else
