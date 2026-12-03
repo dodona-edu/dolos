@@ -237,6 +237,7 @@ import { computed } from "vue";
 import { storeToRefs } from "pinia";
 import { Pair } from "@/api/models";
 import { DateTime } from "luxon";
+import { languageName } from "@/util/Languages";
 import {
   useSettingsStore,
   useFileStore,
@@ -295,10 +296,10 @@ const medianSimilarity = computed(() => {
   return isNaN(median) ? 0 : median;
 });
 
-// Programming language, capitalized.
+// Display name of the programming language.
 const language = computed(() => {
   const lang = metadataStore.metadata.language;
-  return lang?.charAt(0)?.toUpperCase() + lang?.slice(1);
+  return lang ? languageName(lang) : lang;
 });
 
 // First x amount of submissions to display.

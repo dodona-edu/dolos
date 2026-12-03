@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { shallowRef, computed, watch } from "vue";
 import { useReportsStore } from "@/stores";
+import { LANGUAGES } from "@/util/Languages";
 
 const reports = useReportsStore();
 
@@ -37,96 +38,7 @@ watch(file, (file) => {
 const language = shallowRef<string | null>(null);
 
 // List with available programming languages.
-const languages = [
-  {
-    name: "Automatic",
-    value: null,
-  },
-  {
-    name: "Bash",
-    value: "bash",
-  },
-  {
-    name: "C",
-    value: "c",
-  },
-  {
-    name: "C++",
-    value: "cpp",
-  },
-  {
-    name: "C#",
-    value: "c-sharp",
-  },
-  {
-    name: "Elm",
-    value: "elm",
-  },
-  {
-    name: "Go",
-    value: "go",
-  },
-  {
-    name: "Groovy",
-    value: "groovy",
-  },
-  {
-    name: "Java",
-    value: "java",
-  },
-  {
-    name: "JavaScript",
-    value: "javascript",
-  },
-  {
-    name: "Modelica",
-    value: "modelica"
-  },
-  {
-    name: "OCaml",
-    value: "ocaml"
-  },
-  {
-    name: "PHP",
-    value: "php"
-  },
-  {
-    name: "Python",
-    value: "python",
-  },
-  {
-    name: "R",
-    value: "r"
-  },
-  {
-    name: "Rust",
-    value: "rust"
-  },
-  {
-    name: "Scala",
-    value: "scala"
-  },
-  {
-    name: "SQL",
-    value: "sql"
-  },
-  {
-    name: "Text / Markdown",
-    value: "char",
-  },
-  {
-    name: "TypeScript",
-    value: "typescript",
-  },
-  {
-    name: "TSX",
-    value: "tsx",
-  },
-  {
-    name: "Verilog",
-    value: "verilog"
-  }
-];
+const languages = [{ name: "Automatic", value: null }, ...LANGUAGES];
 
 const accept = shallowRef<boolean>(false);
 const acceptRules = [
