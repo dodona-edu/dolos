@@ -99,7 +99,7 @@ const isDone = computed(
           </v-alert>
           <v-expand-transition>
             <div>
-              <v-textarea readonly rows="15" :model-value="props.report.stderr" />
+              <upload-stderr v-if="props.report.stderr" :stderr="props.report.stderr" />
             </div>
           </v-expand-transition>
         </v-card-text>
@@ -113,12 +113,7 @@ const isDone = computed(
           <v-alert type="warning" variant="tonal" class="mt-2 mb-2">
             Analysis was completed with warnings.
           </v-alert>
-          <v-textarea
-            readonly
-            hide-details
-            :rows="Math.min(15, props.report.stderr!.trimEnd().split('\n').length)"
-            :model-value="props.report.stderr"
-          />
+          <upload-stderr :stderr="props.report.stderr!" />
         </v-card-text>
         <v-card-text v-else>
           <v-alert type="success" variant="tonal" class="mt-2 mb-0">
