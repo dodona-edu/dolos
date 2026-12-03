@@ -95,6 +95,8 @@ const handleError = (message: string): void => {
 const onSubmit = async (): Promise<void> => {
   // Make sure the form is valid.
   if (valid.value) {
+    error.value = undefined;
+    stderr.value = undefined;
 
     // Go to the next step.
     step.value = 2;
@@ -161,7 +163,7 @@ watch(
           <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
             {{ error }}
           </v-alert>
-          <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr?.split('\n').length)" :model-value="stderr" />
+          <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr.trimEnd().split('\n').length)" :model-value="stderr" />
 
           </div>
 
@@ -292,7 +294,7 @@ watch(
             <v-textarea
               readonly
               hide-details
-              :rows="Math.min(15, reportActive.stderr?.split('\n').length ?? 1)"
+              :rows="Math.min(15, reportActive.stderr!.trimEnd().split('\n').length)"
               :model-value="reportActive.stderr"
             />
           </template>

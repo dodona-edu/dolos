@@ -93,7 +93,7 @@ export class Report {
           object.stderr,
           object.error,
           object.slug,
-          object.isFromSharing
+          object.fromSharing
         )
       );
   }
