@@ -1,6 +1,6 @@
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use axum::Router;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use tower_http::services::ServeDir;
 
 /// Where the report is served, and whether to open a browser.
@@ -10,9 +10,21 @@ pub struct Server {
     pub open_browser: bool,
 }
 
+/// Return an error if this build has no web frontend.
+pub fn require_web_frontend() -> Result<()> {
+    if !cfg!(feature = "web") {
+        bail!(
+            "this build of dolos has no web frontend. Use a release build of Dolos, \
+             or build dolos-cli with the cargo feature `web`, \
+             for example with `cargo install dolos-cli --features web`"
+        );
+    }
+    Ok(())
+}
+
 /// Serve `report_dir` until the process is stopped.
 pub fn serve(report_dir: &Path, server: &Server) -> Result<()> {
-    let router = build_router(report_dir, &webroot());
+    let router = build_router(report_dir);
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
@@ -39,22 +51,14 @@ pub fn serve(report_dir: &Path, server: &Server) -> Result<()> {
     })
 }
 
-/// The directory with the dolos-web frontend files.
-// TODO: decide where the frontend files come from and return that directory here.
-// The Node CLI takes the path from the `@dodona/dolos-web` package (`webroot()`).
-// This build needs its own source: a path from the build script, an embedded copy of
-// the assets, or a path from an environment variable.
-fn webroot() -> PathBuf {
-    todo!("return the directory with the dolos-web frontend files")
-}
-
 /// Route the report directory and the frontend.
-fn build_router(report_dir: &Path, webroot: &Path) -> Router {
-    Router::new()
-        // The frontend reads the report from `/data`.
-        .nest_service("/data", ServeDir::new(report_dir))
-        // Every other path is a frontend file. A directory serves its `index.html`.
-        .fallback_service(ServeDir::new(webroot))
+fn build_router(report_dir: &Path) -> Router {
+    // The frontend reads the report from `/data`.
+    let router = Router::new().nest_service("/data", ServeDir::new(report_dir));
+    // Every other path is a frontend file.
+    #[cfg(feature = "web")]
+    let router = router.fallback(super::frontend::file);
+    router
 }
 
 #[cfg(test)]
@@ -71,22 +75,27 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn router_serves_the_report_and_the_frontend() {
+    async fn router_serves_the_report() {
         let report_dir = tempfile::TempDir::new().unwrap();
         std::fs::write(report_dir.path().join("pairs.csv"), "id\n").unwrap();
-        let webroot = tempfile::TempDir::new().unwrap();
-        std::fs::write(webroot.path().join("index.html"), "<html></html>").unwrap();
-        let router = build_router(report_dir.path(), webroot.path());
+        let router = build_router(report_dir.path());
 
         assert_eq!(status(&router, "/data/pairs.csv").await, StatusCode::OK);
+    }
+
+    #[cfg(feature = "web")]
+    #[tokio::test]
+    async fn router_serves_the_frontend_index_on_the_root() {
+        let report_dir = tempfile::TempDir::new().unwrap();
+        let router = build_router(report_dir.path());
+
         assert_eq!(status(&router, "/").await, StatusCode::OK);
     }
 
     #[tokio::test]
     async fn router_returns_not_found_for_unknown_paths() {
         let report_dir = tempfile::TempDir::new().unwrap();
-        let webroot = tempfile::TempDir::new().unwrap();
-        let router = build_router(report_dir.path(), webroot.path());
+        let router = build_router(report_dir.path());
 
         assert_eq!(
             status(&router, "/data/missing.csv").await,
