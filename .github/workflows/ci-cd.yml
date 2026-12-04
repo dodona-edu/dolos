@@ -527,7 +527,7 @@ jobs:
       # hold. Keep @playwright/test in web/package.json pinned to the same
       # version as the nixpkgs playwright-driver (see shell.nix).
       - name: Install Nix ❄️
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
