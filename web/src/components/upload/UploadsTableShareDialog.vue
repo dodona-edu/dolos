@@ -33,13 +33,16 @@ const shareUrl = computed(() => {
 });
 
 // Copy the share URL to the clipboard.
-const copyShareUrl = (): void => {
-  navigator.clipboard.writeText(shareUrl.value);
-
-  snackbar.open({
-    message: "Share URL copied to clipboard.",
-    timeout: 5000,
-  });
+const copyShareUrl = async (): Promise<void> => {
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    snackbar.open({
+      message: "Share URL copied to clipboard.",
+      timeout: 5000,
+    });
+  } catch (error) {
+    console.error(error);
+  }
 };
 </script>
 

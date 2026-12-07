@@ -43,17 +43,31 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function poll() {
     for (const [reportId, retries] of polling.value.entries()) {
-      const report = await reloadReport(reportId);
-      if (!report.hasFinalStatus() && retries < MAX_POLLS) {
-        polling.value.set(reportId, retries + 1);
-      } else {
+      try {
+        const report = await reloadReport(reportId);
+        if (!report.hasFinalStatus() && retries < MAX_POLLS) {
+          polling.value.set(reportId, retries + 1);
+        } else {
+          polling.value.delete(reportId);
+        }
+      } catch (error) {
         polling.value.delete(reportId);
+        markApiError(reportId, error);
       }
     }
     if (polling.value.size == 0 && pollingInterval.value != null) {
       clearInterval(pollingInterval.value);
       pollingInterval.value = null;
     }
+  }
+
+  // Mark the report as failed after a failed status request.
+  function markApiError(reportId: string, error: unknown) {
+    const report = getReportById(reportId);
+    if (report) {
+      report.status = "api_error";
+    }
+    console.error(error);
   }
 
   // Upload a new report
@@ -157,6 +171,7 @@ export const useReportsStore = defineStore("reports", () => {
 
   // Delete a report by reportId.
   function deleteReportById(reportId: string) {
+    polling.value.delete(reportId);
     reports.value = reports.value.filter((r) => r.id !== reportId);
   }
 
@@ -167,7 +182,11 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function reloadAllReports() {
     for (const report of reports.value) {
-      await reloadReport(report.id);
+      try {
+        await reloadReport(report.id);
+      } catch (error) {
+        markApiError(report.id, error);
+      }
     }
     const pending = reports.value.filter(report => !report.hasFinalStatus());
     for (const report of pending) {
