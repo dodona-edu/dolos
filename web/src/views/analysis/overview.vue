@@ -1,6 +1,5 @@
 <template>
   <div>
-    <SurveyAlert></SurveyAlert>
     <div class="pb-4">
       <h2 v-if="reportName" class="hero-title">
         {{ reportName }}

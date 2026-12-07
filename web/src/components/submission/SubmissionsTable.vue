@@ -14,8 +14,8 @@
       <div class="submission-info">
         <div class="submission-name">
           <v-tooltip location="top">
-            <template #activator="{ props }">
-              <span v-bind="props">
+            <template #activator="{ props: activatorProps }">
+              <span v-bind="activatorProps">
                 {{ item.name }}
               </span>
             </template>
@@ -47,10 +47,11 @@
     <template #item.timestamp="{ item }">
       <span class="submission-timestamp">
         <v-tooltip location="top">
-          <template #activator="{ props }">
+          <template #activator="{ props: activatorProps }">
             <span
               v-if="props.order"
-              v-bind="props"
+              v-bind="activatorProps"
+              class="me-1"
               :class="item.order === 1 ? 'text-primary' : 'text-medium-emphasis'"
             >
               #{{ item.order }}
