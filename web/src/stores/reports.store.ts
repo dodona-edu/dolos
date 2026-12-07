@@ -5,6 +5,7 @@ import {computed, onMounted, ref, shallowRef} from "vue";
 import {useRoute} from "vue-router";
 import slugify from "slugify";
 import axios from "axios";
+import {useSnackbar} from "@/components/util/snackbar/useSnackbar";
 
 
 export const useReportsStore = defineStore("reports", () => {
@@ -29,6 +30,8 @@ export const useReportsStore = defineStore("reports", () => {
     return slug;
   }
 
+  const snackbar = useSnackbar();
+
   const MAX_POLLS = 90; // Default execution timeout is 60s
   const POLLING_INTERVAL_MS = 1000;
   const polling = ref<Map<string, number>>(new Map());
@@ -43,17 +46,37 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function poll() {
     for (const [reportId, retries] of polling.value.entries()) {
-      const report = await reloadReport(reportId);
-      if (!report.hasFinalStatus() && retries < MAX_POLLS) {
-        polling.value.set(reportId, retries + 1);
-      } else {
+      try {
+        const report = await reloadReport(reportId);
+        if (!report.hasFinalStatus() && retries < MAX_POLLS) {
+          polling.value.set(reportId, retries + 1);
+        } else {
+          polling.value.delete(reportId);
+        }
+      } catch (error: any) {
         polling.value.delete(reportId);
+        const report = markApiError(reportId, error);
+        showError(`Could not check the status of report "${report?.name ?? reportId}": ${error.message}`);
       }
     }
     if (polling.value.size == 0 && pollingInterval.value != null) {
       clearInterval(pollingInterval.value);
       pollingInterval.value = null;
     }
+  }
+
+  // Mark the report as failed after a failed status request.
+  function markApiError(reportId: string, error: unknown) {
+    const report = getReportById(reportId);
+    if (report) {
+      report.status = "api_error";
+    }
+    console.error(error);
+    return report;
+  }
+
+  function showError(message: string) {
+    snackbar.open({ message, color: "error", timeout: 5000 });
   }
 
   // Upload a new report
@@ -157,6 +180,7 @@ export const useReportsStore = defineStore("reports", () => {
 
   // Delete a report by reportId.
   function deleteReportById(reportId: string) {
+    polling.value.delete(reportId);
     reports.value = reports.value.filter((r) => r.id !== reportId);
   }
 
@@ -166,8 +190,17 @@ export const useReportsStore = defineStore("reports", () => {
   };
 
   async function reloadAllReports() {
+    let failed = 0;
     for (const report of reports.value) {
-      await reloadReport(report.id);
+      try {
+        await reloadReport(report.id);
+      } catch (error) {
+        markApiError(report.id, error);
+        failed += 1;
+      }
+    }
+    if (failed > 0) {
+      showError(`Could not load the status of ${failed} report${failed === 1 ? "" : "s"}.`);
     }
     const pending = reports.value.filter(report => !report.hasFinalStatus());
     for (const report of pending) {
