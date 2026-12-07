@@ -41,11 +41,6 @@ const copyShareUrl = async (): Promise<void> => {
       timeout: 5000,
     });
   } catch (error) {
-    snackbar.open({
-      message: "Could not copy the share URL. Copy it from the field above.",
-      color: "error",
-      timeout: 5000,
-    });
     console.error(error);
   }
 };

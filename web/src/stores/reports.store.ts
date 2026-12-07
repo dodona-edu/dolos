@@ -5,7 +5,6 @@ import {computed, onMounted, ref, shallowRef} from "vue";
 import {useRoute} from "vue-router";
 import slugify from "slugify";
 import axios from "axios";
-import {useSnackbar} from "@/components/util/snackbar/useSnackbar";
 
 
 export const useReportsStore = defineStore("reports", () => {
@@ -30,8 +29,6 @@ export const useReportsStore = defineStore("reports", () => {
     return slug;
   }
 
-  const snackbar = useSnackbar();
-
   const MAX_POLLS = 90; // Default execution timeout is 60s
   const POLLING_INTERVAL_MS = 1000;
   const polling = ref<Map<string, number>>(new Map());
@@ -53,10 +50,9 @@ export const useReportsStore = defineStore("reports", () => {
         } else {
           polling.value.delete(reportId);
         }
-      } catch (error: any) {
+      } catch (error) {
         polling.value.delete(reportId);
-        const report = markApiError(reportId, error);
-        showError(`Could not check the status of report "${report?.name ?? reportId}": ${error.message}`);
+        markApiError(reportId, error);
       }
     }
     if (polling.value.size == 0 && pollingInterval.value != null) {
@@ -72,11 +68,6 @@ export const useReportsStore = defineStore("reports", () => {
       report.status = "api_error";
     }
     console.error(error);
-    return report;
-  }
-
-  function showError(message: string) {
-    snackbar.open({ message, color: "error", timeout: 5000 });
   }
 
   // Upload a new report
@@ -190,17 +181,12 @@ export const useReportsStore = defineStore("reports", () => {
   };
 
   async function reloadAllReports() {
-    let failed = 0;
     for (const report of reports.value) {
       try {
         await reloadReport(report.id);
       } catch (error) {
         markApiError(report.id, error);
-        failed += 1;
       }
-    }
-    if (failed > 0) {
-      showError(`Could not load the status of ${failed} report${failed === 1 ? "" : "s"}.`);
     }
     const pending = reports.value.filter(report => !report.hasFinalStatus());
     for (const report of pending) {
