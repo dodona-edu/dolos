@@ -41,10 +41,10 @@
 
     <template #item.cluster="{ item }">
       <v-tooltip location="top">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             v-if="item.cluster !== ClusterRelation.NONE"
-            v-bind="props"
+            v-bind="activatorProps"
             :to="{ name: 'Cluster', params: { clusterId: item.clusterIndex } }"
             :color="item.cluster === ClusterRelation.SAME ? 'primary' : ''"
             size="small"

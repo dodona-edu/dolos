@@ -23,7 +23,10 @@ interface Props {
   width?: number;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  height: 450,
+  width: undefined,
+});
 const router = useRouter();
 const { filesActiveById } = storeToRefs(useFileStore());
 const { cutoff, cutoffDebounced } = storeToRefs(useSettingsStore());
@@ -53,7 +56,7 @@ const width = computed(() =>
   Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right)
 );
 const height = computed(
-  () => (props.height ?? 450) - margin.top - margin.bottom
+  () => props.height - margin.top - margin.bottom
 );
 
 // Heatmap D3

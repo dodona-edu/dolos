@@ -116,7 +116,10 @@ interface Props {
   selectedCluster?: Cluster | undefined;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  selectedNode: undefined,
+  selectedCluster: undefined,
+});
 
 const { clusterFilesSet, clusterAverageSimilarity } = useCluster(
   toRef(props, "selectedCluster")

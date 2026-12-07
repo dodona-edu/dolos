@@ -29,7 +29,7 @@
           {{ (endSimilarity * 100).toFixed(0) }}%.
         </div>
 
-        <v-btn variant="text" @click.prevent="clearSimilarityFilter" append-icon="mdi-close"> Clear filter </v-btn>
+        <v-btn variant="text" append-icon="mdi-close" @click.prevent="clearSimilarityFilter"> Clear filter </v-btn>
       </div>
     </v-alert>
 

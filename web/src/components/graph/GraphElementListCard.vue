@@ -24,6 +24,9 @@ interface Props {
   clickable?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  selectedFiles: undefined,
+  maxHeight: undefined,
+});
 </script>
 

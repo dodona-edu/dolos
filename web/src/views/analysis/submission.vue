@@ -81,7 +81,7 @@
             <v-card>
               <v-card-title>Information</v-card-title>
               <v-card-text>
-                <div class="info-item" v-if="hasLabels">
+                <div v-if="hasLabels" class="info-item">
                   <v-icon :color="label.color">mdi-label-outline</v-icon>
                   <label-text
                     :label="label.name"
@@ -95,7 +95,7 @@
                   <span>{{ file.shortPath }}</span>
                 </div>
 
-                <div class="info-item" v-if="hasTimestamps">
+                <div v-if="hasTimestamps" class="info-item">
                   <v-icon>mdi-clock-outline</v-icon>
                   <file-timestamp :file="file" long />
                 </div>

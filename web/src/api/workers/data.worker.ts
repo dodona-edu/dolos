@@ -20,7 +20,6 @@ export function parseFragments(
       active: true,
       left: dolosFragment.leftSelection,
       right: dolosFragment.rightSelection,
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       data: dolosFragment.mergedData!,
       occurrences: dolosFragment.pairs.map((occurrence): PairedOccurrence => {
         const kgram = kmersMap.get(occurrence.fingerprint.hash);

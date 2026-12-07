@@ -6,9 +6,9 @@
     >
       <label>
         <input
+          v-model="legendDatum.selected"
           :disabled="readonly"
           type="checkbox"
-          v-model="legendDatum.selected"
           class="legend-checkbox"
           @change="onCheckChange"
         />

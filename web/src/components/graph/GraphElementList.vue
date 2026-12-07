@@ -10,13 +10,13 @@
     <tbody class="graph-list-body">
       <router-link
         v-for="file in files"
-        :key="file.id"
         :id="`file-${file.id}`"
+        :key="file.id"
+        v-slot="{ navigate }"
         class="graph-list-row"
         :class="{ selected: selectedFiles?.includes(file) }"
         :to="{ name: 'Submission', params: { fileId: String(file.id) } }"
         custom
-        v-slot="{ navigate }"
       >
         <tr @click="navigate">
           <td class="d-flex align-center">
@@ -51,7 +51,10 @@ interface Props {
   clickable?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  selectedFiles: undefined,
+  maxHeight: undefined,
+});
 const { hasTimestamps } = storeToRefs(useFileStore());
 
 // List of files in the cluster.

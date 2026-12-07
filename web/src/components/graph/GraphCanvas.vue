@@ -57,6 +57,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  selectedNode: undefined,
+  selectedCluster: undefined,
+  width: undefined,
+  height: undefined,
   nodeTooltip: true,
   nodeSize: 7,
 });
