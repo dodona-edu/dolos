@@ -1,0 +1,6 @@
+// Knip adds every .d.ts of the tsconfig as an entry. The generated components .d.ts lists
+// every component in src/components, so leave it out to find unused components.
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["src/types/imports-components.d.ts"]
+}

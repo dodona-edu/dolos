@@ -76,6 +76,10 @@ jobs:
         working-directory: web
         run: npm run lint
 
+      - name: Find unused code 🧹
+        working-directory: web
+        run: npm run knip
+
   test:
     name: "Web 🌐 - test 🧪"
     runs-on: ubuntu-latest
