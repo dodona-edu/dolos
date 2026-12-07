@@ -1,7 +1,11 @@
 import { defineStore } from "pinia";
 import { shallowRef, computed, watch, ref, ComputedRef } from "vue";
 import { File, Legend, Pair } from "@/api/models";
-import { useLoaderStore, useSettingsStore, usePairStore } from "@/stores/report";
+import {
+  useLoaderStore,
+  useSettingsStore,
+  usePairStore,
+} from "@/stores/report";
 import { useAppMode } from "@/composables";
 import { FileRow, parseCsv, parseFiles } from "@/api/utils";
 import {
@@ -17,7 +21,7 @@ import {
  * real painted frame in between.
  */
 function nextPaint(): Promise<void> {
-  return new Promise(resolve =>
+  return new Promise((resolve) =>
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
   );
 }
@@ -60,9 +64,10 @@ export const useFileStore = defineStore("file", () => {
   });
 
   // The type annotation breaks a type inference cycle between the file and pair stores.
-  const scoringCalculator: ComputedRef<FileInterestingnessCalculator> = computed(
-    () => new FileInterestingnessCalculator(pairStore.pairsActiveList)
-  );
+  const scoringCalculator: ComputedRef<FileInterestingnessCalculator> =
+    computed(
+      () => new FileInterestingnessCalculator(pairStore.pairsActiveList)
+    );
   const scoredFiles = computed<Map<File, FileScoring>>(() => {
     const files = filesList.value;
     const calculator = scoringCalculator.value;
@@ -82,11 +87,8 @@ export const useFileStore = defineStore("file", () => {
         ])
       )
   );
-  const similaritiesList = computed<SimilarityScore[]>(
-    () =>
-      Array.from(similarities.value.values()).filter(
-        (s) => s !== null
-      )
+  const similaritiesList = computed<SimilarityScore[]>(() =>
+    Array.from(similarities.value.values()).filter((s) => s !== null)
   );
 
   // Functions

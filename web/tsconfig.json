@@ -12,13 +12,10 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "lib": ["esnext", "dom"],
-    "types": [
-      "node",
-      "vuetify"
-    ],
+    "types": ["node", "vuetify"],
     "paths": {
       "@/*": ["./src/*"]
-    },
+    }
   },
   "references": [{ "path": "./tsconfig.node.json" }],
   "include": [

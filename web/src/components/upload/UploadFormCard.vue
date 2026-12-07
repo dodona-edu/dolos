@@ -96,13 +96,16 @@ const handleError = (message: string): void => {
 const onSubmit = async (): Promise<void> => {
   // Make sure the form is valid.
   if (valid.value) {
-
     // Go to the next step.
     step.value = 2;
 
     // Upload the file.
     try {
-      const report = await reports.uploadReport(name.value ?? file.value!.name, file.value!, language.value ?? "");
+      const report = await reports.uploadReport(
+        name.value ?? file.value!.name,
+        file.value!,
+        language.value ?? ""
+      );
 
       // Set the report as active.
       reportActiveId.value = report.id;
@@ -111,14 +114,16 @@ const onSubmit = async (): Promise<void> => {
       if (axios.isAxiosError(e) && e.code == "ERR_NETWORK") {
         handleError("Could not connect to the API.");
       } else {
-        handleError("An error occurred while uploading the file: " + (e instanceof Error ? e.message : String(e)));
+        handleError(
+          "An error occurred while uploading the file: " +
+            (e instanceof Error ? e.message : String(e))
+        );
       }
     } finally {
       uploadProgress.value = 0;
     }
   }
 };
-
 
 // If the submitted report is ready, show the result page
 watch(
@@ -134,7 +139,9 @@ watch(
 
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
-        handleError(`An error occurred while analyzing the dataset (${report.error})`);
+        handleError(
+          `An error occurred while analyzing the dataset (${report.error})`
+        );
       }
     }
   },
@@ -142,7 +149,6 @@ watch(
     deep: true,
   }
 );
-
 </script>
 
 <template>
@@ -159,11 +165,21 @@ watch(
       <v-window v-model="step" class="upload-stepper">
         <v-window-item :value="1">
           <div v-if="error">
-          <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
-            {{ error }}
-          </v-alert>
-          <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr?.split('\n').length)" :model-value="stderr" />
-
+            <v-alert
+              v-if="error"
+              class="mb-4"
+              variant="tonal"
+              type="error"
+              density="compact"
+            >
+              {{ error }}
+            </v-alert>
+            <v-textarea
+              v-if="stderr"
+              readonly
+              :rows="Math.min(15, stderr?.split('\n').length)"
+              :model-value="stderr"
+            />
           </div>
 
           <v-form v-model="valid" class="mt-2" fast-fail @submit="onSubmit">
@@ -204,9 +220,9 @@ watch(
             />
 
             <p class="mt-4">
-              When you upload a dataset, it will be analyzed on our server.
-              Only you and the people you share the report with will be able
-              to view the analysis results.
+              When you upload a dataset, it will be analyzed on our server. Only
+              you and the people you share the report with will be able to view
+              the analysis results.
             </p>
             <v-checkbox
               v-model="accept"
@@ -234,7 +250,13 @@ watch(
         <v-window-item :value="2">
           <span>Uploading file...</span>
 
-          <v-progress-linear indeterminate reverse class="mt-2" color="primary" height="25" />
+          <v-progress-linear
+            indeterminate
+            reverse
+            class="mt-2"
+            color="primary"
+            height="25"
+          />
 
           <v-card-actions class="mt-4 pa-0">
             <v-spacer />
@@ -308,4 +330,3 @@ watch(
     </v-card-text>
   </v-card>
 </template>
-

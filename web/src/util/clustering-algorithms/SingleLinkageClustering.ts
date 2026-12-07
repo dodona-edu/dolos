@@ -21,7 +21,9 @@ export function singleLinkageCluster(
       // If it's actually connected to something, add it to the clusters list
       if (getClusterElements(cluster).size > 1) {
         clusters.push(cluster);
-        getClusterElements(cluster).forEach(el => alreadySeenFileSet.add(el.id));
+        getClusterElements(cluster).forEach((el) =>
+          alreadySeenFileSet.add(el.id)
+        );
       }
     }
   }
@@ -40,13 +42,13 @@ function exploreCluster(
   // Find applicable neighbours and add them
   const neighbours = graph
     .get(currentNode)
-    ?.filter(nb => !cluster.has(nb)) // no double edges
-    .filter(nb => nb.similarity >= similarity); // above minimum similarity
+    ?.filter((nb) => !cluster.has(nb)) // no double edges
+    .filter((nb) => nb.similarity >= similarity); // above minimum similarity
 
-  neighbours?.forEach(n => cluster.add(n));
+  neighbours?.forEach((n) => cluster.add(n));
 
   // Continue cluster exploration with newly found neighbours
-  neighbours?.forEach(n => {
+  neighbours?.forEach((n) => {
     exploreCluster(n.leftFile.id, graph, similarity, cluster);
     exploreCluster(n.rightFile.id, graph, similarity, cluster);
   });

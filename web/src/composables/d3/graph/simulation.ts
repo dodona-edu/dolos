@@ -4,10 +4,10 @@ import * as d3 from "d3";
 import { shallowRef, ShallowRef, watch } from "vue";
 
 export interface Simulation extends d3.Simulation<D3Node, D3Edge> {
-  paused: ShallowRef<boolean>,
-  links: (links: D3Edge[]) => void,
-  translation(): [number, number],
-  findNode(x: number, y: number, radius?: number): D3Node | undefined,
+  paused: ShallowRef<boolean>;
+  links: (links: D3Edge[]) => void;
+  translation(): [number, number];
+  findNode(x: number, y: number, radius?: number): D3Node | undefined;
   reheat(): void;
   redraw(): void;
 }
@@ -15,26 +15,31 @@ export interface Simulation extends d3.Simulation<D3Node, D3Edge> {
 function updateGroups(data: Data): void {
   for (const group of data.groups) {
     if (group.nodes.length > 2) {
-      group.hull = d3.polygonHull(group.nodes.map(node => [node.x, node.y]))!;
+      group.hull = d3.polygonHull(group.nodes.map((node) => [node.x, node.y]))!;
     } else if (group.nodes.length === 2) {
       // hull() doesn't work with two points, so we'll just draw a line.
       const [a, b] = group.nodes;
-      group.hull = [[a.x, a.y], [b.x, b.y]];
+      group.hull = [
+        [a.x, a.y],
+        [b.x, b.y],
+      ];
     } else {
       group.hull = [];
     }
   }
 }
 
-
-export function createSimulation(context: CanvasRenderingContext2D, data: Data): Simulation {
+export function createSimulation(
+  context: CanvasRenderingContext2D,
+  data: Data
+): Simulation {
   const distanceMin = 30;
   const distanceMax = 30;
 
   const forceLink = d3
     .forceLink<D3Node, D3Edge>(data.edges)
-    .id(d => d.id)
-    .distance(link => distanceMin + (distanceMax * (1 - link.similarity)));
+    .id((d) => d.id)
+    .distance((link) => distanceMin + distanceMax * (1 - link.similarity));
 
   const seed = 0.42;
   const simulation = d3
@@ -51,7 +56,6 @@ export function createSimulation(context: CanvasRenderingContext2D, data: Data):
     updateGroups(data);
     draw(context, data);
   }
-
 
   function translation(): [number, number] {
     return [context.canvas.width / 2, context.canvas.height / 2];
@@ -71,7 +75,7 @@ export function createSimulation(context: CanvasRenderingContext2D, data: Data):
 
   function reheat(): void {
     if (!paused.value) {
-      simulation.alpha(.5).restart();
+      simulation.alpha(0.5).restart();
     }
   }
 
@@ -90,6 +94,6 @@ export function createSimulation(context: CanvasRenderingContext2D, data: Data):
     findNode,
     reheat,
     redraw,
-    links
+    links,
   });
 }

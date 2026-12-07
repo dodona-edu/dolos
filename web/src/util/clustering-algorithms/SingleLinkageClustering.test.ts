@@ -16,7 +16,9 @@ describe("singleLinkageCluster", () => {
     const clusters = singleLinkageCluster(pairs, files, 0.5);
 
     expect(clusters).toHaveLength(1);
-    const ids = new Set(Array.from(getClusterElements(clusters[0])).map((f) => f.id));
+    const ids = new Set(
+      Array.from(getClusterElements(clusters[0])).map((f) => f.id)
+    );
     expect(ids).toEqual(new Set([1, 2, 3]));
   });
 

@@ -16,16 +16,10 @@
           <v-form class="graph-settings">
             <similarity-setting />
 
-            <v-checkbox
-              v-model="showSingletons"
-              label="Display singletons"
-            />
+            <v-checkbox v-model="showSingletons" label="Display singletons" />
           </v-form>
 
-          <graph-legend
-            v-if="showLegend"
-            v-model:legend="legend"
-          />
+          <graph-legend v-if="showLegend" v-model:legend="legend" />
 
           <graph-selected-info
             :current-clustering="clustering"

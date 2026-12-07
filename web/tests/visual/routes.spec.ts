@@ -39,7 +39,12 @@ type Route = {
 const ROUTES: Route[] = [
   { name: "01-overview", hash: "#/", ready: ".hero-title" },
   { name: "02-pairs", hash: "#/pairs" },
-  { name: "03-pair", hash: "#/pairs/48730", ready: ".monaco-editor", maxDiffPixelRatio: 0.05 },
+  {
+    name: "03-pair",
+    hash: "#/pairs/48730",
+    ready: ".monaco-editor",
+    maxDiffPixelRatio: 0.05,
+  },
   { name: "04-submissions", hash: "#/submissions" },
   { name: "05-submission", hash: "#/submissions/1" },
   { name: "06-graph", hash: "#/graph", canvas: true },
@@ -108,18 +113,29 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
   await page.goto(`/${route.hash}`);
   // The analysis layout shows <page-loading class="page-loading"> until every
   // store is hydrated; wait for it to disappear.
-  await page.locator(".page-loading").waitFor({ state: "detached", timeout: 120_000 });
+  await page
+    .locator(".page-loading")
+    .waitFor({ state: "detached", timeout: 120_000 });
   if (route.expectError) {
     // This route intentionally lands on an error page (e.g. the share view on a
     // failed report); wait for it instead of asserting it's absent.
-    await page.locator(".page-error").first().waitFor({ state: "visible", timeout: 60_000 });
+    await page
+      .locator(".page-error")
+      .first()
+      .waitFor({ state: "visible", timeout: 60_000 });
   } else {
     // Surface a hydration failure clearly instead of a blank screenshot.
-    await expect(page.locator(".page-error"), `route ${route.hash} errored`).toHaveCount(0);
+    await expect(
+      page.locator(".page-error"),
+      `route ${route.hash} errored`
+    ).toHaveCount(0);
   }
 
   if (route.ready) {
-    await page.locator(route.ready).first().waitFor({ state: "visible", timeout: 60_000 });
+    await page
+      .locator(route.ready)
+      .first()
+      .waitFor({ state: "visible", timeout: 60_000 });
   }
   if (route.canvas) {
     await waitForCanvasStable(page);
@@ -130,7 +146,9 @@ for (const route of ROUTES) {
   test(route.name, async ({ page }) => {
     await gotoRoute(page, route);
     await expect(page).toHaveScreenshot(`${route.name}.png`, {
-      ...(route.maxDiffPixelRatio ? { maxDiffPixelRatio: route.maxDiffPixelRatio } : {}),
+      ...(route.maxDiffPixelRatio
+        ? { maxDiffPixelRatio: route.maxDiffPixelRatio }
+        : {}),
     });
   });
 }

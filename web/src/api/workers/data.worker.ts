@@ -8,7 +8,12 @@ import {
   PairedOccurrence,
   Hash,
 } from "@/api/models";
-import { Fragment as DolosFragment, FingerprintIndex, TokenizedFile, Pair as DolosPair } from "@dodona/dolos-core";
+import {
+  Fragment as DolosFragment,
+  FingerprintIndex,
+  TokenizedFile,
+  Pair as DolosPair,
+} from "@dodona/dolos-core";
 
 // Parse a list of Dolos fragments into a list of fragment models.
 export function parseFragments(
@@ -24,7 +29,9 @@ export function parseFragments(
       occurrences: dolosFragment.pairs.map((occurrence): PairedOccurrence => {
         const kgram = kmersMap.get(occurrence.fingerprint.hash);
         if (kgram === undefined) {
-          throw new Error(`Kgram hash not found: ${occurrence.fingerprint.hash}`);
+          throw new Error(
+            `Kgram hash not found: ${occurrence.fingerprint.hash}`
+          );
         }
         return {
           kgram,
@@ -36,7 +43,11 @@ export function parseFragments(
   });
 }
 
-function getIgnoredKgrams(reportPair: DolosPair, leftFile: TokenizedFile, rightFile: TokenizedFile) {
+function getIgnoredKgrams(
+  reportPair: DolosPair,
+  leftFile: TokenizedFile,
+  rightFile: TokenizedFile
+) {
   const leftIgnoredKgrams = [];
   const rightIgnoredKgrams = [];
 
@@ -56,7 +67,7 @@ function getIgnoredKgrams(reportPair: DolosPair, leftFile: TokenizedFile, rightF
 
   return {
     leftIgnoredKgrams,
-    rightIgnoredKgrams
+    rightIgnoredKgrams,
   };
 }
 
@@ -66,11 +77,13 @@ export function populateFragments(
   metadata: Metadata,
   kgrams: Kgram[],
   ignoredKgrams: Kgram[],
-  ignoredFile?: File,
+  ignoredFile?: File
 ): Pair {
   const { kgramLength, kgramsInWindow } = metadata;
   if (typeof kgramLength !== "number" || typeof kgramsInWindow !== "number") {
-    throw new Error("The report metadata has no numeric kgramLength or kgramsInWindow.");
+    throw new Error(
+      "The report metadata has no numeric kgramLength or kgramsInWindow."
+    );
   }
   const kmers = kgrams;
 
@@ -82,12 +95,12 @@ export function populateFragments(
     const ignored = fileToTokenizedFile(ignoredFile);
     index.addIgnoredFile(ignored);
   }
-  index.addIgnoredHashes(ignoredKgrams.map(k => k.hash));
+  index.addIgnoredHashes(ignoredKgrams.map((k) => k.hash));
   const reportPair = index.getPair(leftFile, rightFile);
 
   const kmersMap: Map<Hash, Kgram> = new Map();
   // kmers is sparse (indexed by id); forEach skips the holes.
-  kmers.forEach(kmer => kmersMap.set(kmer.hash, kmer));
+  kmers.forEach((kmer) => kmersMap.set(kmer.hash, kmer));
   const ignoredKgramsMap = getIgnoredKgrams(reportPair, leftFile, rightFile);
 
   pair.fragments = parseFragments(reportPair.buildFragments(), kmersMap);

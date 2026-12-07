@@ -27,20 +27,21 @@ const search = ref("");
                 <v-col cols="12" md="6">
                   <v-card-title> Previous analysis results </v-card-title>
                   <v-card-subtitle>
-                    View the analysis results of previous uploads on this computer.
+                    View the analysis results of previous uploads on this
+                    computer.
                   </v-card-subtitle>
                 </v-col>
 
                 <v-col cols="12" md="6">
                   <v-text-field
-                      v-model="search"
-                      class="mx-4"
-                      prepend-inner-icon="mdi-magnify"
-                      label="Search"
-                      single-line
-                      hide-details
-                      variant="outlined"
-                      density="compact"
+                    v-model="search"
+                    class="mx-4"
+                    prepend-inner-icon="mdi-magnify"
+                    label="Search"
+                    single-line
+                    hide-details
+                    variant="outlined"
+                    density="compact"
                   />
                 </v-col>
               </v-row>
@@ -49,21 +50,27 @@ const search = ref("");
             </v-card>
           </v-col>
 
-        <v-col cols="12">
-          <v-card>
-            <v-card-title>Need help?</v-card-title>
-            <v-card-text>
-              Reach out if you have any problems, suggestions or feedback.
-            </v-card-text>
-            <v-card-actions>
-              <v-btn color="primary" variant="text" href="https://dodona.ugent.be/en/contact">Contact us</v-btn>
-              <v-btn variant="text" href="https://dolos.ugent.be">View documentation</v-btn>
-            </v-card-actions>
-          </v-card>
-        </v-col>
+          <v-col cols="12">
+            <v-card>
+              <v-card-title>Need help?</v-card-title>
+              <v-card-text>
+                Reach out if you have any problems, suggestions or feedback.
+              </v-card-text>
+              <v-card-actions>
+                <v-btn
+                  color="primary"
+                  variant="text"
+                  href="https://dodona.ugent.be/en/contact"
+                  >Contact us</v-btn
+                >
+                <v-btn variant="text" href="https://dolos.ugent.be"
+                  >View documentation</v-btn
+                >
+              </v-card-actions>
+            </v-card>
+          </v-col>
         </v-row>
       </v-col>
-
     </v-row>
   </div>
 </template>

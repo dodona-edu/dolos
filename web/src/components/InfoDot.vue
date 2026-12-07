@@ -1,7 +1,9 @@
 <template>
   <v-tooltip location="top">
     <template #activator="{ props }">
-      <v-icon v-bind="props" size="small" color="medium-emphasis">mdi-information</v-icon>
+      <v-icon v-bind="props" size="small" color="medium-emphasis"
+        >mdi-information</v-icon
+      >
     </template>
 
     <span class="tooltip">

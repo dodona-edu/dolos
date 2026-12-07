@@ -2,13 +2,13 @@ import * as d3 from "d3";
 type SelectionListener<T> = (data: T[]) => void;
 
 export interface xCoord {
-  x?: number
+  x?: number;
 }
 
 interface SvgSize {
-  width: number,
-  height: number,
-  margin: {left: number, right: number, top: number, bottom: number}
+  width: number;
+  height: number;
+  margin: { left: number; right: number; top: number; bottom: number };
 }
 
 export class SelectionTool<T extends xCoord> {
@@ -21,7 +21,7 @@ export class SelectionTool<T extends xCoord> {
     private data: T[],
     private size: () => SvgSize,
     private selectionListener: SelectionListener<T>,
-    private selectionMargin = 10,
+    private selectionMargin = 10
   ) {
     this.initalizeOnHover();
   }
@@ -73,7 +73,9 @@ export class SelectionTool<T extends xCoord> {
     });
 
     this.svg.on("mouseleave", () => {
-      if (!this.selected) { this.svg.select(".selectionLine1").attr("visibility", "hidden"); }
+      if (!this.selected) {
+        this.svg.select(".selectionLine1").attr("visibility", "hidden");
+      }
     });
   }
 
@@ -121,14 +123,19 @@ export class SelectionTool<T extends xCoord> {
       .attr("visibility", "visible");
 
     this.selectionListener(
-      this.getSelectionData(Math.min(xCoord, this.draggingStartedPoint), Math.max(xCoord, this.draggingStartedPoint))
+      this.getSelectionData(
+        Math.min(xCoord, this.draggingStartedPoint),
+        Math.max(xCoord, this.draggingStartedPoint)
+      )
     );
   }
 
   private getSelectionData(minCoord: number, maxCoord: number): T[] {
     const x = (d: T): number => d.x || 0;
     return this.data.filter(
-      d => x(d) > minCoord - this.size().margin.left &&
-        x(d) < maxCoord - this.size().margin.left);
+      (d) =>
+        x(d) > minCoord - this.size().margin.left &&
+        x(d) < maxCoord - this.size().margin.left
+    );
   }
 }

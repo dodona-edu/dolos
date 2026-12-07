@@ -16,9 +16,7 @@ const emit = defineEmits(["update:open", "open:share", "open:delete"]);
 const open = useVModel(props, "open", emit);
 const reports = useReportsStore();
 
-const reportRoute = computed(() =>
-  reports.getReportRouteById(props.report.id)
-);
+const reportRoute = computed(() => reports.getReportRouteById(props.report.id));
 const reportDate = computed(() =>
   DateTime.fromISO(props.report.date ?? "").toLocaleString(
     DateTime.DATETIME_FULL
@@ -43,7 +41,7 @@ const isDone = computed(
         <v-spacer />
         <v-btn icon="mdi-close" variant="text" @click="open = false" />
       </v-card-title>
-      <v-divider/>
+      <v-divider />
 
       <v-card-text>
         <v-list class="info-list" density="compact">
@@ -99,12 +97,14 @@ const isDone = computed(
           </v-alert>
           <v-expand-transition>
             <div>
-              <v-textarea readonly rows="15" :model-value="props.report.stderr" />
+              <v-textarea
+                readonly
+                rows="15"
+                :model-value="props.report.stderr"
+              />
             </div>
           </v-expand-transition>
         </v-card-text>
-
-
       </template>
 
       <!-- Status: Finished -->
@@ -120,8 +120,10 @@ const isDone = computed(
       <template v-else-if="props.report.status === 'purged'">
         <v-card-text>
           <v-alert type="warning" variant="tonal" class="mt-2 mb-0">
-            This report has been deleted on the server and is no longer available.<br />
-            Old reports are automatically deleted after 30 days to save storage space.
+            This report has been deleted on the server and is no longer
+            available.<br />
+            Old reports are automatically deleted after 30 days to save storage
+            space.
           </v-alert>
         </v-card-text>
       </template>
@@ -152,10 +154,10 @@ const isDone = computed(
 
         <!-- Download ZIP -->
         <v-btn
-            v-if="props.report.datasetURL"
-            variant="text"
-            color="primary"
-            :href="props.report.datasetURL"
+          v-if="props.report.datasetURL"
+          variant="text"
+          color="primary"
+          :href="props.report.datasetURL"
         >
           Dataset
           <v-icon end>mdi-download</v-icon>

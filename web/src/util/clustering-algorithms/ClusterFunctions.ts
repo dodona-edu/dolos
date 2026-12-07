@@ -5,8 +5,8 @@ import { Cluster, ClusteringGraph, Edge } from "./ClusterTypes";
 export function getClusterElements(cluster: Cluster): Set<File> {
   const set = new Set<File>();
 
-  cluster.forEach(v => set.add(v.leftFile));
-  cluster.forEach(v => set.add(v.rightFile));
+  cluster.forEach((v) => set.add(v.leftFile));
+  cluster.forEach((v) => set.add(v.rightFile));
 
   return set;
 }

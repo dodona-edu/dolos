@@ -55,7 +55,11 @@ const calculateBinColor = (x0: number, x1: number): string => {
   const defaultColor = "#1976D2";
   const warningColor = "#ff5252";
 
-  if (lineValue.value && (x0 || 0) < lineValue.value && (x1 || 0) >= lineValue.value) {
+  if (
+    lineValue.value &&
+    (x0 || 0) < lineValue.value &&
+    (x1 || 0) >= lineValue.value
+  ) {
     return warningColor;
   }
 

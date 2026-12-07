@@ -12,18 +12,31 @@ export class Data {
   public update(nodes: Node[], edges: Edge[], clusters: Group[]): void {
     const oldNodesById = this.nodesById;
     const oldEdgesById = this.edgesById;
-    this.nodesById = new Map(nodes.map(node => [node.id, oldNodesById.get(node.id) || new D3Node(node)]));
-    this.edgesById = new Map(edges.map(edge => [
-      edge.id,
-      oldEdgesById.get(edge.id) ||
-      new D3Edge(edge, this.nodesById.get(edge.sourceId)!, this.nodesById.get(edge.targetId)!)
-    ]));
+    this.nodesById = new Map(
+      nodes.map((node) => [
+        node.id,
+        oldNodesById.get(node.id) || new D3Node(node),
+      ])
+    );
+    this.edgesById = new Map(
+      edges.map((edge) => [
+        edge.id,
+        oldEdgesById.get(edge.id) ||
+          new D3Edge(
+            edge,
+            this.nodesById.get(edge.sourceId)!,
+            this.nodesById.get(edge.targetId)!
+          ),
+      ])
+    );
     this.nodes = Array.from(this.nodesById.values());
     this.edges = Array.from(this.edgesById.values());
 
     this.groups = [];
     for (const cluster of clusters) {
-      const nodes = cluster.nodeIds.map(id => this.nodesById.get(id)).filter(node => node !== undefined);
+      const nodes = cluster.nodeIds
+        .map((id) => this.nodesById.get(id))
+        .filter((node) => node !== undefined);
       if (nodes.length === 0) continue;
 
       const d3Cluster = new D3Group(cluster, nodes);
@@ -63,7 +76,7 @@ export class D3Node implements Node {
   fy?: number | null;
   group?: D3Group;
   neighbors: D3Node[] = [];
-  edges: D3Edge[]= [];
+  edges: D3Edge[] = [];
   color: string;
   timestamp?: Date;
 
@@ -103,7 +116,6 @@ export class D3Edge implements Edge {
     this.width = 4 * Math.pow(Math.max(0.4, (edge.similarity - 0.75) / 0.2), 2);
   }
 }
-
 
 export interface Group {
   id: number;

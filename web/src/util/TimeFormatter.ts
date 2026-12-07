@@ -6,8 +6,9 @@ import * as d3 from "d3";
  * @param date Date object to convert
  */
 export function formatShortDateTime(date: Date | string): string {
-    const dateTime = date instanceof Date ? DateTime.fromJSDate(date) : DateTime.fromISO(date);
-    return dateTime.toLocaleString(DateTime.DATETIME_SHORT);
+  const dateTime =
+    date instanceof Date ? DateTime.fromJSDate(date) : DateTime.fromISO(date);
+  return dateTime.toLocaleString(DateTime.DATETIME_SHORT);
 }
 
 /**
@@ -15,7 +16,8 @@ export function formatShortDateTime(date: Date | string): string {
  * @param date Date object to convert
  */
 export function formatLongDateTime(date: Date | string): string {
-  const dateTime = date instanceof Date ? DateTime.fromJSDate(date) : DateTime.fromISO(date);
+  const dateTime =
+    date instanceof Date ? DateTime.fromJSDate(date) : DateTime.fromISO(date);
   return dateTime.toLocaleString({
     weekday: "short",
     month: "short",

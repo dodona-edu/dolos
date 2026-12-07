@@ -1,11 +1,7 @@
 <template>
   <v-tooltip location="top">
     <template #activator="{ props: activatorProps }">
-      <span
-        class="label-dot"
-        v-bind="activatorProps"
-        :style="style"
-      />
+      <span class="label-dot" v-bind="activatorProps" :style="style" />
     </template>
     <span>{{ label }}</span>
   </v-tooltip>

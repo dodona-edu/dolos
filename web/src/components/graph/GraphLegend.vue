@@ -53,18 +53,18 @@ const onCheckChange = (): void => {
   li {
     display: block;
 
-  span.legend-color {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    border: 2px white solid;
-  }
+    span.legend-color {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      border: 2px white solid;
+    }
 
     input.legend-checkbox {
       display: none;
 
       &:not(:checked) {
-      & + .legend-label {
+        & + .legend-label {
           opacity: 0.3;
         }
       }

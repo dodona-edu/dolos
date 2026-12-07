@@ -16,13 +16,16 @@
           <v-card-title class="pb-0">Report info</v-card-title>
 
           <v-list class="info-list" density="compact">
-
             <v-list-item v-if="createdAt">
               <v-tooltip location="top">
                 <template #activator="{ props }">
                   <v-icon v-bind="props" start>mdi-clock-outline</v-icon>
                   <span>
-                    {{ DateTime.fromISO(createdAt).toLocaleString(DateTime.DATETIME_FULL) }}
+                    {{
+                      DateTime.fromISO(createdAt).toLocaleString(
+                        DateTime.DATETIME_FULL
+                      )
+                    }}
                   </span>
                 </template>
                 <span>Report creation date</span>
@@ -189,7 +192,12 @@
 
           <v-card-actions>
             <v-spacer />
-            <v-btn color="primary" variant="text" block :to="{ name: 'Submissions' }">
+            <v-btn
+              color="primary"
+              variant="text"
+              block
+              :to="{ name: 'Submissions' }"
+            >
               <span v-if="filesCount > 1">
                 View all {{ filesCount }} submissions
               </span>
@@ -217,7 +225,12 @@
 
           <v-card-actions>
             <v-spacer />
-            <v-btn color="primary" variant="text" block :to="{ name: 'Clusters' }">
+            <v-btn
+              color="primary"
+              variant="text"
+              block
+              :to="{ name: 'Clusters' }"
+            >
               <span v-if="clustersCount > 1">
                 View all {{ clustersCount }} clusters
               </span>
@@ -286,7 +299,8 @@ const similarities = computed(() =>
 
 // Average maximum similarity.
 const averageSimilarity = computed(() => {
-  const mean = similarities.value.reduce((a, b) => a + b, 0) / similarities.value.length;
+  const mean =
+    similarities.value.reduce((a, b) => a + b, 0) / similarities.value.length;
   return isNaN(mean) ? 0 : mean;
 });
 
@@ -324,12 +338,11 @@ const calculateBinColor = (x0: number, x1: number): string => {
   // x1 represents the end value of the bin.
   return x1 <= settingsStore.cutoff ? "rgba(25, 118, 210, 0.25)" : "#1976D2";
 };
-
 </script>
 
 <style lang="scss" scoped>
-@use 'sass:map';
-@use 'vuetify/settings' as vuetify;
+@use "sass:map";
+@use "vuetify/settings" as vuetify;
 
 .hero {
   &-title {
@@ -428,7 +441,7 @@ const calculateBinColor = (x0: number, x1: number): string => {
     // Below the md breakpoint the columns stack, so there is no sibling column
     // to stretch this card against and the flex-basis:0 box would collapse to
     // nothing. Give it a real height to fall back on.
-    @media (max-width: (map.get(vuetify.$grid-breakpoints, 'md') - 0.02)) {
+    @media (max-width: (map.get(vuetify.$grid-breakpoints, "md") - 0.02)) {
       flex: none;
       height: 300px;
     }

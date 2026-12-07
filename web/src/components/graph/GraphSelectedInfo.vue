@@ -8,7 +8,11 @@
           <v-list class="selected-info-list" density="compact">
             <v-list-item class="selected-info-list-item">
               <v-icon start>mdi-account-outline</v-icon>
-              <span>{{ selectedNode.extra.fullName || selectedNode.shortPath || "unknown" }}</span>
+              <span>{{
+                selectedNode.extra.fullName ||
+                selectedNode.shortPath ||
+                "unknown"
+              }}</span>
             </v-list-item>
 
             <v-list-item class="selected-info-list-item">
@@ -19,7 +23,9 @@
                     :color="selectedNodeLegend?.color || 'grey'"
                   />
                 </div>
-                <span class="ml-4">{{ selectedNodeLegend?.name || "unknown" }}</span>
+                <span class="ml-4">{{
+                  selectedNodeLegend?.name || "unknown"
+                }}</span>
               </div>
             </v-list-item>
 
@@ -60,14 +66,14 @@
 
             <v-list-item class="selected-info-list-item">
               <v-icon start>mdi-approximately-equal</v-icon>
-              <span>{{ (clusterAverageSimilarity * 100).toFixed(2) }}% average similarity</span>
+              <span
+                >{{ (clusterAverageSimilarity * 100).toFixed(2) }}% average
+                similarity</span
+              >
             </v-list-item>
           </v-list>
 
-          <graph-element-list
-            :cluster="selectedCluster"
-            max-height="30vh"
-          />
+          <graph-element-list :cluster="selectedCluster" max-height="30vh" />
 
           <v-card-actions>
             <v-spacer />

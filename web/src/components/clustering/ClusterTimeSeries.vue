@@ -67,9 +67,7 @@ const size = useElementSize(timeseriesElement);
 const width = computed(
   () => (props.width ?? size.width.value) - margin.left - margin.right
 );
-const height = computed(
-  () => props.height - margin.top - margin.bottom
-);
+const height = computed(() => props.height - margin.top - margin.bottom);
 
 // Timeseries D3
 const timeseries = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -121,7 +119,7 @@ const draw = (): void => {
     .domain(
       d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [
         Date,
-        Date
+        Date,
       ]
     )
     .range([0, width.value]);
@@ -151,10 +149,7 @@ const draw = (): void => {
     .attr("visibility", (d) => getVisibility(d.file))
     .on("mouseover", (e: MouseEvent, node) => {
       if (!props.nodeTooltip) return;
-      tooltip.onMouseOver(
-        e,
-        node.file.extra.fullName ?? node.file.shortPath
-      );
+      tooltip.onMouseOver(e, node.file.extra.fullName ?? node.file.shortPath);
     })
     .on("mousemove", (e: MouseEvent) => {
       if (!props.nodeTooltip) return;

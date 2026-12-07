@@ -10,7 +10,6 @@ export function createTooltips(
 ): (s: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => void {
   const tooltip = useD3Tooltip({ relativeToTarget: true, parent });
   const showTooltip = (event: MouseEvent): void => {
-
     const node = simulation.findNode(event.offsetX, event.offsetY, 10);
     if (node) {
       const [tx, ty] = simulation.translation();
@@ -20,7 +19,9 @@ export function createTooltips(
       tooltip.hide();
     }
   };
-  return (selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => {
+  return (
+    selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>
+  ) => {
     selection
       .on("mouseover", showTooltip)
       .on("mousemove", showTooltip)
@@ -38,12 +39,17 @@ interface DragSubjectEvent {
   sourceEvent: MouseEvent;
 }
 
-export function createDrag(simulation: Simulation): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
+export function createDrag(
+  simulation: Simulation
+): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
   let startX: number;
   let startY: number;
 
-  return d3.drag<HTMLCanvasElement, D3Node, D3Node>()
-    .subject((event: DragSubjectEvent) => simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!)
+  return d3
+    .drag<HTMLCanvasElement, D3Node, D3Node>()
+    .subject((event: DragSubjectEvent) =>
+      simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!
+    )
     .on("start", (event: DragEvent) => {
       startX = event.subject.x;
       startY = event.subject.y;
@@ -58,7 +64,8 @@ export function createDrag(simulation: Simulation): d3.DragBehavior<HTMLCanvasEl
     .on("end", (event: DragEvent) => {
       const dx = event.x - startX;
       const dy = event.y - startY;
-      if (dx*dx + dy*dy > 1 && !event.active && !simulation.paused.value) simulation.reheat();
+      if (dx * dx + dy * dy > 1 && !event.active && !simulation.paused.value)
+        simulation.reheat();
       event.subject.fx = null;
       event.subject.fy = null;
     });
@@ -72,22 +79,21 @@ export function createSelect(
   onNodeClick?: (node: Node) => void
 ): (s: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => void {
   return (canvas: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => {
-    canvas
-      .on("click", (event: MouseEvent) => {
-        const node = simulation.findNode(event.offsetX, event.offsetY, 30);
-        if (node) {
-          selectedNode.value = node;
-          selectedCluster.value = node.group;
-          data.selectedNode = node;
-          data.selectedGroup = node.group;
-          if (onNodeClick) onNodeClick(node);
-        } else {
-          data.selectedNode = undefined;
-          data.selectedGroup = undefined;
-          selectedNode.value = undefined;
-          selectedCluster.value = undefined;
-        }
-        simulation.redraw();
-      });
+    canvas.on("click", (event: MouseEvent) => {
+      const node = simulation.findNode(event.offsetX, event.offsetY, 30);
+      if (node) {
+        selectedNode.value = node;
+        selectedCluster.value = node.group;
+        data.selectedNode = node;
+        data.selectedGroup = node.group;
+        if (onNodeClick) onNodeClick(node);
+      } else {
+        data.selectedNode = undefined;
+        data.selectedGroup = undefined;
+        selectedNode.value = undefined;
+        selectedCluster.value = undefined;
+      }
+      simulation.redraw();
+    });
   };
 }

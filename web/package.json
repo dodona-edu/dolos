@@ -19,9 +19,11 @@
     "test:watch": "vitest",
     "test:visual": "playwright test",
     "test:visual:docker": "docker run --rm --init -v \"$PWD/..\":/dolos -w /dolos/web -u \"$(id -u):$(id -g)\" -e HOME=/tmp -e CI mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-noble npx playwright test",
-    "lint": "eslint .",
-    "check": "vue-tsc --noEmit && tsc -p tsconfig.node.json --noEmit && eslint .",
-    "knip": "knip --tsConfig tsconfig.knip.json"
+    "lint": "eslint . --max-warnings 0",
+    "check": "vue-tsc --noEmit && tsc -p tsconfig.node.json --noEmit && eslint . --max-warnings 0",
+    "knip": "knip --tsConfig tsconfig.knip.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@dodona/dolos-core": "1.2.2",
@@ -53,6 +55,7 @@
     "monaco-editor": "^0.58.0",
     "papaparse": "^5.7.1",
     "pinia": "^4.1.0",
+    "prettier": "3.10.2",
     "sass": "^1.108.2",
     "slugify": "^1.6.6",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

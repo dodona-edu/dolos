@@ -21,10 +21,12 @@ const reports = useReportsStore();
 const search = useVModel(props, "search", emit);
 
 // Table sort.
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: "date",
-  order: "desc"
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "date",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed<DataTableHeader[]>(() => [
@@ -50,7 +52,7 @@ const items = computed(() =>
 const selectedReportId = ref<string | undefined>();
 const selectedReport = computed(() => {
   if (selectedReportId.value) {
-    return reports.getReportById(selectedReportId.value)
+    return reports.getReportById(selectedReportId.value);
   } else {
     return undefined;
   }
@@ -61,7 +63,10 @@ const deleteDialog = ref(false);
 const shareDialog = ref(false);
 
 // Open the dialog for a specific report.
-const openInfoDialog = (e: Event, value: { item: { report: Report } }): void => {
+const openInfoDialog = (
+  e: Event,
+  value: { item: { report: Report } }
+): void => {
   selectedReportId.value = value.item.report.id;
   infoDialog.value = true;
 };
@@ -96,7 +101,7 @@ const openShareDialog = (item: { report: Report }): void => {
       </template>
 
       <template #item.date="{ item }">
-        <file-timestamp :timestamp="item.date" long/>
+        <file-timestamp :timestamp="item.date" long />
       </template>
 
       <!-- Actions -->
@@ -121,8 +126,9 @@ const openShareDialog = (item: { report: Report }): void => {
       </template>
 
       <template #no-data>
-        Your uploads will appear here.
-        See our <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a report.
+        Your uploads will appear here. See our
+        <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a
+        report.
       </template>
     </v-data-table>
 

@@ -2,9 +2,7 @@
   <div class="submissions">
     <v-row class="pb-4 align-center">
       <v-col cols="12" md="6">
-        <h2 class="heading-title">
-          Clusters
-        </h2>
+        <h2 class="heading-title">Clusters</h2>
         <div class="heading-subtitle text-medium-emphasis">
           All clusters, formed by the similarity threshold.
         </div>

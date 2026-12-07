@@ -52,7 +52,9 @@
               v-if="props.order"
               v-bind="activatorProps"
               class="me-1"
-              :class="item.order === 1 ? 'text-primary' : 'text-medium-emphasis'"
+              :class="
+                item.order === 1 ? 'text-primary' : 'text-medium-emphasis'
+              "
             >
               #{{ item.order }}
             </span>
@@ -113,10 +115,12 @@ const searchValue = useVModel(props, "search", emit);
 // Table sort
 const sortBy = computed<DataTableSortItem[]>(() => {
   if (props.disableSorting) return [];
-  return [{
-    key: "similarity",
-    order: "desc",
-  }]
+  return [
+    {
+      key: "similarity",
+      order: "desc",
+    },
+  ];
 });
 
 // Table headers
@@ -200,4 +204,3 @@ const rowClicked = (e: Event, value: { item: { id: number } }): void => {
   void router.push({ name: "Submission", params: { fileId: value.item.id } });
 };
 </script>
-

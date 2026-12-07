@@ -67,8 +67,12 @@ const margin = {
 // Container size
 const size = useElementSize(histogramElement);
 // Width & height
-const width = computed<number>(() => Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0));
-const height = computed<number>(() => Math.max(props.height - margin.top - margin.bottom, 0));
+const width = computed<number>(() =>
+  Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0)
+);
+const height = computed<number>(() =>
+  Math.max(props.height - margin.top - margin.bottom, 0)
+);
 
 // Histogram D3
 const histogramChart = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -113,7 +117,8 @@ const draw = (): void => {
   // X-ticks
   const xDomain = x.domain();
   const xTicks = x.ticks(props.ticks);
-  const xTicksAjusted = xTicks[xTicks.length - 1] === xDomain[1] ? xTicks.slice(0, -1) : xTicks;
+  const xTicksAjusted =
+    xTicks[xTicks.length - 1] === xDomain[1] ? xTicks.slice(0, -1) : xTicks;
 
   // Histogram
   const histogram = d3.bin().domain([0, 1]).thresholds(xTicksAjusted);
@@ -235,7 +240,7 @@ const draw = (): void => {
       .attr("stroke-width", 1)
       .attr("pointer-events", "none")
       .attr("z-index", 2);
-    
+
     // Line text
     if (props.lineText) {
       histogramChart
@@ -263,7 +268,10 @@ watch(width, () => draw());
 watch(binsData, () => draw());
 
 // Update the histogram when the line value changes.
-watch(() => props.lineValue, () => draw());
+watch(
+  () => props.lineValue,
+  () => draw()
+);
 
 onMounted(() => {
   histogramElement.value?.prepend(histogramChart.node() ?? "");

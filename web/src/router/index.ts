@@ -3,9 +3,11 @@ import AnalysisLayout from "@/layouts/AnalysisLayout.vue";
 import UploadLayout from "@/layouts/UploadLayout.vue";
 
 // Upload path
-const uploadPathPrefix = import.meta.env.VITE_MODE === "server" ? "/" : "/upload";
+const uploadPathPrefix =
+  import.meta.env.VITE_MODE === "server" ? "/" : "/upload";
 // Analysis path
-const analysisPathPrefix = import.meta.env.VITE_MODE === "server" ? "/reports/:referenceId" : "/";
+const analysisPathPrefix =
+  import.meta.env.VITE_MODE === "server" ? "/reports/:referenceId" : "/";
 
 const routes = [
   {
@@ -84,6 +86,5 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
 });
-
 
 export default router;

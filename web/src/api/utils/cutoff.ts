@@ -28,7 +28,6 @@ function getBinnedCount(pairs: Pair[], step = 0.05): number[] {
   return results;
 }
 
-
 /**
  * Calculate the weighted distribution index.
  * @param index
@@ -103,7 +102,7 @@ export function guessSimilarityThreshold(pairs: Pair[], step = 0.03): number {
   );
 
   // Convert the bin index with the lowest weight back to the similarity value this index represents
-  const likelyMinimum = localMinima[indexMin] * step + (step / 2);
+  const likelyMinimum = localMinima[indexMin] * step + step / 2;
 
   // Sometimes, there are very few local minima, which results in a very low threshold.
   // To avoid this, the threshold should be at least the mean of the pairwise similarities.

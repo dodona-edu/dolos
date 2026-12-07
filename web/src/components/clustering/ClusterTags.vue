@@ -3,12 +3,7 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  shallowRef,
-  computed,
-  watch,
-  onMounted,
-} from "vue";
+import { shallowRef, computed, watch, onMounted } from "vue";
 import { useElementSize } from "@vueuse/core";
 import { File } from "@/api/models";
 import { useD3Tooltip } from "@/composables";
@@ -57,7 +52,7 @@ const draw = (): void => {
   const groups = listContent
     .attr(
       "transform",
-      `translate(${elementIdealWidth / 2}, ${((elementIdealWidth) / 2) + 1.5})`
+      `translate(${elementIdealWidth / 2}, ${elementIdealWidth / 2 + 1.5})`
     )
     .selectAll("g")
     .data(props.currentFiles)
@@ -100,7 +95,10 @@ const draw = (): void => {
 };
 
 // Update the list when the files change.
-watch(() => props.currentFiles, () => draw());
+watch(
+  () => props.currentFiles,
+  () => draw()
+);
 // Update the list when the width changes.
 watch(width, () => draw());
 

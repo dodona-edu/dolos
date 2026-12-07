@@ -36,8 +36,8 @@ export const useKgramStore = defineStore("kgrams", () => {
     kgramData: KgramRow[],
     filesById: File[]
   ): {
-    kgrams: Kgram[],
-    ignored: Kgram[]
+    kgrams: Kgram[];
+    ignored: Kgram[];
   } {
     const kgrams: Kgram[] = [];
     const ignored: Kgram[] = [];
@@ -57,11 +57,10 @@ export const useKgramStore = defineStore("kgrams", () => {
       } else {
         kgrams[id] = kgram;
       }
-
     }
     return {
       kgrams,
-      ignored
+      ignored,
     };
   }
 

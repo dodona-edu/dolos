@@ -19,7 +19,9 @@ interface UseD3TooltipReturn {
   onMouseMove: (event: MouseEvent) => void;
 }
 
-export function useD3Tooltip(options: UseD3TooltipOptions = {}): UseD3TooltipReturn {
+export function useD3Tooltip(
+  options: UseD3TooltipOptions = {}
+): UseD3TooltipReturn {
   let parent: d3.Selection<HTMLDivElement, unknown, d3.BaseType, unknown>;
   if (options.parent) {
     parent = d3.select(options.parent).append("div");
@@ -27,25 +29,22 @@ export function useD3Tooltip(options: UseD3TooltipOptions = {}): UseD3TooltipRet
     parent = d3.select(".v-overlay-container").append("div");
   }
 
-  const tooltip =
-    parent
-      .append("div")
-      .attr("class", "tooltip")
-      .style("opacity", 0)
-      .style("background-color", "rgba(25, 25, 25, 0.8)")
-      .style("color", "white")
-      .style("border-radius", "5px")
-      .style("padding", "5px")
-      .style("font-size", "14px")
-      .style("position", "absolute")
-      .style("z-index", 5)
-      .style("transform", "translateY(-100%)")
-      .style("pointer-events", "none");
+  const tooltip = parent
+    .append("div")
+    .attr("class", "tooltip")
+    .style("opacity", 0)
+    .style("background-color", "rgba(25, 25, 25, 0.8)")
+    .style("color", "white")
+    .style("border-radius", "5px")
+    .style("padding", "5px")
+    .style("font-size", "14px")
+    .style("position", "absolute")
+    .style("z-index", 5)
+    .style("transform", "translateY(-100%)")
+    .style("pointer-events", "none");
 
   const moveTo = (x: number, y: number): void => {
-    tooltip
-      .style("left", x + "px")
-      .style("top", y + "px");
+    tooltip.style("left", x + "px").style("top", y + "px");
   };
 
   // Move the tooltip to the desired coordinates.
@@ -74,9 +73,7 @@ export function useD3Tooltip(options: UseD3TooltipOptions = {}): UseD3TooltipRet
   };
 
   const show = (value: string): void => {
-    tooltip
-      .style("opacity", 1)
-      .html(value);
+    tooltip.style("opacity", 1).html(value);
   };
 
   const hide = (): void => {
@@ -111,6 +108,6 @@ export function useD3Tooltip(options: UseD3TooltipOptions = {}): UseD3TooltipRet
     moveTo,
     onMouseOver,
     onMouseMove,
-    onMouseOut
+    onMouseOut,
   };
 }

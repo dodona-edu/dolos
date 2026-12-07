@@ -57,7 +57,8 @@ const copyShareUrl = async (): Promise<void> => {
 
       <v-card-text>
         <v-alert type="info" variant="tonal">
-          Anyone with this link will be able to view the results of the analysis.
+          Anyone with this link will be able to view the results of the
+          analysis.
         </v-alert>
 
         <p>Share this report with others by sending them the following link:</p>
@@ -73,7 +74,9 @@ const copyShareUrl = async (): Promise<void> => {
 
         <div class="d-flex mt-4">
           <v-spacer />
-          <v-btn color="primary" variant="text" @click="copyShareUrl"> Copy URL </v-btn>
+          <v-btn color="primary" variant="text" @click="copyShareUrl">
+            Copy URL
+          </v-btn>
         </div>
       </v-card-text>
     </v-card>

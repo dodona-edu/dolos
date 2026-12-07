@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { weightedDistributionIndex, getLocalMinima, guessSimilarityThreshold } from "./cutoff";
+import {
+  weightedDistributionIndex,
+  getLocalMinima,
+  guessSimilarityThreshold,
+} from "./cutoff";
 import { createFile, createPair } from "@/test/fixtures";
 
 describe("weightedDistributionIndex", () => {
@@ -49,8 +53,7 @@ describe("guessSimilarityThreshold", () => {
     const files = [createFile(1), createFile(2)];
     // Two clusters of similarities separated by a gap around 0.5.
     const values = [
-      0.1, 0.12, 0.15, 0.18, 0.2, 0.22,
-      0.8, 0.82, 0.85, 0.88, 0.9, 0.92,
+      0.1, 0.12, 0.15, 0.18, 0.2, 0.22, 0.8, 0.82, 0.85, 0.88, 0.9, 0.92,
     ];
     const pairs = values.map((s, i) => createPair(i, files[0], files[1], s));
 

@@ -1,5 +1,10 @@
 <template>
-  <v-table class="graph-list" fixed-header :height="props.maxHeight" density="compact">
+  <v-table
+    class="graph-list"
+    fixed-header
+    :height="props.maxHeight"
+    density="compact"
+  >
     <thead>
       <tr>
         <th>Submission</th>
@@ -21,7 +26,9 @@
           <td class="d-flex align-center">
             <label-dot :file="file" />
 
-            <span class="ml-2">{{ file.extra.fullName ?? file.shortPath }}</span>
+            <span class="ml-2">{{
+              file.extra.fullName ?? file.shortPath
+            }}</span>
           </td>
 
           <td v-if="hasTimestamps">

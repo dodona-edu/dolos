@@ -37,7 +37,7 @@ import { useRoute } from "vue-router";
 
 type Props = {
   pairId?: string;
-}
+};
 const props = defineProps<Props>();
 
 const route = useRoute();

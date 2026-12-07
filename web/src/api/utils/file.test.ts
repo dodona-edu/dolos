@@ -12,7 +12,9 @@ describe("commonFilenamePrefix", () => {
   });
 
   it("returns the shared directory prefix", () => {
-    expect(commonFilenamePrefix(withPaths("src/a/x.js", "src/a/y.js"))).toBe("src/a/");
+    expect(commonFilenamePrefix(withPaths("src/a/x.js", "src/a/y.js"))).toBe(
+      "src/a/"
+    );
   });
 
   it("backs off to the deepest shared directory", () => {

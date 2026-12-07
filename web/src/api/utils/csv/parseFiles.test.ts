@@ -60,7 +60,11 @@ describe("parseFiles", () => {
   it("groups files with the same label under one Label object", () => {
     const rows = [
       makeRow({ id: "1", extra: JSON.stringify({ labels: "A" }) }),
-      makeRow({ id: "2", path: "submissions/other.js", extra: JSON.stringify({ labels: "A" }) }),
+      makeRow({
+        id: "2",
+        path: "submissions/other.js",
+        extra: JSON.stringify({ labels: "A" }),
+      }),
     ];
     const { labels } = parseFiles(rows);
     expect(labels["A"]).toBeDefined();
@@ -68,7 +72,9 @@ describe("parseFiles", () => {
   });
 
   it("sets hasTimestamps when extra.createdAt is present", () => {
-    const row = makeRow({ extra: JSON.stringify({ createdAt: "2024-01-01T00:00:00Z" }) });
+    const row = makeRow({
+      extra: JSON.stringify({ createdAt: "2024-01-01T00:00:00Z" }),
+    });
     const { hasTimestamps } = parseFiles([row]);
     expect(hasTimestamps).toBe(true);
   });

@@ -7,7 +7,9 @@
       />
 
       <v-toolbar-title class="navbar-title">
-        <router-link v-if="reportName" :to="to"> DOLOS - {{ reportName }} </router-link>
+        <router-link v-if="reportName" :to="to">
+          DOLOS - {{ reportName }}
+        </router-link>
         <router-link v-else :to="to"> DOLOS </router-link>
       </v-toolbar-title>
 
@@ -30,11 +32,7 @@
 
       <v-tooltip v-if="currentReport" location="bottom">
         <template #activator="{ props: activatorProps }">
-          <v-btn
-            icon
-            v-bind="activatorProps"
-            @click="shareDialog = true"
-          >
+          <v-btn icon v-bind="activatorProps" @click="shareDialog = true">
             <v-icon>mdi-share-variant</v-icon>
           </v-btn>
         </template>

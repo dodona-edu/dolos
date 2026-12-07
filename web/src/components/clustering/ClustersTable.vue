@@ -16,9 +16,7 @@
       />
     </template>
 
-    <template #item.size="{ item }">
-      {{ item.size }} submissions
-    </template>
+    <template #item.size="{ item }"> {{ item.size }} submissions </template>
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
@@ -62,10 +60,12 @@ const router = useRouter();
 const pairStore = usePairStore();
 
 // Table sort
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: 'size',
-  order: 'desc'
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "size",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed(() => {
@@ -127,7 +127,10 @@ const maxWidth = computed(() => {
 
 // When a row is clicked.
 const rowClicked = (e: Event, value: { item: { id: number } }): void => {
-  void router.push({ name: "Cluster", params: { clusterId: String(value.item.id) } });
+  void router.push({
+    name: "Cluster",
+    params: { clusterId: String(value.item.id) },
+  });
 };
 </script>
 

@@ -1,11 +1,10 @@
-import {Report, ReportResponse} from "@/types/uploads/UploadReport";
-import {useLocalStorage} from "@vueuse/core";
-import {defineStore} from "pinia";
-import {computed, onMounted, ref, shallowRef} from "vue";
-import {useRoute} from "vue-router";
+import { Report, ReportResponse } from "@/types/uploads/UploadReport";
+import { useLocalStorage } from "@vueuse/core";
+import { defineStore } from "pinia";
+import { computed, onMounted, ref, shallowRef } from "vue";
+import { useRoute } from "vue-router";
 import slugify from "slugify";
 import axios from "axios";
-
 
 export const useReportsStore = defineStore("reports", () => {
   // List of uploaded reports in localstorage.
@@ -13,7 +12,7 @@ export const useReportsStore = defineStore("reports", () => {
     serializer: {
       read: (v: string) => Report.arrayFromSerialized(v),
       write: (v: Report[]) => JSON.stringify(v),
-    }
+    },
   });
 
   function findNextSlug(name: string) {
@@ -22,8 +21,8 @@ export const useReportsStore = defineStore("reports", () => {
 
     let i = 1;
     while (reports.value.find((r) => r.slug === slug)) {
-        i += 1;
-        slug = `${base}-${i}`;
+      i += 1;
+      slug = `${base}-${i}`;
     }
 
     return slug;
@@ -32,13 +31,18 @@ export const useReportsStore = defineStore("reports", () => {
   const MAX_POLLS = 90; // Default execution timeout is 60s
   const POLLING_INTERVAL_MS = 1000;
   const polling = ref<Map<string, number>>(new Map());
-  const pollingInterval = shallowRef<ReturnType<typeof setInterval> | null>(null);
+  const pollingInterval = shallowRef<ReturnType<typeof setInterval> | null>(
+    null
+  );
 
   function startPolling(report: Report) {
     polling.value.set(report.id, 0);
     if (pollingInterval.value == null) {
       // poll() handles its own errors.
-      pollingInterval.value = setInterval(() => void poll(), POLLING_INTERVAL_MS);
+      pollingInterval.value = setInterval(
+        () => void poll(),
+        POLLING_INTERVAL_MS
+      );
     }
   }
 
@@ -72,7 +76,11 @@ export const useReportsStore = defineStore("reports", () => {
   }
 
   // Upload a new report
-  async function uploadReport(name: string, file: File, language?: string): Promise<Report> {
+  async function uploadReport(
+    name: string,
+    file: File,
+    language?: string
+  ): Promise<Report> {
     const data = new FormData();
     data.append("dataset[zipfile]", file);
     data.append("dataset[name]", name);
@@ -86,7 +94,9 @@ export const useReportsStore = defineStore("reports", () => {
     );
 
     if (response.status !== 201) {
-      throw new Error(`HTTP error while uploading report: ${response.statusText}`);
+      throw new Error(
+        `HTTP error while uploading report: ${response.statusText}`
+      );
     }
 
     const slug = findNextSlug(name);
@@ -102,7 +112,9 @@ export const useReportsStore = defineStore("reports", () => {
     const url = getReportUrlById(reportId);
     const response = await axios.get<ReportResponse>(url);
     if (response.status !== 200) {
-      throw new Error(`HTTP error while fetching shared report: ${response.statusText}`);
+      throw new Error(
+        `HTTP error while fetching shared report: ${response.statusText}`
+      );
     }
     const slug = findNextSlug(response.data.name);
     const report = Report.fromResponse(response.data, slug, true);
@@ -124,7 +136,11 @@ export const useReportsStore = defineStore("reports", () => {
       previous.status = "api_error";
       report = previous;
     } else {
-      report = Report.fromResponse(response.data, previous.slug, previous.fromSharing);
+      report = Report.fromResponse(
+        response.data,
+        previous.slug,
+        previous.fromSharing
+      );
     }
     reports.value[existing] = report;
 
@@ -189,7 +205,7 @@ export const useReportsStore = defineStore("reports", () => {
         markApiError(report.id, error);
       }
     }
-    const pending = reports.value.filter(report => !report.hasFinalStatus());
+    const pending = reports.value.filter((report) => !report.hasFinalStatus());
     for (const report of pending) {
       startPolling(report);
     }

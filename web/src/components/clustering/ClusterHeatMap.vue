@@ -49,9 +49,7 @@ const size = useElementSize(heatmapElement);
 const width = computed(() =>
   Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right)
 );
-const height = computed(
-  () => props.height - margin.top - margin.bottom
-);
+const height = computed(() => props.height - margin.top - margin.bottom);
 
 // Heatmap D3
 const heatmap = d3

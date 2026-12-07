@@ -10,11 +10,24 @@ export default withVueTs(
   // Keep the no-unsafe-* rules on; withVueTs turns them off by default.
   { allowComponentTypeUnsafety: false },
   { name: "app/files-to-lint", files: ["**/*.{vue,ts,mts,tsx}"] },
-  globalIgnores(["dist/**", "coverage/**", "src/types/imports-components.d.ts"]),
+  globalIgnores([
+    "dist/**",
+    "coverage/**",
+    "src/types/imports-components.d.ts",
+  ]),
 
   pluginVue.configs["flat/recommended"],
   vueTsConfigs.recommendedTypeChecked,
   pluginVuetify.configs["flat/recommended-v4"],
+  {
+    name: "app/vue-rules",
+    files: ["**/*.vue"],
+    rules: {
+      "vue/block-lang": ["error", { script: { lang: "ts" } }],
+      "vue/component-api-style": ["error", ["script-setup"]],
+      "vue/no-unused-properties": "error",
+    },
+  },
   {
     ...pluginVitest.configs.recommended,
     files: ["src/**/*.{test,spec}.ts"],
@@ -23,5 +36,5 @@ export default withVueTs(
     ...pluginPlaywright.configs["flat/recommended"],
     files: ["tests/**/*.ts"],
   },
-  skipFormatting,
+  skipFormatting
 );

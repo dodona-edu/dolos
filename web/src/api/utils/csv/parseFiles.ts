@@ -12,10 +12,24 @@ export const DEFAULT_LABEL: Label = {
 };
 
 const COLOR_CATEGORY20 = [
-  "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-  "#8c564b", "#e377c2", "#bcbd22", "#17becf", "#aec7e8",
-  "#ffbb78", "#98df8a", "#ff9896", "#c5b0d5", "#c49c94",
-  "#f7b6d2", "#dbdb8d", "#9edae5",
+  "#1f77b4",
+  "#ff7f0e",
+  "#2ca02c",
+  "#d62728",
+  "#9467bd",
+  "#8c564b",
+  "#e377c2",
+  "#bcbd22",
+  "#17becf",
+  "#aec7e8",
+  "#ffbb78",
+  "#98df8a",
+  "#ff9896",
+  "#c5b0d5",
+  "#c49c94",
+  "#f7b6d2",
+  "#dbdb8d",
+  "#9edae5",
 ];
 
 /**
@@ -58,11 +72,13 @@ function isString(value: unknown): value is string {
 }
 
 function isSelection(value: unknown): value is Selection {
-  return isRecord(value) &&
+  return (
+    isRecord(value) &&
     typeof value.startRow === "number" &&
     typeof value.startCol === "number" &&
     typeof value.endRow === "number" &&
-    typeof value.endCol === "number";
+    typeof value.endCol === "number"
+  );
 }
 
 export interface ParseFilesResult {
@@ -78,7 +94,11 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
   const randomName = (): string =>
     uniqueNamesGenerator({ dictionaries: [names], length: 1 });
   const randomLabel = (): string =>
-    uniqueNamesGenerator({ dictionaries: [animals], style: "capital", length: 1 });
+    uniqueNamesGenerator({
+      dictionaries: [animals],
+      style: "capital",
+      length: 1,
+    });
 
   const timeOffset = Math.random() * 1000 * 60 * 60 * 24 * 20;
 
@@ -124,7 +144,9 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
       astAndMappingLoaded: true,
       ast,
       mapping: parseJsonArray(row.mapping, isSelection),
-      amountOfKgrams: row.amountOfKgrams ? Number(row.amountOfKgrams) : ast.length,
+      amountOfKgrams: row.amountOfKgrams
+        ? Number(row.amountOfKgrams)
+        : ast.length,
       ignored: row.ignored === "true",
       label,
       extra: { timestamp, fullName: extra.fullName, labels: extra.labels },

@@ -3,9 +3,7 @@
     <h2>Oops! Something went wrong.</h2>
     <p>{{ message }}</p>
     <v-btn-group v-if="isServer">
-      <v-btn :to="{ name: 'Upload' }">
-        Go to upload form
-      </v-btn>
+      <v-btn :to="{ name: 'Upload' }"> Go to upload form </v-btn>
     </v-btn-group>
   </div>
 </template>

@@ -41,7 +41,9 @@ export function useReportLoader() {
       await pairStore.hydrate();
 
       loadingText.value = "Calculating initial cut-off...";
-      settingsStore.cutoff = guessSimilarityThreshold(pairStore.pairsActiveList);
+      settingsStore.cutoff = guessSimilarityThreshold(
+        pairStore.pairsActiveList
+      );
       settingsStore.cutoffDefault = settingsStore.cutoff;
     } catch (e) {
       error.value = e instanceof Error ? e : String(e);
@@ -53,7 +55,10 @@ export function useReportLoader() {
   const { dataUrl } = useAppMode();
 
   // When the anonymize toggle flips, re-apply name substitution across all files.
-  watch(() => settingsStore.isAnonymous, () => fileStore.anonymize());
+  watch(
+    () => settingsStore.isAnonymous,
+    () => fileStore.anonymize()
+  );
   // Re-hydrate when the data source URL changes (server mode: switching reports).
   watch(dataUrl, () => {
     if (dataUrl.value) {

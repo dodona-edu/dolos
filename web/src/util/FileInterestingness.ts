@@ -22,7 +22,7 @@ export type FileScoring = {
   file: File;
   similarityScore: SimilarityScore | null;
   totalOverlapScore: TotalOverlapScore | null;
-  longestFragmentScore: LongestFragmentScore | null
+  longestFragmentScore: LongestFragmentScore | null;
 };
 
 export class FileInterestingnessCalculator {
@@ -63,7 +63,8 @@ export class FileInterestingnessCalculator {
     return {
       pair,
       similarity: pair.similarity,
-      weightedScore: this.steepSquareScaling(pair.similarity) * this.similarityWeight
+      weightedScore:
+        this.steepSquareScaling(pair.similarity) * this.similarityWeight,
     };
   }
 
@@ -78,12 +79,14 @@ export class FileInterestingnessCalculator {
       a.totalOverlap > b.totalOverlap ? a : b
     );
 
-    const fileOverlapTokens = pair.leftFile.id === file.id ? pair.leftCovered : pair.rightCovered;
+    const fileOverlapTokens =
+      pair.leftFile.id === file.id ? pair.leftCovered : pair.rightCovered;
 
     return {
       pair,
       weightedScore:
-        this.steepSquareScaling(fileOverlapTokens / file.amountOfKgrams) * this.totalOverlapWeight
+        this.steepSquareScaling(fileOverlapTokens / file.amountOfKgrams) *
+        this.totalOverlapWeight,
     };
   }
 
@@ -102,11 +105,12 @@ export class FileInterestingnessCalculator {
       pair,
       longestFragmentWrtSize: pair.longestFragment / file.amountOfKgrams,
       // If the file is too small in total, we don't match it at all.
-      weightedScore: file.amountOfKgrams > 10
-        ? (
-          this.steepSquareScaling(pair.longestFragment / file.amountOfKgrams) *
-        this.longestFragmentWeight)
-        : (0)
+      weightedScore:
+        file.amountOfKgrams > 10
+          ? this.steepSquareScaling(
+              pair.longestFragment / file.amountOfKgrams
+            ) * this.longestFragmentWeight
+          : 0,
     };
   }
 
@@ -115,12 +119,12 @@ export class FileInterestingnessCalculator {
   }
 }
 
-type PairField = "similarity" | "longestFragment" | "totalOverlap"
+type PairField = "similarity" | "longestFragment" | "totalOverlap";
 export function getLargestFieldOfScore(scoredFile: FileScoring): PairField {
   const scores = [
     scoredFile.similarityScore?.weightedScore || 0,
     scoredFile.longestFragmentScore?.weightedScore || 0,
-    scoredFile.totalOverlapScore?.weightedScore || 0
+    scoredFile.totalOverlapScore?.weightedScore || 0,
   ];
 
   const i = scores.indexOf(Math.max(...scores));

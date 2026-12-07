@@ -2,11 +2,10 @@
   <div>
     <v-row class="pb-4 align-center">
       <v-col cols="12" md="6">
-        <h2 class="heading-title">
-          File pairs
-        </h2>
+        <h2 class="heading-title">File pairs</h2>
         <div class="heading-subtitle text-medium-emphasis">
-          A pair is a set of 2 files that are compared for similarity and matching code fragments.
+          A pair is a set of 2 files that are compared for similarity and
+          matching code fragments.
         </div>
       </v-col>
 

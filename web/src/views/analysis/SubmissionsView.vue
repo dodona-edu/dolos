@@ -21,7 +21,13 @@
       </v-col>
     </v-row>
 
-    <v-alert v-if="isSimilarityFilterApplied" class="mb-4" type="info" variant="tonal" density="compact">
+    <v-alert
+      v-if="isSimilarityFilterApplied"
+      class="mb-4"
+      type="info"
+      variant="tonal"
+      density="compact"
+    >
       <div class="d-flex justify-space-between align-center">
         <div>
           Showing submissions with highest similarity between
@@ -29,7 +35,13 @@
           {{ (endSimilarity * 100).toFixed(0) }}%.
         </div>
 
-        <v-btn variant="text" append-icon="mdi-close" @click.prevent="clearSimilarityFilter"> Clear filter </v-btn>
+        <v-btn
+          variant="text"
+          append-icon="mdi-close"
+          @click.prevent="clearSimilarityFilter"
+        >
+          Clear filter
+        </v-btn>
       </div>
     </v-alert>
 
@@ -53,8 +65,12 @@ import { useRouteQuery } from "@vueuse/router";
 const fileStore = useFileStore();
 const { filesActiveList } = storeToRefs(fileStore);
 const search = useRouteQuery("search", "");
-const startSimilarity = useRouteQuery("startSimilarity", 0.0, { transform: Number });
-const endSimilarity = useRouteQuery("endSimilarity", 1.0, { transform: Number });
+const startSimilarity = useRouteQuery("startSimilarity", 0.0, {
+  transform: Number,
+});
+const endSimilarity = useRouteQuery("endSimilarity", 1.0, {
+  transform: Number,
+});
 
 // If the similarity filter is applied.
 const isSimilarityFilterApplied = computed(

@@ -40,7 +40,11 @@ describe("score field helpers", () => {
       file: createFile(1),
       similarityScore: { similarity: 0, weightedScore: 0.9, pair: {} as never },
       totalOverlapScore: null,
-      longestFragmentScore: { longestFragmentWrtSize: 0, weightedScore: 0.1, pair: {} as never },
+      longestFragmentScore: {
+        longestFragmentWrtSize: 0,
+        weightedScore: 0.1,
+        pair: {} as never,
+      },
     };
     expect(getLargestFieldOfScore(scoring as never)).toBe("similarity");
   });

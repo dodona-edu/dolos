@@ -116,10 +116,12 @@ const cluster = computed(() => {
 });
 
 // Table sort
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: "similarity",
-  order: "desc",
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "similarity",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed(() => {
@@ -206,7 +208,9 @@ const items = computed(() => {
 // When a row is clicked.
 const rowClicked = (e: Event, value: { item: { fileId: number } }) => {
   // Go to the pair page.
-  void router.push({ name: "Submission", params: { fileId: value.item.fileId } });
+  void router.push({
+    name: "Submission",
+    params: { fileId: value.item.fileId },
+  });
 };
 </script>
-
