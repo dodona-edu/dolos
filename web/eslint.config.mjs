@@ -1,43 +1,22 @@
-// eslint.config.js
-import pluginJs from '@eslint/js';
-import pluginVue from 'eslint-plugin-vue';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
-import pluginVuetify from 'eslint-plugin-vuetify'
+import { globalIgnores } from "eslint/config";
+import pluginVue from "eslint-plugin-vue";
+import pluginVuetify from "eslint-plugin-vuetify";
+import pluginVitest from "@vitest/eslint-plugin";
+import { withVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
+import skipFormatting from "eslint-config-prettier/flat";
 
-export default [
-  { ignores: ['dist/**'] },
-  { files: ['**/*.{js,mjs,cjs,ts,vue}'] },
-  { languageOptions: { globals: globals.browser } },
-  pluginJs.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...pluginVue.configs['flat/essential'],
+export default withVueTs(
+  // Keep the no-unsafe-* rules on; withVueTs turns them off by default.
+  { allowComponentTypeUnsafety: false },
+  { name: "app/files-to-lint", files: ["**/*.{vue,ts,mts,tsx}"] },
+  globalIgnores(["dist/**", "coverage/**", "src/types/imports-components.d.ts"]),
+
+  pluginVue.configs["flat/recommended"],
+  vueTsConfigs.recommendedTypeChecked,
+  pluginVuetify.configs["flat/recommended-v4"],
   {
-    files: ['**/*.vue'],
-    languageOptions: {
-      parserOptions: { parser: tseslint.parser }
-    }
+    ...pluginVitest.configs.recommended,
+    files: ["src/**/*.{test,spec}.ts"],
   },
-  {
-    plugins: {
-      vuetify: pluginVuetify,
-    },
-    rules: {
-      ...pluginVuetify.configs.base.rules,
-    },
-  },
-  {
-    rules: {
-      "@typescript-eslint/no-explicit-any": "off",
-      'vue/multi-word-component-names': 'off',
-      "vue/valid-v-slot": "off",
-      '@typescript-eslint/no-unused-expressions': [
-        'error',
-        {
-          allowShortCircuit: true,
-          allowTernary: true
-        }
-      ]
-    }
-  }
-];
+  skipFormatting,
+);

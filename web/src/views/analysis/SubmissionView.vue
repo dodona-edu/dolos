@@ -2,7 +2,7 @@
   <div>
     <transition name="slide-y-transition" mode="out-in">
       <div v-if="file" :key="file.id">
-        <breadcrumbs
+        <app-breadcrumbs
           :current-text="file.extra.fullName ?? file.shortPath"
           :previous-fallback-text="`View by submission`"
           :previous-fallback-to="{ name: 'Submissions' }"
@@ -81,7 +81,7 @@
             <v-card>
               <v-card-title>Information</v-card-title>
               <v-card-text>
-                <div class="info-item" v-if="hasLabels">
+                <div v-if="hasLabels" class="info-item">
                   <v-icon :color="label.color">mdi-label-outline</v-icon>
                   <label-text
                     :label="label.name"
@@ -95,7 +95,7 @@
                   <span>{{ file.shortPath }}</span>
                 </div>
 
-                <div class="info-item" v-if="hasTimestamps">
+                <div v-if="hasTimestamps" class="info-item">
                   <v-icon>mdi-clock-outline</v-icon>
                   <file-timestamp :file="file" long />
                 </div>
@@ -199,7 +199,7 @@ const cluster = computed(() => pairStore.getCluster(file.value));
 const { clusterPairs, clusterFiles } = useCluster(cluster);
 // Go to the submission when a node is clicked.
 const onNodeClick = (file: File): void => {
-  router.push({ name: "Submissions", params: { fileId: String(file.id) } });
+  void router.push({ name: "Submissions", params: { fileId: String(file.id) } });
 };
 </script>
 

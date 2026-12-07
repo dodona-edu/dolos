@@ -31,13 +31,14 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {});
 
 // Editor template ref
-const editorElem = ref();
+const editorElem = ref<HTMLElement>();
 // Monaco editor
-const editor = shallowRef();
+const editor = shallowRef<monaco.editor.IStandaloneDiffEditor>();
 useMonacoEditorWorkers();
 
 // Initialize the editor.
 const initialize = (): void => {
+  if (!editorElem.value) return;
 
   // Monaco file models.
   const language = monacoLanguage(props.metadata.language);
@@ -60,7 +61,7 @@ const initialize = (): void => {
 
 // Destroy the editor.
 const destroy = (): void => {
-  editor.value.dispose();
+  editor.value?.dispose();
 };
 
 // Initialize the editor when the component is mounted.

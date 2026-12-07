@@ -5,7 +5,7 @@ import { SnackbarOptions } from "./SnackbarOptions";
 
 const open = ref(false);
 const options = ref<SnackbarOptions>();
-const bus = useEventBus<string>("snackbar:open");
+const bus = useEventBus<string, SnackbarOptions>("snackbar:open");
 
 // Register bus events
 bus.on((event, payload) => {
@@ -27,7 +27,7 @@ bus.on((event, payload) => {
     <span>{{ options?.message }}</span>
     
     <template #actions>
-      <v-btn variant="text" @click="open = false" icon="mdi-close" size="small" />
+      <v-btn variant="text" icon="mdi-close" size="small" @click="open = false" />
     </template>
   </v-snackbar>
 </template>

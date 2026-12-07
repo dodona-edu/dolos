@@ -1,13 +1,13 @@
 <template>
   <div>
-    <breadcrumbs
+    <app-breadcrumbs
       v-if="!pairStore.hasOnlyOnePair"
       :current-text="`${pair?.leftFile?.shortPath} & ${pair?.rightFile?.shortPath}`"
       :previous-fallback-text="`View by pairs`"
       :previous-fallback-to="{ name: 'Pairs' }"
     />
 
-    <v-row justify="center">
+    <v-row class="justify-center">
       <v-col cols="12" class="no-y-padding">
         <template v-if="!isLoaded">
           <v-skeleton-loader type="article" />

@@ -35,8 +35,8 @@ onMounted(async () => {
     }
 
 
-  } catch (err: any) {
-    error.value = err.message ?? "Unknown error";
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : "Unknown error";
     return;
   }
 
@@ -45,7 +45,7 @@ onMounted(async () => {
   } else {
     const reportRoute = reports.getReportRouteById(reportId);
     // Go to the report.
-    router.push(reportRoute);
+    await router.push(reportRoute);
   }
 
 });

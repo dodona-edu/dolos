@@ -1,9 +1,24 @@
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 import { Kgram, File } from "@/api/models";
-import { parseCsv } from "@/api/utils";
+import { parseCsv, parseJsonArray } from "@/api/utils";
 import { useFileStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
+
+/**
+ * A row of `kgrams.csv`.
+ */
+interface KgramRow {
+  id: string;
+  hash: string;
+  data: string;
+  files: string;
+  ignored?: string;
+}
+
+function isNumber(value: unknown): value is number {
+  return typeof value === "number";
+}
 
 /**
  * Store containing the k-grams data & helper functions.
@@ -18,7 +33,7 @@ export const useKgramStore = defineStore("kgrams", () => {
 
   // Parse the k-grams from a CSV string.
   function parse(
-    kgramData: any[],
+    kgramData: KgramRow[],
     filesById: File[]
   ): {
     kgrams: Kgram[],
@@ -28,7 +43,7 @@ export const useKgramStore = defineStore("kgrams", () => {
     const ignored: Kgram[] = [];
     for (const row of kgramData) {
       const id = parseInt(row.id);
-      const fileIds: number[] = JSON.parse(row.files);
+      const fileIds = parseJsonArray(row.files, isNumber);
       const files: File[] = fileIds.map((id) => filesById[id]);
       const kgram = {
         id,
@@ -55,9 +70,9 @@ export const useKgramStore = defineStore("kgrams", () => {
   const { dataUrl } = useAppMode();
 
   // Fetch the k-grams from the CSV file.
-  async function fetch(): Promise<any[]> {
+  async function fetch(): Promise<KgramRow[]> {
     const url = dataUrl.value + "/kgrams.csv";
-    return await parseCsv(url);
+    return await parseCsv<KgramRow>(url);
   }
 
   // Hydrate the store

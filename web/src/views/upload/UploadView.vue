@@ -23,7 +23,7 @@ const search = ref("");
         <v-row>
           <v-col cols="12">
             <v-card>
-              <v-row align="center" no-gutters>
+              <v-row class="align-center" no-gutters>
                 <v-col cols="12" md="6">
                   <v-card-title> Previous analysis results </v-card-title>
                   <v-card-subtitle>
@@ -33,8 +33,8 @@ const search = ref("");
 
                 <v-col cols="12" md="6">
                   <v-text-field
-                      class="mx-4"
                       v-model="search"
+                      class="mx-4"
                       prepend-inner-icon="mdi-magnify"
                       label="Search"
                       single-line
@@ -45,7 +45,7 @@ const search = ref("");
                 </v-col>
               </v-row>
 
-              <uploads-table class="mt-4" v-model:search="search" />
+              <uploads-table v-model:search="search" class="mt-4" />
             </v-card>
           </v-col>
 

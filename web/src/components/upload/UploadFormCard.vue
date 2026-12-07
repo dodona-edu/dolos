@@ -2,6 +2,7 @@
 import { shallowRef, computed, watch } from "vue";
 import { useReportsStore } from "@/stores";
 import { LANGUAGES } from "@/util/Languages";
+import axios from "axios";
 
 const reports = useReportsStore();
 
@@ -106,11 +107,11 @@ const onSubmit = async (): Promise<void> => {
       // Set the report as active.
       reportActiveId.value = report.id;
       step.value = 3;
-    } catch (e: any) {
-      if (e.code == "ERR_NETWORK") {
+    } catch (e) {
+      if (axios.isAxiosError(e) && e.code == "ERR_NETWORK") {
         handleError("Could not connect to the API.");
       } else {
-        handleError("An error occurred while uploading the file: " + e.message);
+        handleError("An error occurred while uploading the file: " + (e instanceof Error ? e.message : String(e)));
       }
     } finally {
       uploadProgress.value = 0;
@@ -155,7 +156,7 @@ watch(
         to save space. You can always delete the data yourself.
       </v-alert>
 
-      <v-window class="upload-stepper" v-model="step">
+      <v-window v-model="step" class="upload-stepper">
         <v-window-item :value="1">
           <div v-if="error">
           <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
@@ -181,8 +182,8 @@ watch(
             />
 
             <v-text-field
-              class="mt-4"
               v-model="name"
+              class="mt-4"
               :rules="nameRules"
               label="Analysis name"
               variant="outlined"
@@ -191,8 +192,8 @@ watch(
             />
 
             <v-autocomplete
-              class="mt-4"
               v-model="language"
+              class="mt-4"
               :items="languages"
               label="Programming language"
               item-title="name"

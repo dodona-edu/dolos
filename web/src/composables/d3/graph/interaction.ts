@@ -30,24 +30,32 @@ export function createTooltips(
   };
 }
 
-export function createDrag(simulation: Simulation): d3.DragBehavior<HTMLCanvasElement, D3Node, unknown> {
+// The d3-drag types declare `event` as `any`.
+type DragEvent = d3.D3DragEvent<HTMLCanvasElement, D3Node, D3Node>;
+
+// A drag event during the subject lookup. `sourceEvent` is the mouse event on the canvas.
+interface DragSubjectEvent {
+  sourceEvent: MouseEvent;
+}
+
+export function createDrag(simulation: Simulation): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
   let startX: number;
   let startY: number;
 
-  return d3.drag<HTMLCanvasElement, D3Node>()
-    .subject((event) => simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!)
-    .on("start", (event) => {
+  return d3.drag<HTMLCanvasElement, D3Node, D3Node>()
+    .subject((event: DragSubjectEvent) => simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!)
+    .on("start", (event: DragEvent) => {
       startX = event.subject.x;
       startY = event.subject.y;
       event.subject.fx = event.subject.x;
       event.subject.fy = event.subject.y;
     })
-    .on("drag", (event) => {
+    .on("drag", (event: DragEvent) => {
       event.subject.fx = event.x;
       event.subject.fy = event.y;
       simulation.reheat();
     })
-    .on("end", (event) => {
+    .on("end", (event: DragEvent) => {
       const dx = event.x - startX;
       const dy = event.y - startY;
       if (dx*dx + dy*dy > 1 && !event.active && !simulation.paused.value) simulation.reheat();
@@ -65,7 +73,7 @@ export function createSelect(
 ): (s: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => void {
   return (canvas: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => {
     canvas
-      .on("click", (event) => {
+      .on("click", (event: MouseEvent) => {
         const node = simulation.findNode(event.offsetX, event.offsetY, 30);
         if (node) {
           selectedNode.value = node;

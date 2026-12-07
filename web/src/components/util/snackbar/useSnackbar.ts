@@ -2,7 +2,7 @@ import { useEventBus } from "@vueuse/core";
 import { SnackbarOptions } from "./SnackbarOptions";
 
 export function useSnackbar() {
-  const bus = useEventBus<string>("snackbar:open");
+  const bus = useEventBus<string, SnackbarOptions>("snackbar:open");
 
   // Open the snackbar
   const open = (options: SnackbarOptions): void => {

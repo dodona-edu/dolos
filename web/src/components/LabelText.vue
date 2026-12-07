@@ -16,7 +16,12 @@ interface Props {
   colored?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  label: undefined,
+  color: undefined,
+  file: undefined,
+  legend: undefined,
+});
 
 // Get the color from either the props or the file label in the legend.
 const color = computed(() => {

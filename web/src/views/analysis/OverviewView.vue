@@ -140,7 +140,7 @@
       <!-- Similarity distribution -->
       <v-col cols="12" lg="6">
         <v-card class="graph-card">
-          <v-row justify="space-between" align="center" no-wrap no-gutters>
+          <v-row class="justify-space-between align-center" no-wrap no-gutters>
             <v-col cols="auto">
               <v-card-title>
                 Similarity distribution
@@ -252,7 +252,10 @@ const { labels, similaritiesList, hasLabels } = storeToRefs(fileStore);
 const { clustering, sortedClustering } = storeToRefs(pairStore);
 
 const reportName = computed(() => metadataStore.metadata?.reportName);
-const createdAt = computed(() => metadataStore.metadata?.createdAt);
+const createdAt = computed(() => {
+  const value = metadataStore.metadata?.createdAt;
+  return typeof value === "string" ? value : undefined;
+});
 
 // File legend.
 const legendCount = computed(() => labels.value.length);
@@ -262,7 +265,7 @@ const filesCount = computed(() => fileStore.filesActiveList.length);
 
 // Highest similarity pair.
 const highestSimilarityPair = computed<Pair | null>(() => {
-  const pairs = Object.values(pairStore.pairsActive as Pair[]);
+  const pairs = Object.values(pairStore.pairsActive);
   return pairs.reduce(
     (a: Pair | null, b: Pair) => ((a?.similarity ?? 0) > b.similarity ? a : b),
     null
@@ -298,7 +301,7 @@ const medianSimilarity = computed(() => {
 // Display name of the programming language.
 const language = computed(() => {
   const lang = metadataStore.metadata.language;
-  return lang ? languageName(lang) : lang;
+  return typeof lang === "string" && lang ? languageName(lang) : lang;
 });
 
 // First x amount of submissions to display.

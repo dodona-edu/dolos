@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { parseCsv, parsePairs } from "@/api/utils";
+import { PairRow, parseCsv, parsePairs } from "@/api/utils";
 import { shallowRef, computed } from "vue";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import {
@@ -71,9 +71,9 @@ export const usePairStore = defineStore("pairs", () => {
   const dataWorker = new ComlinkWorker<DataWorker>((new URL("../../api/workers/data.worker.ts", import.meta.url)));
 
   // Fetch the pairs from the CSV file.
-  async function fetch(): Promise<any[]> {
+  async function fetch(): Promise<PairRow[]> {
     const url = dataUrl.value + "/pairs.csv";
-    return await parseCsv(url);
+    return await parseCsv<PairRow>(url);
   }
 
   // Hydrate the store

@@ -1,7 +1,7 @@
 <template>
   <div class="submissions">
     <template v-if="cluster">
-      <breadcrumbs
+      <app-breadcrumbs
         :current-text="`Cluster ${clusterId}`"
         :current-to="{ name: 'Cluster', params: { clusterId: clusterId } }"
         :previous-fallback-text="`View by cluster`"
@@ -150,7 +150,7 @@ const activeTab = shallowRef(0);
 
 // Go to the submission when a node is clicked.
 const onNodeClick = (file: File): void => {
-  router.push({ name: "Submission", params: { fileId: file.id } });
+  void router.push({ name: "Submission", params: { fileId: file.id } });
 };
 
 // Should the heatmap be shown.

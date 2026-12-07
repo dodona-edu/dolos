@@ -41,10 +41,10 @@
 
     <template #item.cluster="{ item }">
       <v-tooltip location="top">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             v-if="item.cluster !== ClusterRelation.NONE"
-            v-bind="props"
+            v-bind="activatorProps"
             :to="{ name: 'Cluster', params: { clusterId: item.clusterIndex } }"
             :color="item.cluster === ClusterRelation.SAME ? 'primary' : ''"
             size="small"
@@ -93,6 +93,7 @@ import { useFileStore, usePairStore } from "@/stores/report";
 import { File } from "@/api/models";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
+import type { DataTableSortItem } from "vuetify";
 
 interface Props {
   file: File;
@@ -115,13 +116,13 @@ const cluster = computed(() => {
 });
 
 // Table sort
-const sortBy = computed<any>(() => [{
+const sortBy = computed<DataTableSortItem[]>(() => [{
   key: "similarity",
   order: "desc",
 }]);
 
 // Table headers
-const headers = computed<any[]>(() => {
+const headers = computed(() => {
   const h = [];
   h.push({ title: "Submission", key: "name", sortable: true });
 
@@ -157,7 +158,7 @@ const headers = computed<any[]>(() => {
     key: "actions",
     sortable: false,
     filterable: false,
-    align: "end",
+    align: "end" as const,
   });
 
   return h;
@@ -203,9 +204,9 @@ const items = computed(() => {
 });
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any) => {
+const rowClicked = (e: Event, value: { item: { fileId: number } }) => {
   // Go to the pair page.
-  router.push({ name: "Submission", params: { fileId: value.item.fileId } });
+  void router.push({ name: "Submission", params: { fileId: value.item.fileId } });
 };
 </script>
 

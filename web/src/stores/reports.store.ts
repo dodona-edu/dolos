@@ -1,4 +1,4 @@
-import {Report} from "@/types/uploads/UploadReport";
+import {Report, ReportResponse} from "@/types/uploads/UploadReport";
 import {useLocalStorage} from "@vueuse/core";
 import {defineStore} from "pinia";
 import {computed, onMounted, ref, shallowRef} from "vue";
@@ -11,8 +11,8 @@ export const useReportsStore = defineStore("reports", () => {
   // List of uploaded reports in localstorage.
   const reports = useLocalStorage<Report[]>("dolos:reports", [], {
     serializer: {
-      read: (v: any) => Report.arrayFromSerialized(v),
-      write: (v: any) => JSON.stringify(v),
+      read: (v: string) => Report.arrayFromSerialized(v),
+      write: (v: Report[]) => JSON.stringify(v),
     }
   });
 
@@ -37,7 +37,8 @@ export const useReportsStore = defineStore("reports", () => {
   function startPolling(report: Report) {
     polling.value.set(report.id, 0);
     if (pollingInterval.value == null) {
-      pollingInterval.value = setInterval(poll, POLLING_INTERVAL_MS);
+      // poll() handles its own errors.
+      pollingInterval.value = setInterval(() => void poll(), POLLING_INTERVAL_MS);
     }
   }
 
@@ -79,7 +80,7 @@ export const useReportsStore = defineStore("reports", () => {
       data.append("dataset[programming_language]", language);
     }
 
-    const response = await axios.post(
+    const response = await axios.post<ReportResponse>(
       `${import.meta.env.VITE_API_URL}/reports`,
       data
     );
@@ -99,11 +100,11 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function addReportFromShared(reportId: string): Promise<Report> {
     const url = getReportUrlById(reportId);
-    const response = await axios.get(url);
+    const response = await axios.get<ReportResponse>(url);
     if (response.status !== 200) {
       throw new Error(`HTTP error while fetching shared report: ${response.statusText}`);
     }
-    const slug = findNextSlug(response.data["name"]);
+    const slug = findNextSlug(response.data.name);
     const report = Report.fromResponse(response.data, slug, true);
     reports.value.push(report);
     return report;
@@ -111,7 +112,7 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function reloadReport(reportId: string): Promise<Report> {
     const url = getReportUrlById(reportId);
-    const response = await axios.get(url);
+    const response = await axios.get<ReportResponse>(url);
 
     const existing = reports.value.findIndex((r) => r.id === reportId);
     if (existing === -1) {

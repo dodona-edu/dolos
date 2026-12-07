@@ -5,6 +5,7 @@ function makeRow(overrides: Record<string, string> = {}) {
   return {
     id: "1",
     path: "submissions/file.js",
+    content: "",
     extra: "{}",
     ast: "[]",
     mapping: "[]",

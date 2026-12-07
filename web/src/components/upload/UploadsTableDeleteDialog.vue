@@ -7,7 +7,7 @@ import axios from "axios";
 import { useReportsStore } from "@/stores";
 
 type Props = {
-  open: boolean;
+  open?: boolean;
   report: Report;
 };
 const props = withDefaults(defineProps<Props>(), {
@@ -45,14 +45,13 @@ const confirm = async (): Promise<void> => {
       color: "success",
       timeout: 5000,
     });
-  } catch (error: any) {
+  } catch (error) {
     // Open error snackbar.
     snackbar.open({
-      message: "Failed to delete report: " + error.message,
+      message: "Failed to delete report: " + (error instanceof Error ? error.message : String(error)),
       color: "error",
       timeout: 5000,
     });
-    // eslint-disable-next-line no-console
     console.error(error);
   } finally {
     loading.value = false;
@@ -93,16 +92,16 @@ const confirm = async (): Promise<void> => {
       <v-card-actions>
         <v-spacer />
 
-        <v-btn color="error" variant="text" @click="cancel" :disabled="loading">
+        <v-btn color="error" variant="text" :disabled="loading" @click="cancel">
           Cancel
         </v-btn>
 
         <v-btn
           color="primary"
           variant="text"
-          @click="confirm"
           :disabled="loading"
           :loading="loading"
+          @click="confirm"
         >
           Delete
         </v-btn>

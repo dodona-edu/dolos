@@ -20,12 +20,14 @@ const metadata = useMetadataStore();
 useMonacoEditorWorkers();
 
 // Editor template ref
-const editorElem = ref();
+const editorElem = ref<HTMLElement>();
 // Monaco editor
 const editor = shallowRef<monaco.editor.IStandaloneCodeEditor>();
 
 // Initialize the editor.
 const initialize = (): void => {
+  if (!editorElem.value) return;
+
   // Monaco editor
   editor.value = monaco.editor.create(editorElem.value, {
     value: props.file.content,

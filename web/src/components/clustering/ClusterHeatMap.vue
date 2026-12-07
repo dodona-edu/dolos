@@ -23,7 +23,10 @@ interface Props {
   width?: number;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  height: 450,
+  width: undefined,
+});
 const router = useRouter();
 const { filesActiveById } = storeToRefs(useFileStore());
 const { cutoff, cutoffDebounced } = storeToRefs(useSettingsStore());
@@ -53,7 +56,7 @@ const width = computed(() =>
   Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right)
 );
 const height = computed(
-  () => (props.height ?? 450) - margin.top - margin.bottom
+  () => props.height - margin.top - margin.bottom
 );
 
 // Heatmap D3
@@ -241,7 +244,8 @@ watch(width, () => draw());
 // When the user hovers over a square in the heatmap.
 const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", true);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", true);
   }
 
   const pair = getPair(first, second);
@@ -273,7 +277,8 @@ const onMouseOut = (e: MouseEvent): void => {
   hoveredPair.value = null;
 
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", false);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", false);
   }
 
   // Hide the tooltip
@@ -285,7 +290,7 @@ const onClick = (_: unknown, [first, second]: [File, File]): void => {
   const pair = getPair(first, second);
 
   if (pair) {
-    router.push({ name: "Pair", params: { pairId: String(pair.id) } });
+    void router.push({ name: "Pair", params: { pairId: String(pair.id) } });
   }
 };
 </script>

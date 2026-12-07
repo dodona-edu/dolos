@@ -2,6 +2,8 @@
 import { computed, ref } from "vue";
 import { useVModel } from "@vueuse/core";
 import { useReportsStore } from "@/stores";
+import { Report } from "@/types/uploads/UploadReport";
+import type { DataTableHeader, DataTableSortItem } from "vuetify";
 import UploadStatus from "./UploadStatus.vue";
 import UploadsTableInfoDialog from "./UploadsTableInfoDialog.vue";
 import UploadsTableDeleteDialog from "./UploadsTableDeleteDialog.vue";
@@ -9,7 +11,9 @@ import UploadsTableDeleteDialog from "./UploadsTableDeleteDialog.vue";
 interface Props {
   search?: string;
 }
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  search: undefined,
+});
 const emit = defineEmits(["update:search", "update:reports"]);
 const reports = useReportsStore();
 
@@ -17,17 +21,17 @@ const reports = useReportsStore();
 const search = useVModel(props, "search", emit);
 
 // Table sort.
-const sortBy = computed<any>(() => [{
+const sortBy = computed<DataTableSortItem[]>(() => [{
   key: "date",
   order: "desc"
 }]);
 
 // Table headers
-const headers = computed<any>(() => [
+const headers = computed<DataTableHeader[]>(() => [
   { title: "Name", key: "name", sortable: true },
   { title: "Upload date", key: "date", sortable: true },
   { title: "Status", key: "status", sortable: true },
-  { title: "", key: "actions", sortable: false, align: "right" },
+  { title: "", key: "actions", sortable: false },
 ]);
 
 // Table items
@@ -57,19 +61,19 @@ const deleteDialog = ref(false);
 const shareDialog = ref(false);
 
 // Open the dialog for a specific report.
-const openInfoDialog = (e: Event, value: any): void => {
+const openInfoDialog = (e: Event, value: { item: { report: Report } }): void => {
   selectedReportId.value = value.item.report.id;
   infoDialog.value = true;
 };
 
 // Open the dialog for deleting a specific report.
-const openDeleteDialog = (item: any): void => {
+const openDeleteDialog = (item: { report: Report }): void => {
   selectedReportId.value = item.report.id;
   deleteDialog.value = true;
 };
 
 // Open the dialog for sharing a specific report.
-const openShareDialog = (item: any): void => {
+const openShareDialog = (item: { report: Report }): void => {
   selectedReportId.value = item.report.id;
   shareDialog.value = true;
 };

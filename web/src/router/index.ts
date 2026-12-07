@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from "vue-router";
-import AnalysisLayout from "@/layouts/analysis.vue";
-import UploadLayout from "@/layouts/upload.vue";
+import AnalysisLayout from "@/layouts/AnalysisLayout.vue";
+import UploadLayout from "@/layouts/UploadLayout.vue";
 
 // Upload path
 const uploadPathPrefix = import.meta.env.VITE_MODE === "server" ? "/" : "/upload";
@@ -16,42 +16,42 @@ const routes = [
       {
         path: "",
         name: "Overview",
-        component: () => import("@/views/analysis/index.vue"),
+        component: () => import("@/views/analysis/HomeView.vue"),
       },
       {
         path: "pairs",
         name: "Pairs",
-        component: () => import("@/views/analysis/pairs.vue"),
+        component: () => import("@/views/analysis/PairsView.vue"),
       },
       {
         path: "pairs/:pairId",
         name: "Pair",
-        component: () => import("@/views/analysis/pair.vue"),
+        component: () => import("@/views/analysis/PairView.vue"),
       },
       {
         path: "submissions",
         name: "Submissions",
-        component: () => import("@/views/analysis/submissions.vue"),
+        component: () => import("@/views/analysis/SubmissionsView.vue"),
       },
       {
         path: "submissions/:fileId",
         name: "Submission",
-        component: () => import("@/views/analysis/submission.vue"),
+        component: () => import("@/views/analysis/SubmissionView.vue"),
       },
       {
         path: "graph",
         name: "Graph",
-        component: () => import("@/views/analysis/graph.vue"),
+        component: () => import("@/views/analysis/GraphView.vue"),
       },
       {
         path: "clusters",
         name: "Clusters",
-        component: () => import("@/views/analysis/clusters.vue"),
+        component: () => import("@/views/analysis/ClustersView.vue"),
       },
       {
         path: "clusters/:clusterId",
         name: "Cluster",
-        component: () => import("@/views/analysis/cluster.vue"),
+        component: () => import("@/views/analysis/ClusterView.vue"),
       },
     ],
   },
@@ -64,12 +64,12 @@ const routes = [
       {
         path: "",
         name: "Upload",
-        component: () => import("@/views/upload/upload.vue"),
+        component: () => import("@/views/upload/UploadView.vue"),
       },
       {
         path: "share/:reportId",
         name: "Share",
-        component: () => import("@/views/upload/share.vue"),
+        component: () => import("@/views/upload/ShareView.vue"),
       },
     ],
   },

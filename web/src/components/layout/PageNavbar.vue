@@ -14,12 +14,12 @@
       <v-spacer />
 
       <v-tooltip v-if="currentReport && downloadDatasetUrl" location="bottom">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             v-if="currentReport"
             icon
             :href="downloadDatasetUrl"
-            v-bind="props"
+            v-bind="activatorProps"
           >
             <v-icon>mdi-download</v-icon>
           </v-btn>
@@ -29,11 +29,11 @@
       </v-tooltip>
 
       <v-tooltip v-if="currentReport" location="bottom">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             icon
+            v-bind="activatorProps"
             @click="shareDialog = true"
-            v-bind="props"
           >
             <v-icon>mdi-share-variant</v-icon>
           </v-btn>
@@ -43,10 +43,10 @@
       </v-tooltip>
 
       <v-tooltip location="bottom">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             v-if="settings !== undefined"
-            v-bind="props"
+            v-bind="activatorProps"
             icon
             @click="settingsValue = !settingsValue"
           >

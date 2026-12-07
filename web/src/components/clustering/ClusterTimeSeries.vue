@@ -1,5 +1,5 @@
 <template>
-  <div class="timeseries" ref="timeseriesElement">
+  <div ref="timeseriesElement" class="timeseries">
     <graph-legend v-model:legend="legend" readonly />
   </div>
 </template>
@@ -40,7 +40,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  selectedFiles: undefined,
   nodeSize: 8,
+  height: 300,
+  width: undefined,
 });
 const emit = defineEmits(["filedata", "click:node"]);
 
@@ -49,7 +52,7 @@ const { cutoffDebounced } = storeToRefs(useSettingsStore());
 const legend = usePartialLegend(clusterFiles);
 
 // Timeseries template ref.
-const timeseriesElement = shallowRef();
+const timeseriesElement = shallowRef<HTMLElement>();
 
 // Timeseries element size
 const margin = {
@@ -65,7 +68,7 @@ const width = computed(
   () => (props.width ?? size.width.value) - margin.left - margin.right
 );
 const height = computed(
-  () => (props.height ?? 300) - margin.top - margin.bottom
+  () => props.height - margin.top - margin.bottom
 );
 
 // Timeseries D3
@@ -83,7 +86,7 @@ const nodeCursor = computed(() =>
 const tooltip = useD3Tooltip({ relativeToMouse: true });
 
 // Simulation
-const simulation = shallowRef();
+const simulation = shallowRef<d3.Simulation<TimeDataType, undefined>>();
 
 // Get the color for a file.
 const getColor = (f: File): string => {
@@ -139,14 +142,14 @@ const draw = (): void => {
     .data(files)
     .enter()
     .append("circle")
-    .attr("id", (node: any) => `circle-${node.file.id}`)
+    .attr("id", (node) => `circle-${node.file.id}`)
     .classed("timeseries-node", true)
     .attr("r", props.nodeSize)
     .attr("cx", (d) => xScale(d.file.extra.timestamp ?? new Date()))
     .attr("cy", height.value / 2)
     .attr("fill", (d) => getColor(d.file))
     .attr("visibility", (d) => getVisibility(d.file))
-    .on("mouseover", (e: MouseEvent, node: any) => {
+    .on("mouseover", (e: MouseEvent, node) => {
       if (!props.nodeTooltip) return;
       tooltip.onMouseOver(
         e,
@@ -161,16 +164,15 @@ const draw = (): void => {
       if (!props.nodeTooltip) return;
       tooltip.onMouseOut(e);
     })
-    .on("click", (e: MouseEvent, node: any) => {
+    .on("click", (e: MouseEvent, node) => {
       if (!props.nodeClickable) return;
       emit("click:node", node.file);
     });
 
   // Add the selection tool (if enabled)
   if (props.selection) {
-    // eslint-disable-next-line no-new
     new SelectionTool<TimeDataType>(
-      timeseries as any,
+      timeseries,
       files,
       () => ({ height: height.value, width: width.value, margin }),
       (d: TimeDataType[]) =>

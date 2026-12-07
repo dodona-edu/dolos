@@ -3,14 +3,14 @@
     class="submission-card"
     :to="{ name: 'submissions', params: { fileId: file.id } }"
   >
-    <v-row align="center" justify="space-between">
+    <v-row class="align-center justify-space-between">
       <v-col>
         <v-card-title>
           {{ props.file.extra.fullName ?? props.file.shortPath }}
         </v-card-title>
 
         <v-card-subtitle>
-          <div class="d-flex ga-2 align-center" v-if="hasLabels">
+          <div v-if="hasLabels" class="d-flex ga-2 align-center">
             <v-icon :color="label.color" size="small">mdi-label-outline</v-icon>
             <label-text :label="label.name" :color="label.color" colored />
           </div>

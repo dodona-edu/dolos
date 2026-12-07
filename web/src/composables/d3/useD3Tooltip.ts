@@ -10,7 +10,7 @@ interface UseD3TooltipOptions {
 }
 
 interface UseD3TooltipReturn {
-  tooltip: d3.Selection<HTMLDivElement, unknown, HTMLElement, any>;
+  tooltip: d3.Selection<HTMLDivElement, unknown, d3.BaseType, unknown>;
   show: (value: string) => void;
   hide: () => void;
   moveTo: (x: number, y: number) => void;
@@ -20,7 +20,7 @@ interface UseD3TooltipReturn {
 }
 
 export function useD3Tooltip(options: UseD3TooltipOptions = {}): UseD3TooltipReturn {
-  let parent: d3.Selection<HTMLDivElement, unknown, any, any>;
+  let parent: d3.Selection<HTMLDivElement, unknown, d3.BaseType, unknown>;
   if (options.parent) {
     parent = d3.select(options.parent).append("div");
   } else {

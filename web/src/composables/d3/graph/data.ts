@@ -23,7 +23,7 @@ export class Data {
 
     this.groups = [];
     for (const cluster of clusters) {
-      const nodes = cluster.nodeIds.map(id => this.nodesById.get(id)).filter(node => node !== undefined) as D3Node[];
+      const nodes = cluster.nodeIds.map(id => this.nodesById.get(id)).filter(node => node !== undefined);
       if (nodes.length === 0) continue;
 
       const d3Cluster = new D3Group(cluster, nodes);
@@ -58,6 +58,9 @@ export class D3Node implements Node {
   y = NaN;
   vx = NaN;
   vy = NaN;
+  // Fixed position while the user drags the node.
+  fx?: number | null;
+  fy?: number | null;
   group?: D3Group;
   neighbors: D3Node[] = [];
   edges: D3Edge[]= [];

@@ -12,7 +12,7 @@
 
     <v-card>
       <v-card-text>
-        <v-row justify="space-between" align="center">
+        <v-row class="justify-space-between align-center">
           <v-col cols="5">
             <v-tabs v-model="activeTab" color="primary">
               <v-tab>

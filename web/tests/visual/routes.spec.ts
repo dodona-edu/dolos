@@ -67,7 +67,7 @@ const ROUTES: Route[] = [
 /** Cheap rolling signature of the canvas pixels (strided for speed). */
 async function canvasSignature(page: Page): Promise<string> {
   return page.evaluate(() => {
-    const c = document.querySelector("canvas") as HTMLCanvasElement | null;
+    const c = document.querySelector("canvas");
     const ctx = c?.getContext("2d");
     if (!c || !ctx || c.width === 0) return "";
     const { data } = ctx.getImageData(0, 0, c.width, c.height);

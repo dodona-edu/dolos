@@ -1,6 +1,6 @@
 <template>
   <div class="submissions">
-    <v-row class="pb-4" align="center">
+    <v-row class="pb-4 align-center">
       <v-col cols="12" md="6">
         <h2 class="heading-title">Submissions</h2>
         <div class="heading-subtitle text-medium-emphasis">
@@ -29,7 +29,7 @@
           {{ (endSimilarity * 100).toFixed(0) }}%.
         </div>
 
-        <v-btn variant="text" @click.prevent="clearSimilarityFilter" append-icon="mdi-close"> Clear filter </v-btn>
+        <v-btn variant="text" append-icon="mdi-close" @click.prevent="clearSimilarityFilter"> Clear filter </v-btn>
       </div>
     </v-alert>
 

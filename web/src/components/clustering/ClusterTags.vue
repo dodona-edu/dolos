@@ -21,7 +21,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {});
 
 // List template ref.
-const listElement = shallowRef();
+const listElement = shallowRef<HTMLElement>();
 
 // List element size.
 const listElementSize = useElementSize(listElement);

@@ -6,7 +6,7 @@ import { DateTime } from "luxon";
 import { computed } from "vue";
 
 type Props = {
-  open: boolean;
+  open?: boolean;
   report: Report;
 };
 const props = withDefaults(defineProps<Props>(), {
@@ -152,9 +152,9 @@ const isDone = computed(
 
         <!-- Download ZIP -->
         <v-btn
+            v-if="props.report.datasetURL"
             variant="text"
             color="primary"
-            v-if="props.report.datasetURL"
             :href="props.report.datasetURL"
         >
           Dataset
