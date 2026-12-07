@@ -23,7 +23,7 @@
 import { shallowRef, onMounted, watch } from "vue";
 import { useVModel } from "@vueuse/core";
 import { Pair } from "@/api/models";
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import type { DataTableHeader, DataTableSortItem } from "vuetify";
 import { computed } from "vue";
 
@@ -40,7 +40,6 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits(["update:search", "update:page"]);
 const router = useRouter();
-const route = useRoute();
 const searchValue = useVModel(props, "search", emit);
 
 // Table sort
@@ -79,8 +78,6 @@ const items = shallowRef<PairItem[]>([]);
 
 // Calculate the items for the table.
 const calculateItems = (): void => {
-  const str = route.query.showIds as string | null;
-
   items.value = props.pairs.map((pair) => ({
     pair,
     left: pair.leftFile.extra.fullName ?? pair.leftFile.shortPath,
@@ -89,14 +86,6 @@ const calculateItems = (): void => {
     longestFragment: pair.longestFragment,
     totalOverlap: pair.totalOverlap,
   }));
-
-  // Filter the items by param value.
-  const params = (str?.split(",") || []).map((v: string) => +v);
-  if (params) {
-    items.value.filter((item) =>
-      params.length > 0 ? params.includes(item.pair.id) : true
-    );
-  }
 };
 
 // Calculate the items on mount.
