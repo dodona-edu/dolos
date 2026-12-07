@@ -56,5 +56,6 @@ declare module 'vue' {
     UploadsTableInfoDialog: typeof import('./../components/upload/UploadsTableInfoDialog.vue')['default']
     UploadsTableShareDialog: typeof import('./../components/upload/UploadsTableShareDialog.vue')['default']
     UploadStatus: typeof import('./../components/upload/UploadStatus.vue')['default']
+    UploadStderr: typeof import('./../components/upload/UploadStderr.vue')['default']
   }
 }
