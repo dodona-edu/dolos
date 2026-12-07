@@ -45,6 +45,7 @@
     "d3": "^7.9.2",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-vue": "^10.12.1",
     "eslint-plugin-vuetify": "^2.7.3",
     "happy-dom": "^21.0.4",
