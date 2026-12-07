@@ -1,5 +1,4 @@
 import { globalIgnores } from "eslint/config";
-import js from "@eslint/js";
 import pluginVue from "eslint-plugin-vue";
 import pluginVuetify from "eslint-plugin-vuetify";
 import { withVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
@@ -9,7 +8,6 @@ export default withVueTs(
   { name: "app/files-to-lint", files: ["**/*.{vue,ts,mts,tsx}"] },
   globalIgnores(["dist/**", "coverage/**", "src/types/imports-components.d.ts"]),
 
-  js.configs.recommended,
   pluginVue.configs["flat/recommended"],
   vueTsConfigs.recommendedTypeChecked,
   pluginVuetify.configs["flat/recommended-v4"],

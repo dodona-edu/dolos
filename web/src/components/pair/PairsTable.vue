@@ -100,6 +100,6 @@ watch(
 
 // When a row is clicked.
 const rowClicked = (e: Event, value: any): void => {
-  router.push({ name: "Pair", params: { pairId: String(value.item.pair.id) } });
+  void router.push({ name: "Pair", params: { pairId: String(value.item.pair.id) } });
 };
 </script>

@@ -3,7 +3,7 @@
     class="submission-card"
     :to="{ name: 'submissions', params: { fileId: file.id } }"
   >
-    <v-row align="center" justify="space-between">
+    <v-row class="align-center justify-space-between">
       <v-col>
         <v-card-title>
           {{ props.file.extra.fullName ?? props.file.shortPath }}

@@ -23,7 +23,7 @@ const search = ref("");
         <v-row>
           <v-col cols="12">
             <v-card>
-              <v-row align="center" no-gutters>
+              <v-row class="align-center" no-gutters>
                 <v-col cols="12" md="6">
                   <v-card-title> Previous analysis results </v-card-title>
                   <v-card-subtitle>

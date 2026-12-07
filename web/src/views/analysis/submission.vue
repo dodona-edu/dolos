@@ -199,7 +199,7 @@ const cluster = computed(() => pairStore.getCluster(file.value));
 const { clusterPairs, clusterFiles } = useCluster(cluster);
 // Go to the submission when a node is clicked.
 const onNodeClick = (file: File): void => {
-  router.push({ name: "Submissions", params: { fileId: String(file.id) } });
+  void router.push({ name: "Submissions", params: { fileId: String(file.id) } });
 };
 </script>
 

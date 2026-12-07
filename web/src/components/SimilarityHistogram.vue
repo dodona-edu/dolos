@@ -167,7 +167,7 @@ const draw = (): void => {
         const x1 = d.x1 ?? 1;
 
         // Go to the submissions page.
-        router.push({
+        void router.push({
           name: "Submissions",
           query: {
             startSimilarity: x0.toString(),

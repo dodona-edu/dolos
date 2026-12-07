@@ -150,7 +150,7 @@ const activeTab = shallowRef(0);
 
 // Go to the submission when a node is clicked.
 const onNodeClick = (file: File): void => {
-  router.push({ name: "Submission", params: { fileId: file.id } });
+  void router.push({ name: "Submission", params: { fileId: file.id } });
 };
 
 // Should the heatmap be shown.

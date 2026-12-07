@@ -5,7 +5,6 @@ import { defineComponent } from "vue";
 import axios from "axios";
 import { useReportsStore } from "./reports.store";
 
-vi.mock("axios");
 vi.mock("vue-router", () => ({ useRoute: () => ({ params: {} }) }));
 
 describe("useReportsStore", () => {
@@ -13,7 +12,7 @@ describe("useReportsStore", () => {
 
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.resetAllMocks();
+    vi.restoreAllMocks();
     localStorage.clear();
     pinia = createPinia();
     setActivePinia(pinia);
@@ -24,17 +23,17 @@ describe("useReportsStore", () => {
   });
 
   it("stops polling a report when a poll fails", async () => {
-    vi.mocked(axios.post).mockResolvedValue({
+    vi.spyOn(axios, "post").mockResolvedValue({
       status: 201,
       data: { id: "1", name: "Test", status: "queued" },
     });
-    vi.mocked(axios.get).mockRejectedValue(new Error("Network Error"));
+    const get = vi.spyOn(axios, "get").mockRejectedValue(new Error("Network Error"));
     const store = useReportsStore();
 
     await store.uploadReport("Test", new File([], "test.zip"));
     await vi.advanceTimersByTimeAsync(5000);
 
-    expect(axios.get).toHaveBeenCalledTimes(1);
+    expect(get).toHaveBeenCalledTimes(1);
     expect(store.getReportById("1")?.status).toBe("api_error");
   });
 
@@ -43,7 +42,7 @@ describe("useReportsStore", () => {
       { id: "1", name: "A", status: "running" },
       { id: "2", name: "B", status: "running" },
     ]));
-    vi.mocked(axios.get)
+    vi.spyOn(axios, "get")
       .mockRejectedValueOnce(new Error("Network Error"))
       .mockResolvedValueOnce({ status: 200, data: { id: "2", name: "B", status: "finished" } });
 

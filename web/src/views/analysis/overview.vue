@@ -140,7 +140,7 @@
       <!-- Similarity distribution -->
       <v-col cols="12" lg="6">
         <v-card class="graph-card">
-          <v-row justify="space-between" align="center" no-wrap no-gutters>
+          <v-row class="justify-space-between align-center" no-wrap no-gutters>
             <v-col cols="auto">
               <v-card-title>
                 Similarity distribution

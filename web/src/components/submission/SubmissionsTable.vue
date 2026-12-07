@@ -196,7 +196,7 @@ const items = computed(() => {
 
 // When a row is clicked.
 const rowClicked = (e: Event, value: any): void => {
-  router.push({ name: "Submission", params: { fileId: value.item.id } });
+  void router.push({ name: "Submission", params: { fileId: value.item.id } });
 };
 </script>
 

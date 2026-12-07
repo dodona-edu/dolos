@@ -45,7 +45,7 @@ onMounted(async () => {
   } else {
     const reportRoute = reports.getReportRouteById(reportId);
     // Go to the report.
-    router.push(reportRoute);
+    await router.push(reportRoute);
   }
 
 });

@@ -288,7 +288,7 @@ const onClick = (_: unknown, [first, second]: [File, File]): void => {
   const pair = getPair(first, second);
 
   if (pair) {
-    router.push({ name: "Pair", params: { pairId: String(pair.id) } });
+    void router.push({ name: "Pair", params: { pairId: String(pair.id) } });
   }
 };
 </script>
