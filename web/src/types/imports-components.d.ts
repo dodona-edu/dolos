@@ -48,7 +48,6 @@ declare module 'vue' {
     SubmissionHistogram: typeof import('./../components/submission/SubmissionHistogram.vue')['default']
     SubmissionsPairsTable: typeof import('./../components/submission/SubmissionsPairsTable.vue')['default']
     SubmissionsTable: typeof import('./../components/submission/SubmissionsTable.vue')['default']
-    SurveyAlert: typeof import('./../components/SurveyAlert.vue')['default']
     UploadFormCard: typeof import('./../components/upload/UploadFormCard.vue')['default']
     UploadInput: typeof import('./../components/upload/UploadInput.vue')['default']
     UploadsTable: typeof import('./../components/upload/UploadsTable.vue')['default']
