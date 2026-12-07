@@ -1,6 +1,7 @@
 import { globalIgnores } from "eslint/config";
 import pluginVue from "eslint-plugin-vue";
 import pluginVuetify from "eslint-plugin-vuetify";
+import pluginVitest from "@vitest/eslint-plugin";
 import { withVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
 import skipFormatting from "eslint-config-prettier/flat";
 
@@ -13,5 +14,9 @@ export default withVueTs(
   pluginVue.configs["flat/recommended"],
   vueTsConfigs.recommendedTypeChecked,
   pluginVuetify.configs["flat/recommended-v4"],
+  {
+    ...pluginVitest.configs.recommended,
+    files: ["src/**/*.{test,spec}.ts"],
+  },
   skipFormatting,
 );
