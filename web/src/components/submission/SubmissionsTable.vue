@@ -97,7 +97,9 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  search: undefined,
   itemsPerPage: 25,
+  limit: undefined,
 });
 const emit = defineEmits(["update:search"]);
 const router = useRouter();

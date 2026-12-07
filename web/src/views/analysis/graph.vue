@@ -5,7 +5,7 @@
         <graph-canvas
           v-model:selected-node="selectedNode"
           v-model:selected-cluster="selectedCluster"
-          :showSingletons="showSingletons"
+          :show-singletons="showSingletons"
           :legend="legend"
           :clustering="clustering"
           :files="filesActiveList"

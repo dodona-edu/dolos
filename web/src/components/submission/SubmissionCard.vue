@@ -10,7 +10,7 @@
         </v-card-title>
 
         <v-card-subtitle>
-          <div class="d-flex ga-2 align-center" v-if="hasLabels">
+          <div v-if="hasLabels" class="d-flex ga-2 align-center">
             <v-icon :color="label.color" size="small">mdi-label-outline</v-icon>
             <label-text :label="label.name" :color="label.color" colored />
           </div>

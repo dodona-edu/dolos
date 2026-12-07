@@ -1,5 +1,5 @@
 <template>
-  <div class="timeseries" ref="timeseriesElement">
+  <div ref="timeseriesElement" class="timeseries">
     <graph-legend v-model:legend="legend" readonly />
   </div>
 </template>
@@ -40,7 +40,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  selectedFiles: undefined,
   nodeSize: 8,
+  height: 300,
+  width: undefined,
 });
 const emit = defineEmits(["filedata", "click:node"]);
 
@@ -65,7 +68,7 @@ const width = computed(
   () => (props.width ?? size.width.value) - margin.left - margin.right
 );
 const height = computed(
-  () => (props.height ?? 300) - margin.top - margin.bottom
+  () => props.height - margin.top - margin.bottom
 );
 
 // Timeseries D3

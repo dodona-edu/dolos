@@ -20,7 +20,13 @@ interface Props {
   lineText?: string;
   calculateBinColor?: (x1: number, x2: number) => string;
 }
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  height: 400,
+  width: undefined,
+  lineValue: undefined,
+  lineText: undefined,
+  calculateBinColor: () => "#1976D2",
+});
 const router = useRouter();
 const { scoredFilesList } = storeToRefs(useFileStore());
 
@@ -68,7 +74,7 @@ const margin = {
 const size = useElementSize(histogramElement);
 // Width & height
 const width = computed<number>(() => Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0));
-const height = computed<number>(() => Math.max((props.height ?? 400) - margin.top - margin.bottom, 0));
+const height = computed<number>(() => Math.max(props.height - margin.top - margin.bottom, 0));
 
 // Histogram D3
 const histogramChart = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -149,7 +155,7 @@ const draw = (): void => {
       )
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
-      .style("fill", (d) => props.calculateBinColor?.(d.x0 ?? 0, d.x1 ?? 1) ?? "#1976D2")
+      .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
       .style("cursor", "pointer")
       .on("mouseover", (e: MouseEvent, d) =>
         tooltip.onMouseOver(e, tooltipMessage(d))

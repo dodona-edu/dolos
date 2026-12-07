@@ -9,7 +9,9 @@ import UploadsTableDeleteDialog from "./UploadsTableDeleteDialog.vue";
 interface Props {
   search?: string;
 }
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  search: undefined,
+});
 const emit = defineEmits(["update:search", "update:reports"]);
 const reports = useReportsStore();
 

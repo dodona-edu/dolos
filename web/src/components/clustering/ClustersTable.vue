@@ -53,7 +53,10 @@ interface Props {
   pagination?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { pagination: true });
+const props = withDefaults(defineProps<Props>(), {
+  limit: undefined,
+  pagination: true,
+});
 const router = useRouter();
 const pairStore = usePairStore();
 

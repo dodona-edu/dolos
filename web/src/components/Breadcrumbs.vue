@@ -18,7 +18,12 @@ interface Props {
   previousFallbackTo?: RouteLocationRaw;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  currentText: undefined,
+  currentTo: undefined,
+  previousFallbackText: undefined,
+  previousFallbackTo: undefined,
+});
 const route = useRoute();
 const breadcrumbs = useBreadcrumbStore();
 const { previousPage } = storeToRefs(breadcrumbs);

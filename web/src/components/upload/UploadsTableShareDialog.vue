@@ -7,7 +7,7 @@ import { useReportsStore } from "@/stores";
 import { useRouter } from "vue-router";
 
 type Props = {
-  open: boolean;
+  open?: boolean;
   report: Report;
 };
 const props = withDefaults(defineProps<Props>(), {

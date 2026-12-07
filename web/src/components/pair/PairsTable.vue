@@ -35,6 +35,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   itemsPerPage: 25,
+  search: undefined,
 });
 const emit = defineEmits(["update:search", "update:page"]);
 const router = useRouter();
