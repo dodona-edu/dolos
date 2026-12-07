@@ -37,7 +37,8 @@ export const useReportsStore = defineStore("reports", () => {
   function startPolling(report: Report) {
     polling.value.set(report.id, 0);
     if (pollingInterval.value == null) {
-      pollingInterval.value = setInterval(poll, POLLING_INTERVAL_MS);
+      // poll() handles its own errors.
+      pollingInterval.value = setInterval(() => void poll(), POLLING_INTERVAL_MS);
     }
   }
 

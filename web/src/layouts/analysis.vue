@@ -34,7 +34,8 @@ const drawer = shallowRef(display.lgAndUp.value);
 const settings = shallowRef(false);
 
 // Hydrate all the stores (fetch all the data).
-hydrate();
+// hydrate() catches its own errors.
+void hydrate();
 
 // Hydrate the breadcrumbs store.
 useBreadcrumbStore();

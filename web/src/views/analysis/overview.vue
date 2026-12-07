@@ -262,7 +262,7 @@ const filesCount = computed(() => fileStore.filesActiveList.length);
 
 // Highest similarity pair.
 const highestSimilarityPair = computed<Pair | null>(() => {
-  const pairs = Object.values(pairStore.pairsActive as Pair[]);
+  const pairs = Object.values(pairStore.pairsActive);
   return pairs.reduce(
     (a: Pair | null, b: Pair) => ((a?.similarity ?? 0) > b.similarity ? a : b),
     null

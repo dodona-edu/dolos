@@ -85,7 +85,7 @@ export const useFileStore = defineStore("file", () => {
     () =>
       Array.from(similarities.value.values()).filter(
         (s) => s !== null
-      ) as SimilarityScore[]
+      )
   );
 
   // Functions

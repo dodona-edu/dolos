@@ -52,7 +52,6 @@ const confirm = async (): Promise<void> => {
       color: "error",
       timeout: 5000,
     });
-    // eslint-disable-next-line no-console
     console.error(error);
   } finally {
     loading.value = false;

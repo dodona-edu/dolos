@@ -60,8 +60,8 @@ export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
 
   const resize = (): void => {
     if (!options.container.value) return;
-    const w = options.container.value!.clientWidth;
-    const h = options.container.value!.clientHeight;
+    const w = options.container.value.clientWidth;
+    const h = options.container.value.clientHeight;
     context.canvas.width = w;
     context.canvas.height = h;
     simulation.redraw();
@@ -70,7 +70,9 @@ export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
   // useEventListener removes the listener automatically when the component's
   // effect scope is disposed (unmount), so the graph view can mount/unmount
   // repeatedly without leaking listeners (and the captured simulation/canvas).
-  useEventListener(window, "resize", useDebounceFn(resize, 200));
+  const debouncedResize = useDebounceFn(resize, 200);
+  // resize() is synchronous, so the promise of the debounced call carries no result.
+  useEventListener(window, "resize", () => void debouncedResize());
 
   // Add the graph to the container.
   onMounted(() => {

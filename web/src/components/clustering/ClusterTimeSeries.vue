@@ -168,7 +168,6 @@ const draw = (): void => {
 
   // Add the selection tool (if enabled)
   if (props.selection) {
-    // eslint-disable-next-line no-new
     new SelectionTool<TimeDataType>(
       timeseries as any,
       files,

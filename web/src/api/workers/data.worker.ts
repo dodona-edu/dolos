@@ -20,12 +20,11 @@ export function parseFragments(
       active: true,
       left: dolosFragment.leftSelection,
       right: dolosFragment.rightSelection,
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       data: dolosFragment.mergedData!,
       occurrences: dolosFragment.pairs.map((occurrence): PairedOccurrence => {
         const kgram = kmersMap.get(occurrence.fingerprint.hash);
         if (kgram === undefined) {
-          throw new Error(`Kgram hash not found: ${occurrence}`);
+          throw new Error(`Kgram hash not found: ${occurrence.fingerprint.hash}`);
         }
         return {
           kgram,
@@ -84,10 +83,8 @@ export function populateFragments(
   const reportPair = index.getPair(leftFile, rightFile);
 
   const kmersMap: Map<Hash, Kgram> = new Map();
-  for (const kmerKey in kmers) {
-    const kmer = kmers[kmerKey];
-    kmersMap.set(kmer.hash, kmer);
-  }
+  // kmers is sparse (indexed by id); forEach skips the holes.
+  kmers.forEach(kmer => kmersMap.set(kmer.hash, kmer));
   const ignoredKgramsMap = getIgnoredKgrams(reportPair, leftFile, rightFile);
 
   pair.fragments = parseFragments(reportPair.buildFragments(), kmersMap);
