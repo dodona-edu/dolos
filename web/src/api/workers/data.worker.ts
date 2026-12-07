@@ -68,10 +68,13 @@ export function populateFragments(
   ignoredKgrams: Kgram[],
   ignoredFile?: File,
 ): Pair {
-  const customOptions = metadata;
+  const { kgramLength, kgramsInWindow } = metadata;
+  if (typeof kgramLength !== "number" || typeof kgramsInWindow !== "number") {
+    throw new Error("The report metadata has no numeric kgramLength or kgramsInWindow.");
+  }
   const kmers = kgrams;
 
-  const index = new FingerprintIndex(customOptions.kgramLength, customOptions.kgramsInWindow);
+  const index = new FingerprintIndex(kgramLength, kgramsInWindow);
   const leftFile = fileToTokenizedFile(pair.leftFile);
   const rightFile = fileToTokenizedFile(pair.rightFile);
   index.addFiles([leftFile, rightFile]);

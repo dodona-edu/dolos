@@ -28,14 +28,21 @@ const route = useRoute();
 const breadcrumbs = useBreadcrumbStore();
 const { previousPage } = storeToRefs(breadcrumbs);
 
+interface BreadcrumbItem {
+  exact: boolean;
+  title: string;
+  to: RouteLocationRaw;
+  disabled?: boolean;
+}
+
 // Breadcrumb items
-const items = computed<any>(() => {
-  const items = [];
+const items = computed<BreadcrumbItem[]>(() => {
+  const items: BreadcrumbItem[] = [];
 
   if (previousPage.value) {
     items.push({
       exact: true,
-      title: previousPage.value.name,
+      title: previousPage.value.name?.toString() ?? "",
       to: previousPage.value,
     });
   } else if (props.previousFallbackText && props.previousFallbackTo) {

@@ -43,6 +43,7 @@ import { usePairStore } from "@/stores/report";
 import { getClusterElementsArray } from "@/util/clustering-algorithms/ClusterFunctions";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import { useRouter } from "vue-router";
+import type { DataTableSortItem } from "vuetify";
 
 interface Props {
   clusters: Cluster[];
@@ -61,7 +62,7 @@ const router = useRouter();
 const pairStore = usePairStore();
 
 // Table sort
-const sortBy = computed<any>(() => [{
+const sortBy = computed<DataTableSortItem[]>(() => [{
   key: 'size',
   order: 'desc'
 }]);
@@ -125,7 +126,7 @@ const maxWidth = computed(() => {
 });
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any): void => {
+const rowClicked = (e: Event, value: { item: { id: number } }): void => {
   void router.push({ name: "Cluster", params: { clusterId: String(value.item.id) } });
 };
 </script>

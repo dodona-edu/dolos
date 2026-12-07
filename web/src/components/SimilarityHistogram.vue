@@ -61,7 +61,7 @@ const fieldName = computed(() => {
 });
 
 // Histogram template ref.
-const histogramElement = shallowRef();
+const histogramElement = shallowRef<HTMLElement>();
 
 // Histogram element size
 const margin = {
@@ -84,15 +84,15 @@ const histogramContent = histogramChart
 
 // Tooltip
 const tooltip = useD3Tooltip({ relativeToMouse: true });
-const tooltipMessage = (d: any): string => {
+const tooltipMessage = (d: d3.Bin<number, number>): string => {
   return `
     There are <b>${d.length}</b> submissions that have a
     highest similarity between <b>${d.x0}</b> and <b>${d.x1}</b>
   `;
 };
 
-const histogramXScale = shallowRef();
-const histogramYScale = shallowRef();
+const histogramXScale = shallowRef<d3.ScaleLinear<number, number>>();
+const histogramYScale = shallowRef<d3.ScaleLinear<number, number>>();
 
 // Draw the histogram.
 const draw = (): void => {
@@ -130,7 +130,7 @@ const draw = (): void => {
   const y = d3
     .scaleLinear()
     .range([height.value, 0])
-    .domain([0, d3.max<any, any>(bins, (d) => d.length)]);
+    .domain([0, d3.max(bins, (d) => d.length) ?? 0]);
   histogramContent
     .append("g")
     .call(d3.axisLeft(y))

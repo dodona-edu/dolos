@@ -58,6 +58,9 @@ export class D3Node implements Node {
   y = NaN;
   vx = NaN;
   vy = NaN;
+  // Fixed position while the user drags the node.
+  fx?: number | null;
+  fy?: number | null;
   group?: D3Group;
   neighbors: D3Node[] = [];
   edges: D3Edge[]= [];

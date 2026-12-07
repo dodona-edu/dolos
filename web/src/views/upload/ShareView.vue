@@ -35,8 +35,8 @@ onMounted(async () => {
     }
 
 
-  } catch (err: any) {
-    error.value = err.message ?? "Unknown error";
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : "Unknown error";
     return;
   }
 

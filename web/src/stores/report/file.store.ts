@@ -3,7 +3,7 @@ import { shallowRef, computed, watch, ref, ComputedRef } from "vue";
 import { File, Legend, Pair } from "@/api/models";
 import { useLoaderStore, useSettingsStore, usePairStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
-import { parseCsv, parseFiles } from "@/api/utils";
+import { FileRow, parseCsv, parseFiles } from "@/api/utils";
 import {
   FileInterestingnessCalculator,
   FileScoring,
@@ -59,7 +59,8 @@ export const useFileStore = defineStore("file", () => {
     return count;
   });
 
-  const scoringCalculator: any = computed(
+  // The type annotation breaks a type inference cycle between the file and pair stores.
+  const scoringCalculator: ComputedRef<FileInterestingnessCalculator> = computed(
     () => new FileInterestingnessCalculator(pairStore.pairsActiveList)
   );
   const scoredFiles = computed<Map<File, FileScoring>>(() => {
@@ -104,8 +105,8 @@ export const useFileStore = defineStore("file", () => {
 
   async function fetch(
     url: string = dataUrl.value + "/files.csv"
-  ): Promise<any[]> {
-    return await parseCsv(url);
+  ): Promise<FileRow[]> {
+    return await parseCsv<FileRow>(url);
   }
 
   // Anonymize the data.

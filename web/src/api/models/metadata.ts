@@ -1,9 +1,28 @@
-export type MetaRowType =
-  | { type: "string"; value: string }
-  | { type: "boolean"; value: boolean }
-  | { type: "number"; value: number }
-  | { type: "object"; value: any };
+/**
+ * A row of `metadata.csv`.
+ */
+export interface MetadataRow {
+  property: string;
+  value?: string;
+  type?: string;
+}
 
+/**
+ * A metadata value, cast to the type in its `type` column.
+ */
+export type MetadataValue = string | number | boolean | null;
+
+/**
+ * A metadata row with its value cast to its type.
+ */
+export interface MetaRowType {
+  type?: string;
+  value?: MetadataValue;
+}
+
+/**
+ * The report metadata, by property name.
+ */
 export interface Metadata {
-  [k: string]: any;
+  [property: string]: MetadataValue | undefined;
 }

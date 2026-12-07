@@ -244,7 +244,8 @@ watch(width, () => draw());
 // When the user hovers over a square in the heatmap.
 const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", true);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", true);
   }
 
   const pair = getPair(first, second);
@@ -276,7 +277,8 @@ const onMouseOut = (e: MouseEvent): void => {
   hoveredPair.value = null;
 
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", false);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", false);
   }
 
   // Hide the tooltip

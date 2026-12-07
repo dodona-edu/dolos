@@ -2,6 +2,7 @@
 import { shallowRef, computed, watch } from "vue";
 import { useReportsStore } from "@/stores";
 import { LANGUAGES } from "@/util/Languages";
+import axios from "axios";
 
 const reports = useReportsStore();
 
@@ -106,11 +107,11 @@ const onSubmit = async (): Promise<void> => {
       // Set the report as active.
       reportActiveId.value = report.id;
       step.value = 3;
-    } catch (e: any) {
-      if (e.code == "ERR_NETWORK") {
+    } catch (e) {
+      if (axios.isAxiosError(e) && e.code == "ERR_NETWORK") {
         handleError("Could not connect to the API.");
       } else {
-        handleError("An error occurred while uploading the file: " + e.message);
+        handleError("An error occurred while uploading the file: " + (e instanceof Error ? e.message : String(e)));
       }
     } finally {
       uploadProgress.value = 0;

@@ -70,7 +70,7 @@ const selectedMatch = useVModel(props, "selectedMatch", emit);
 const hoveringMatch = useVModel(props, "hoveringMatch", emit);
 
 // Editor template ref
-const editorElem = ref();
+const editorElem = ref<HTMLElement>();
 // Monaco editor
 const editor = shallowRef<monaco.editor.IStandaloneCodeEditor>();
 // List of selections
@@ -252,6 +252,8 @@ const initializeDecorations = (): void => {
 
 // Initialize the editor.
 const initialize = (): void => {
+  if (!editorElem.value) return;
+
   // Monaco editor
   editor.value = monaco.editor.create(editorElem.value, {
     value: file.value.content,
@@ -273,7 +275,7 @@ const initialize = (): void => {
   initializeDecorations();
 
   // Set the selected match when clicking on a match.
-  editor.value.onDidChangeCursorPosition((e: any) => {
+  editor.value.onDidChangeCursorPosition((e) => {
     if (!e.position?.lineNumber) return;
 
     const row = e.position.lineNumber;
@@ -287,7 +289,7 @@ const initialize = (): void => {
   });
 
   // Set the hovering match when hovering over a match.
-  editor.value.onMouseMove((e: any) => {
+  editor.value.onMouseMove((e) => {
     if (!e.target?.position?.lineNumber) return;
 
     const row = e.target.position.lineNumber;

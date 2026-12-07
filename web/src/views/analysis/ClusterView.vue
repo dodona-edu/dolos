@@ -1,7 +1,7 @@
 <template>
   <div class="submissions">
     <template v-if="cluster">
-      <breadcrumbs
+      <app-breadcrumbs
         :current-text="`Cluster ${clusterId}`"
         :current-to="{ name: 'Cluster', params: { clusterId: clusterId } }"
         :previous-fallback-text="`View by cluster`"

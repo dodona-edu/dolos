@@ -1,6 +1,6 @@
 <template>
   <div>
-    <breadcrumbs
+    <app-breadcrumbs
       v-if="!pairStore.hasOnlyOnePair"
       :current-text="`${pair?.leftFile?.shortPath} & ${pair?.rightFile?.shortPath}`"
       :previous-fallback-text="`View by pairs`"

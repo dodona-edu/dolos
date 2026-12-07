@@ -1,11 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { parsePairs } from "./parsePairs";
 import { createFile } from "@/test/fixtures";
+import { File } from "@/api/models";
 
 describe("parsePairs", () => {
   const fileA = createFile(1, { path: "a.js" });
   const fileB = createFile(2, { path: "b.js" });
-  const files = [undefined, fileA, fileB] as any;
+  const files: File[] = [];
+  files[1] = fileA;
+  files[2] = fileB;
 
   const row = {
     id: "0",

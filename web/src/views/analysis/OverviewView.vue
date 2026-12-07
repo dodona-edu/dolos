@@ -252,7 +252,10 @@ const { labels, similaritiesList, hasLabels } = storeToRefs(fileStore);
 const { clustering, sortedClustering } = storeToRefs(pairStore);
 
 const reportName = computed(() => metadataStore.metadata?.reportName);
-const createdAt = computed(() => metadataStore.metadata?.createdAt);
+const createdAt = computed(() => {
+  const value = metadataStore.metadata?.createdAt;
+  return typeof value === "string" ? value : undefined;
+});
 
 // File legend.
 const legendCount = computed(() => labels.value.length);
@@ -298,7 +301,7 @@ const medianSimilarity = computed(() => {
 // Display name of the programming language.
 const language = computed(() => {
   const lang = metadataStore.metadata.language;
-  return lang ? languageName(lang) : lang;
+  return typeof lang === "string" && lang ? languageName(lang) : lang;
 });
 
 // First x amount of submissions to display.

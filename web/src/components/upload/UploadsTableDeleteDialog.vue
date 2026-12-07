@@ -45,10 +45,10 @@ const confirm = async (): Promise<void> => {
       color: "success",
       timeout: 5000,
     });
-  } catch (error: any) {
+  } catch (error) {
     // Open error snackbar.
     snackbar.open({
-      message: "Failed to delete report: " + error.message,
+      message: "Failed to delete report: " + (error instanceof Error ? error.message : String(error)),
       color: "error",
       timeout: 5000,
     });

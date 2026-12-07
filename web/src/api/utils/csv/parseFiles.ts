@@ -1,6 +1,7 @@
 import { names, animals, uniqueNamesGenerator } from "unique-names-generator";
-import { File, Label, Legend } from "@/api/models";
+import { File, Label, Legend, Selection } from "@/api/models";
 import { commonFilenamePrefix } from "@/api/utils/file";
+import { isRecord, optionalString, parseJsonArray } from "@/api/utils/json";
 
 export const DEFAULT_LABEL: Label = {
   name: "No label",
@@ -17,6 +18,53 @@ const COLOR_CATEGORY20 = [
   "#f7b6d2", "#dbdb8d", "#9edae5",
 ];
 
+/**
+ * A row of `files.csv`.
+ */
+export interface FileRow {
+  id: string;
+  path: string;
+  content: string;
+  ast: string;
+  mapping: string;
+  amountOfKgrams?: string;
+  ignored?: string;
+  extra?: string;
+}
+
+/**
+ * The fields of the `extra` column of `files.csv` that the web app reads.
+ */
+interface FileExtra {
+  createdAt?: string;
+  fullName?: string;
+  labels?: string;
+}
+
+function parseExtra(json: string): FileExtra {
+  const extra: unknown = JSON.parse(json);
+  if (!isRecord(extra)) {
+    return {};
+  }
+  return {
+    createdAt: optionalString(extra.createdAt),
+    fullName: optionalString(extra.fullName),
+    labels: optionalString(extra.labels),
+  };
+}
+
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function isSelection(value: unknown): value is Selection {
+  return isRecord(value) &&
+    typeof value.startRow === "number" &&
+    typeof value.startCol === "number" &&
+    typeof value.endRow === "number" &&
+    typeof value.endCol === "number";
+}
+
 export interface ParseFilesResult {
   files: File[];
   ignoredFile?: File;
@@ -26,7 +74,7 @@ export interface ParseFilesResult {
   hasTimestamps: boolean;
 }
 
-export function parseFiles(fileData: any[]): ParseFilesResult {
+export function parseFiles(fileData: FileRow[]): ParseFilesResult {
   const randomName = (): string =>
     uniqueNamesGenerator({ dictionaries: [names], length: 1 });
   const randomLabel = (): string =>
@@ -42,19 +90,14 @@ export function parseFiles(fileData: any[]): ParseFilesResult {
   let hasTimestamps = false;
 
   for (const row of fileData) {
-    const file = row as File;
     const ext = row.path.split(".").pop() ?? "";
-    const extra = JSON.parse(row.extra || "{}");
-    extra.timestamp = extra.createdAt ? new Date(extra.createdAt) : undefined;
-    hasTimestamps = hasTimestamps || !!extra.timestamp;
-    file.ignored = row.ignored === "true";
-    file.extra = extra;
-    file.ast = JSON.parse(row.ast);
-    file.mapping = JSON.parse(row.mapping);
-    file.astAndMappingLoaded = true;
-    file.amountOfKgrams = file.amountOfKgrams || file.ast.length;
+    const extra = parseExtra(row.extra || "{}");
+    const timestamp = extra.createdAt ? new Date(extra.createdAt) : undefined;
+    hasTimestamps = hasTimestamps || !!timestamp;
+    const ast = parseJsonArray(row.ast, isString);
 
-    if (extra.labels?.length > 0) {
+    let label: Label;
+    if (extra.labels) {
       hasLabels = true;
       if (!labels[extra.labels]) {
         labels[extra.labels] = {
@@ -65,28 +108,41 @@ export function parseFiles(fileData: any[]): ParseFilesResult {
           pseudoLabel: "",
         };
       }
-      file.label = labels[extra.labels];
+      label = labels[extra.labels];
     } else {
       hasUnlabeled = true;
-      file.label = DEFAULT_LABEL;
+      label = DEFAULT_LABEL;
     }
 
     const pseudoName = randomName();
     const pseudoPath = `${pseudoName}.${ext}`;
-    file.pseudo = {
-      path: pseudoPath,
-      shortPath: pseudoPath,
-      fullName: pseudoName,
-      timestamp: extra.timestamp
-        ? new Date(extra.timestamp.getTime() - timeOffset)
-        : undefined,
-    };
-    file.original = {
+    const file: File = {
+      id: Number(row.id),
       path: row.path,
       shortPath: "",
-      fullName: extra.fullName,
-      timestamp: extra.timestamp,
-      labels: extra.labels,
+      content: row.content,
+      astAndMappingLoaded: true,
+      ast,
+      mapping: parseJsonArray(row.mapping, isSelection),
+      amountOfKgrams: row.amountOfKgrams ? Number(row.amountOfKgrams) : ast.length,
+      ignored: row.ignored === "true",
+      label,
+      extra: { timestamp, fullName: extra.fullName, labels: extra.labels },
+      pseudo: {
+        path: pseudoPath,
+        shortPath: pseudoPath,
+        fullName: pseudoName,
+        timestamp: timestamp
+          ? new Date(timestamp.getTime() - timeOffset)
+          : undefined,
+      },
+      original: {
+        path: row.path,
+        shortPath: "",
+        fullName: extra.fullName,
+        timestamp,
+        labels: extra.labels,
+      },
     };
 
     if (!file.ignored) {

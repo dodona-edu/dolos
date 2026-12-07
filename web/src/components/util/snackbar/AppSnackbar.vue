@@ -5,7 +5,7 @@ import { SnackbarOptions } from "./SnackbarOptions";
 
 const open = ref(false);
 const options = ref<SnackbarOptions>();
-const bus = useEventBus<string>("snackbar:open");
+const bus = useEventBus<string, SnackbarOptions>("snackbar:open");
 
 // Register bus events
 bus.on((event, payload) => {

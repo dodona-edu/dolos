@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
-import { Metadata } from "@/api/models";
+import { Metadata, MetadataRow } from "@/api/models";
 import { castToType, parseCsv } from "@/api/utils";
 import { useAppMode } from "@/composables";
 
@@ -17,16 +17,16 @@ export const useMetadataStore = defineStore("metadata", () => {
   const hydrated = shallowRef(false);
 
   // Parse the metadata from a CSV string.
-  function parse(data: any[]): Metadata {
+  function parse(data: MetadataRow[]): Metadata {
     return Object.fromEntries(
       data.map(row => [row.property, castToType(row).value])
     );
   }
 
   // Fetch the metadata from the CSV file.
-  async function fetch(): Promise<any[]> {
+  async function fetch(): Promise<MetadataRow[]> {
     const url = dataUrl.value + "/metadata.csv";
-    return await parseCsv(url);
+    return await parseCsv<MetadataRow>(url);
   }
 
   // Hydrate the store

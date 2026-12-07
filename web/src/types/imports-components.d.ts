@@ -11,7 +11,8 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Breadcrumbs: typeof import('./../components/Breadcrumbs.vue')['default']
+    AppBreadcrumbs: typeof import('./../components/AppBreadcrumbs.vue')['default']
+    AppSnackbar: typeof import('./../components/util/snackbar/AppSnackbar.vue')['default']
     ClusterHeatMap: typeof import('./../components/clustering/ClusterHeatMap.vue')['default']
     ClustersTable: typeof import('./../components/clustering/ClustersTable.vue')['default']
     ClusterTags: typeof import('./../components/clustering/ClusterTags.vue')['default']
@@ -42,7 +43,6 @@ declare module 'vue' {
     SimilarityDisplay: typeof import('./../components/SimilarityDisplay.vue')['default']
     SimilarityHistogram: typeof import('./../components/SimilarityHistogram.vue')['default']
     SimilaritySetting: typeof import('./../components/settings/SimilaritySetting.vue')['default']
-    Snackbar: typeof import('./../components/util/snackbar/Snackbar.vue')['default']
     SubmissionCard: typeof import('./../components/submission/SubmissionCard.vue')['default']
     SubmissionCode: typeof import('./../components/submission/SubmissionCode.vue')['default']
     SubmissionHistogram: typeof import('./../components/submission/SubmissionHistogram.vue')['default']

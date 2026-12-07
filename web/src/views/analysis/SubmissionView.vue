@@ -2,7 +2,7 @@
   <div>
     <transition name="slide-y-transition" mode="out-in">
       <div v-if="file" :key="file.id">
-        <breadcrumbs
+        <app-breadcrumbs
           :current-text="file.extra.fullName ?? file.shortPath"
           :previous-fallback-text="`View by submission`"
           :previous-fallback-to="{ name: 'Submissions' }"

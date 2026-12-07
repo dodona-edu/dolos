@@ -17,7 +17,7 @@ export class SelectionTool<T extends xCoord> {
   private selected = false;
 
   constructor(
-    private svg: d3.Selection<SVGSVGElement, T, HTMLElement, unknown>,
+    private svg: d3.Selection<SVGSVGElement, undefined, null, undefined>,
     private data: T[],
     private size: () => SvgSize,
     private selectionListener: SelectionListener<T>,
@@ -47,17 +47,17 @@ export class SelectionTool<T extends xCoord> {
       .attr("width", 150)
       .attr("height", this.size().height);
 
-    this.svg.on("mousemove", o => {
+    this.svg.on("mousemove", (o: MouseEvent) => {
       this.onMouseMove(o);
     });
 
-    this.svg.on("mousedown", (o) => {
+    this.svg.on("mousedown", (o: MouseEvent) => {
       this.dragging = true;
       this.selected = false;
       this.draggingStartedPoint = d3.pointer(o)[0];
     });
 
-    this.svg.on("mouseup", o => {
+    this.svg.on("mouseup", (o: MouseEvent) => {
       this.dragging = false;
       this.selected = true;
 

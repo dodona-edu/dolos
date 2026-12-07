@@ -83,6 +83,7 @@ import { useFileStore } from "@/stores/report";
 import { File } from "@/api/models";
 import { useVModel } from "@vueuse/core";
 import { useRouter } from "vue-router";
+import type { DataTableSortItem } from "vuetify";
 
 interface Props {
   files: File[];
@@ -110,7 +111,7 @@ const { similarities, hasTimestamps, hasLabels } = storeToRefs(fileStore);
 const searchValue = useVModel(props, "search", emit);
 
 // Table sort
-const sortBy = computed<any>(() => {
+const sortBy = computed<DataTableSortItem[]>(() => {
   if (props.disableSorting) return [];
   return [{
     key: "similarity",
@@ -195,7 +196,7 @@ const items = computed(() => {
 });
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any): void => {
+const rowClicked = (e: Event, value: { item: { id: number } }): void => {
   void router.push({ name: "Submission", params: { fileId: value.item.id } });
 };
 </script>

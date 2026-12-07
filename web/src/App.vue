@@ -1,6 +1,6 @@
 <template>
   <v-app>
     <router-view />
-    <snackbar />
+    <app-snackbar />
   </v-app>
 </template>

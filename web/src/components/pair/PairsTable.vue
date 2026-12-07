@@ -24,6 +24,7 @@ import { shallowRef, onMounted, watch } from "vue";
 import { useVModel } from "@vueuse/core";
 import { Pair } from "@/api/models";
 import { useRoute, useRouter } from "vue-router";
+import type { DataTableHeader, DataTableSortItem } from "vuetify";
 import { computed } from "vue";
 
 interface Props {
@@ -43,13 +44,13 @@ const route = useRoute();
 const searchValue = useVModel(props, "search", emit);
 
 // Table sort
-const sortBy = computed<any>(() => [{
+const sortBy = computed<DataTableSortItem[]>(() => [{
   key: "similarity",
   order: "desc",
 }]);
 
 // Table headers
-const headers = computed<any[]>(() => [
+const headers = computed<DataTableHeader[]>(() => [
   { title: "Left file", key: "left", sortable: true },
   { title: "Right file", key: "right", sortable: true },
   { title: "Similarity", key: "similarity", filterable: false },
@@ -58,14 +59,23 @@ const headers = computed<any[]>(() => [
 ]);
 
 // Footer props
-const footerProps = computed<any>(() => { return {
+const footerProps = computed(() => { return {
   itemsPerPageOptions: [props.itemsPerPage, 25, 50, 100, -1],
   showCurrentPage: true,
   showFirstLastPage: true,
 }});
 
+interface PairItem {
+  pair: Pair;
+  left: string;
+  right: string;
+  similarity: string;
+  longestFragment: number;
+  totalOverlap: number;
+}
+
 // Items in the format for the the data-table.
-const items = shallowRef<any[]>([]);
+const items = shallowRef<PairItem[]>([]);
 
 // Calculate the items for the table.
 const calculateItems = (): void => {
@@ -83,8 +93,8 @@ const calculateItems = (): void => {
   // Filter the items by param value.
   const params = (str?.split(",") || []).map((v: string) => +v);
   if (params) {
-    items.value.filter((pair) =>
-      params.length > 0 ? params.includes(pair.id) : true
+    items.value.filter((item) =>
+      params.length > 0 ? params.includes(item.pair.id) : true
     );
   }
 };
@@ -99,7 +109,7 @@ watch(
 );
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any): void => {
+const rowClicked = (e: Event, value: { item: PairItem }): void => {
   void router.push({ name: "Pair", params: { pairId: String(value.item.pair.id) } });
 };
 </script>
