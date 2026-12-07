@@ -67,6 +67,11 @@ jobs:
         with:
           ignore-scripts: "true"
 
+      # The type-aware lint rules need the types of @dodona/dolos-core.
+      - name: Build core 🔧
+        working-directory: core
+        run: npm run build
+
       - name: Lint 📏
         working-directory: web
         run: npm run lint
