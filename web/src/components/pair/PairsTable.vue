@@ -92,10 +92,8 @@ const calculateItems = (): void => {
 
   // Filter the items by param value.
   const params = (str?.split(",") || []).map((v: string) => +v);
-  if (params) {
-    items.value.filter((item) =>
-      params.length > 0 ? params.includes(item.pair.id) : true
-    );
+  if (params.length > 0) {
+    items.value = items.value.filter((item) => params.includes(item.pair.id));
   }
 };
 

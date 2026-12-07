@@ -117,7 +117,7 @@ export class Report {
       optionalString(object.stderr),
       optionalString(object.error),
       optionalString(object.slug),
-      object.isFromSharing === true
+      object.fromSharing === true
     );
   }
 }
