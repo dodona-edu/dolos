@@ -80,12 +80,17 @@ async function canvasSignature(page: Page): Promise<string> {
 /** Polls until the canvas stops changing (force simulation settled). */
 async function waitForCanvasStable(page: Page): Promise<void> {
   let prev = "";
-  for (let i = 0; i < 40; i++) {
-    const sig = await canvasSignature(page);
-    if (sig && sig === prev) return;
-    prev = sig;
-    await page.waitForTimeout(500);
-  }
+  await expect
+    .poll(
+      async () => {
+        const sig = await canvasSignature(page);
+        const stable = sig !== "" && sig === prev;
+        prev = sig;
+        return stable;
+      },
+      { message: "canvas did not settle", intervals: [500], timeout: 20_000 }
+    )
+    .toBe(true);
 }
 
 async function gotoRoute(page: Page, route: Route): Promise<void> {
@@ -119,8 +124,6 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
   if (route.canvas) {
     await waitForCanvasStable(page);
   }
-  // Final settle for late layout.
-  await page.waitForTimeout(1_000);
 }
 
 for (const route of ROUTES) {

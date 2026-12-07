@@ -2,6 +2,7 @@ import { globalIgnores } from "eslint/config";
 import pluginVue from "eslint-plugin-vue";
 import pluginVuetify from "eslint-plugin-vuetify";
 import pluginVitest from "@vitest/eslint-plugin";
+import pluginPlaywright from "eslint-plugin-playwright";
 import { withVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
 import skipFormatting from "eslint-config-prettier/flat";
 
@@ -17,6 +18,10 @@ export default withVueTs(
   {
     ...pluginVitest.configs.recommended,
     files: ["src/**/*.{test,spec}.ts"],
+  },
+  {
+    ...pluginPlaywright.configs["flat/recommended"],
+    files: ["tests/**/*.ts"],
   },
   skipFormatting,
 );
