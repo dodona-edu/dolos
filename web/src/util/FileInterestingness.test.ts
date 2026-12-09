@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import {
   FileInterestingnessCalculator,
   getLargestFieldOfScore,
-  getLargestPairOfScore,
 } from "./FileInterestingness";
 import { createFile, createPair } from "@/test/fixtures";
 
@@ -63,17 +62,5 @@ describe("score field helpers", () => {
       finalScore: 1,
     };
     expect(getLargestFieldOfScore(scoring as never)).toBe("similarity");
-  });
-
-  it("getLargestPairOfScore returns the pair behind the dominant score", () => {
-    const winner = createPair(7, createFile(1), createFile(2), 0.9);
-    const scoring = {
-      file: createFile(1),
-      similarityScore: { similarity: 0.9, weightedScore: 0.9, pair: winner },
-      totalOverlapScore: null,
-      longestFragmentScore: null,
-      finalScore: 0.9,
-    };
-    expect(getLargestPairOfScore(scoring as never)).toBe(winner);
   });
 });

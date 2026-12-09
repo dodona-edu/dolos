@@ -132,12 +132,6 @@ export class FileInterestingnessCalculator {
   }
 }
 
-export function getLargestPairOfScore(scoredFile: FileScoring): Pair | null {
-  const scores = [scoredFile.similarityScore, scoredFile.longestFragmentScore, scoredFile.totalOverlapScore];
-
-  return scores.reduce((s, ns) => (s?.weightedScore || 0) > (ns?.weightedScore || 0) ? s : ns)?.pair || null;
-}
-
 type PairField = "similarity" | "longestFragment" | "totalOverlap"
 export function getLargestFieldOfScore(scoredFile: FileScoring): PairField {
   const scores = [

@@ -67,7 +67,6 @@
           <graph-element-list
             :cluster="selectedCluster"
             max-height="30vh"
-            scroll
           />
 
           <v-card-actions>
@@ -104,14 +103,13 @@
 <script lang="ts" setup>
 import { computed, toRef } from "vue";
 import { useCluster } from "@/composables";
-import { File, Legend } from "@/api/models";
+import { File } from "@/api/models";
 import { Cluster, Clustering } from "@/util/clustering-algorithms/ClusterTypes";
 import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunctions";
 import { formatLongDateTime } from "@/util/TimeFormatter";
 
 interface Props {
   currentClustering: Clustering;
-  legend: Legend;
   selectedNode?: File | undefined;
   selectedCluster?: Cluster | undefined;
 }

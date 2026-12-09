@@ -1,12 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "vite": {
-    // Skip vite.config.ts as a plugin config: its `resolve.extensions` makes every `src/**/*.vue` an entry.
-    "config": [],
-    "entry": [
-      "vite.config.ts",
-      // Vuetify SASS settings, loaded through `styles.configFile` in vite.config.ts.
-      "src/styles/settings.scss"
-    ]
-  }
+  // Vuetify SASS settings, loaded through `styles.configFile` in vite.config.ts.
+  "entry": ["src/styles/settings.scss"]
 }

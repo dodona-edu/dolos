@@ -29,7 +29,7 @@
     <template #item.label="{ item }">
       <div class="d-flex align-center ga-2">
         <label-dot :label="item.label.name" :color="item.label.color" />
-        <label-text :label="item.label.name" colored />
+        <label-text :label="item.label.name" />
       </div>
     </template>
 

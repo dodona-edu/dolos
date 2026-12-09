@@ -14,7 +14,6 @@
         :key="file.id"
         v-slot="{ navigate }"
         class="graph-list-row"
-        :class="{ selected: selectedFiles?.includes(file) }"
         :to="{ name: 'Submission', params: { fileId: String(file.id) } }"
         custom
       >
@@ -35,7 +34,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, watch } from "vue";
+import { computed } from "vue";
 import { File } from "@/api/models";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import { getClusterElementsArray } from "@/util/clustering-algorithms/ClusterFunctions";
@@ -45,14 +44,10 @@ import { storeToRefs } from "pinia";
 
 interface Props {
   cluster: Cluster;
-  selectedFiles?: File[];
   maxHeight?: string;
-  scroll?: boolean;
-  clickable?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  selectedFiles: undefined,
   maxHeight: undefined,
 });
 const { hasTimestamps } = storeToRefs(useFileStore());
@@ -64,19 +59,6 @@ const files = computed(() => {
     timestampSort<File>((f) => f.extra.timestamp || new Date())
   );
 });
-
-watch(
-  () => props.selectedFiles,
-  () => {
-    if (props.selectedFiles && props.selectedFiles.length > 0 && props.scroll) {
-      // const file = props.selectedFiles[0];
-      // TODO: find a suitable replacement
-      // vuetify.goTo(`#file-${file.id}`, {
-      //   container: ".graph-list-body",
-      // });
-    }
-  }
-);
 </script>
 
 <style lang="scss" scoped>

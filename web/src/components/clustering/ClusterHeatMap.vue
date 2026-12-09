@@ -33,12 +33,6 @@ const { cutoff, cutoffDebounced } = storeToRefs(useSettingsStore());
 const { pairsActiveList } = storeToRefs(usePairStore());
 const { clusterFiles } = useCluster(toRef(props, "cluster"));
 
-// List of selected files.
-const selectedFiles = shallowRef<File[]>([]);
-
-// Pair that is being hovered in the heatmap.
-const hoveredPair = shallowRef<Pair | null>(null);
-
 // Heatmap element & legend template ref.
 const heatmapElement = shallowRef<SVGSVGElement>();
 const heatmapLegendElement = shallowRef<SVGSVGElement>();
@@ -251,9 +245,6 @@ const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
   const pair = getPair(first, second);
   if (!pair) return;
 
-  selectedFiles.value = [first, second];
-  hoveredPair.value = pair;
-
   // Show the tooltip
   heatmapTooltip.onMouseOver(
     e,
@@ -273,9 +264,6 @@ const onMouseMove = (e: MouseEvent): void => {
 
 // When the user stops hovering over a square in the heatmap.
 const onMouseOut = (e: MouseEvent): void => {
-  selectedFiles.value = [];
-  hoveredPair.value = null;
-
   if (e.target) {
     // The target of the event is the tile element.
     d3.select(e.target as Element).classed("heatmap-tile--hover", false);
