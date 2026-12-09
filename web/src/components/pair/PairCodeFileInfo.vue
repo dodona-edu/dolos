@@ -58,7 +58,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {});
 const { legend } = storeToRefs(useFileStore());
 const labelColor = computed(
-  () => legend.value[props.file?.extra?.labels ?? ""].color ?? ""
+  () => legend.value[props.file?.extra?.labels ?? ""].color ?? "",
 );
 </script>
 

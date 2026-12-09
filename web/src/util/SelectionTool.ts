@@ -21,7 +21,7 @@ export class SelectionTool<T extends xCoord> {
     private data: T[],
     private size: () => SvgSize,
     private selectionListener: SelectionListener<T>,
-    private selectionMargin = 10
+    private selectionMargin = 10,
   ) {
     this.initalizeOnHover();
   }
@@ -125,8 +125,8 @@ export class SelectionTool<T extends xCoord> {
     this.selectionListener(
       this.getSelectionData(
         Math.min(xCoord, this.draggingStartedPoint),
-        Math.max(xCoord, this.draggingStartedPoint)
-      )
+        Math.max(xCoord, this.draggingStartedPoint),
+      ),
     );
   }
 
@@ -135,7 +135,7 @@ export class SelectionTool<T extends xCoord> {
     return this.data.filter(
       (d) =>
         x(d) > minCoord - this.size().margin.left &&
-        x(d) < maxCoord - this.size().margin.left
+        x(d) < maxCoord - this.size().margin.left,
     );
   }
 }

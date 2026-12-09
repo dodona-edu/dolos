@@ -15,7 +15,7 @@ describe("weightedDistributionIndex", () => {
     const peak = 0.5;
     expect(weightedDistributionIndex(0.4, peak)).toBeCloseTo(
       weightedDistributionIndex(0.6, peak),
-      3
+      3,
     );
   });
 });
@@ -38,7 +38,7 @@ describe("guessSimilarityThreshold", () => {
   it("never returns less than the mean similarity", () => {
     const files = [createFile(1), createFile(2)];
     const pairs = [0.1, 0.2, 0.85, 0.9, 0.95].map((s, i) =>
-      createPair(i, files[0], files[1], s)
+      createPair(i, files[0], files[1], s),
     );
     const mean = pairs.reduce((acc, p) => acc + p.similarity, 0) / pairs.length;
 

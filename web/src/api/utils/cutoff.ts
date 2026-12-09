@@ -92,13 +92,14 @@ export function guessSimilarityThreshold(pairs: Pair[], step = 0.03): number {
   // Each of these bins have a weight based on the square root of their own value (we devalue 'big' local minima)
   // and also based on an approximate chance function which is centered around 0.75.
   const weightedLocalMinima = localMinima.map(
-    (v) => (Math.sqrt(binnedCount[v]) + 1) * weightedDistributionIndex(v * step)
+    (v) =>
+      (Math.sqrt(binnedCount[v]) + 1) * weightedDistributionIndex(v * step),
   );
 
   // We pick the lowest weighted index as the interpolated value
   const indexMin = weightedLocalMinima.reduce(
     (prev, curr, ind) => (weightedLocalMinima[prev] < curr ? prev : ind),
-    0
+    0,
   );
 
   // Convert the bin index with the lowest weight back to the similarity value this index represents

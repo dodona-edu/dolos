@@ -20,7 +20,7 @@ interface UseD3TooltipReturn {
 }
 
 export function useD3Tooltip(
-  options: UseD3TooltipOptions = {}
+  options: UseD3TooltipOptions = {},
 ): UseD3TooltipReturn {
   let parent: d3.Selection<HTMLDivElement, unknown, d3.BaseType, unknown>;
   if (options.parent) {

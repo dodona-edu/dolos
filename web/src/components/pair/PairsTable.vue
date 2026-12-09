@@ -95,7 +95,7 @@ onMounted(() => calculateItems());
 // Calculate the items when the pairs change.
 watch(
   () => props.pairs,
-  () => calculateItems()
+  () => calculateItems(),
 );
 
 // When a row is clicked.

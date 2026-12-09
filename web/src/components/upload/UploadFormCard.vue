@@ -104,7 +104,7 @@ const onSubmit = async (): Promise<void> => {
       const report = await reports.uploadReport(
         name.value ?? file.value!.name,
         file.value!,
-        language.value ?? ""
+        language.value ?? "",
       );
 
       // Set the report as active.
@@ -116,7 +116,7 @@ const onSubmit = async (): Promise<void> => {
       } else {
         handleError(
           "An error occurred while uploading the file: " +
-            (e instanceof Error ? e.message : String(e))
+            (e instanceof Error ? e.message : String(e)),
         );
       }
     } finally {
@@ -140,14 +140,14 @@ watch(
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
         handleError(
-          `An error occurred while analyzing the dataset (${report.error})`
+          `An error occurred while analyzing the dataset (${report.error})`,
         );
       }
     }
   },
   {
     deep: true,
-  }
+  },
 );
 </script>
 

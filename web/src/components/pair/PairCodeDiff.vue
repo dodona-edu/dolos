@@ -42,11 +42,11 @@ const initialize = (): void => {
   const language = monacoLanguage(props.metadata.language);
   const leftFileModel = monaco.editor.createModel(
     props.pair.leftFile.content,
-    language
+    language,
   );
   const rightFileModel = monaco.editor.createModel(
     props.pair.rightFile.content,
-    language
+    language,
   );
 
   // Monaco diff editor
@@ -80,7 +80,7 @@ watch(
   () => {
     destroy();
     initialize();
-  }
+  },
 );
 </script>
 

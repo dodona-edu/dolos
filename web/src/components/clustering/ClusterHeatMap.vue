@@ -47,7 +47,7 @@ const margin = {
 const size = useElementSize(heatmapElement);
 // Width & height
 const width = computed(() =>
-  Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right)
+  Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right),
 );
 const height = computed(() => props.height - margin.top - margin.bottom);
 
@@ -83,7 +83,7 @@ const draw = (): void => {
     .attr("height", height.value + margin.top + margin.bottom);
   heatmapContent.attr(
     "transform",
-    `translate(${margin.left}, ${margin.top / 2})`
+    `translate(${margin.left}, ${margin.top / 2})`,
   );
 
   // Clear the heatmap.
@@ -108,7 +108,7 @@ const draw = (): void => {
         `${
           filesActiveById.value[d].extra.fullName ??
           filesActiveById.value[d].shortPath
-        }`
+        }`,
     );
   const yAxis = d3
     .axisLeft(yBand)
@@ -117,7 +117,7 @@ const draw = (): void => {
         `${
           filesActiveById.value[d].extra.fullName ??
           filesActiveById.value[d].shortPath
-        }`
+        }`,
     );
 
   // Append the axes to the heatmap.
@@ -205,11 +205,11 @@ const draw = (): void => {
     .attr("height", yBand.bandwidth())
     .attr(
       "x-content",
-      ([first, second]) => getPair(first, second)?.similarity || 1
+      ([first, second]) => getPair(first, second)?.similarity || 1,
     )
     .attr("class", "heatmap-tile")
     .style("fill", ([first, second]) =>
-      colorScale(getPair(first, second)?.similarity || 1)
+      colorScale(getPair(first, second)?.similarity || 1),
     )
     .on("click", onClick)
     .on("mouseover", onMouseOver)
@@ -250,7 +250,7 @@ const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
     <span>${first.extra.fullName ?? first.shortPath} &</span>
     <span>${second.extra.fullName ?? second.shortPath}</span>
     <span>(Similarity: ${(pair.similarity * 100).toFixed(0)}%)</span>
-  `
+  `,
   );
 };
 

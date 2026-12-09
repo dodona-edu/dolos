@@ -57,7 +57,7 @@ export class FileInterestingnessCalculator {
     }
 
     const pair = pairArray.reduce((a, b) =>
-      a.similarity > b.similarity ? a : b
+      a.similarity > b.similarity ? a : b,
     );
 
     return {
@@ -76,7 +76,7 @@ export class FileInterestingnessCalculator {
     }
 
     const pair = pairArray.reduce((a, b) =>
-      a.totalOverlap > b.totalOverlap ? a : b
+      a.totalOverlap > b.totalOverlap ? a : b,
     );
 
     const fileOverlapTokens =
@@ -98,7 +98,7 @@ export class FileInterestingnessCalculator {
     }
 
     const pair = pairArray.reduce((a, b) =>
-      a.longestFragment > b.longestFragment ? a : b
+      a.longestFragment > b.longestFragment ? a : b,
     );
 
     return {
@@ -108,7 +108,7 @@ export class FileInterestingnessCalculator {
       weightedScore:
         file.amountOfKgrams > 10
           ? this.steepSquareScaling(
-              pair.longestFragment / file.amountOfKgrams
+              pair.longestFragment / file.amountOfKgrams,
             ) * this.longestFragmentWeight
           : 0,
     };

@@ -63,7 +63,7 @@ const { hasTimestamps } = storeToRefs(useFileStore());
 // Sorted by timestamp.
 const files = computed(() => {
   return getClusterElementsArray(props.cluster).sort(
-    timestampSort<File>((f) => f.extra.timestamp || new Date())
+    timestampSort<File>((f) => f.extra.timestamp || new Date()),
   );
 });
 </script>

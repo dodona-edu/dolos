@@ -16,7 +16,7 @@ export class Data {
       nodes.map((node) => [
         node.id,
         oldNodesById.get(node.id) || new D3Node(node),
-      ])
+      ]),
     );
     this.edgesById = new Map(
       edges.map((edge) => [
@@ -25,9 +25,9 @@ export class Data {
           new D3Edge(
             edge,
             this.nodesById.get(edge.sourceId)!,
-            this.nodesById.get(edge.targetId)!
+            this.nodesById.get(edge.targetId)!,
           ),
-      ])
+      ]),
     );
     this.nodes = Array.from(this.nodesById.values());
     this.edges = Array.from(this.edgesById.values());

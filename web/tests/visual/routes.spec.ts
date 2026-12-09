@@ -93,7 +93,7 @@ async function waitForCanvasStable(page: Page): Promise<void> {
         prev = sig;
         return stable;
       },
-      { message: "canvas did not settle", intervals: [500], timeout: 20_000 }
+      { message: "canvas did not settle", intervals: [500], timeout: 20_000 },
     )
     .toBe(true);
 }
@@ -107,7 +107,7 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify(route.stubReport ?? {}),
-    })
+    }),
   );
 
   await page.goto(`/${route.hash}`);
@@ -127,7 +127,7 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
     // Surface a hydration failure clearly instead of a blank screenshot.
     await expect(
       page.locator(".page-error"),
-      `route ${route.hash} errored`
+      `route ${route.hash} errored`,
     ).toHaveCount(0);
   }
 

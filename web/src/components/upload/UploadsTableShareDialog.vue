@@ -18,7 +18,7 @@ const router = useRouter();
 const reports = useReportsStore();
 
 const reportShareRoute = computed(() =>
-  reports.getReportShareRouteById(props.report.id)
+  reports.getReportShareRouteById(props.report.id),
 );
 
 const open = useVModel(props, "open", emit);

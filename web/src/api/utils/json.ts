@@ -19,7 +19,7 @@ export function optionalString(value: unknown): string | undefined {
  */
 export function parseJsonArray<T>(
   json: string,
-  isElement: (value: unknown) => value is T
+  isElement: (value: unknown) => value is T,
 ): T[] {
   const value: unknown = JSON.parse(json);
   if (!Array.isArray(value) || !value.every(isElement)) {

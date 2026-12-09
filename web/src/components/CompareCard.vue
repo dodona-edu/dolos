@@ -118,7 +118,7 @@ watch(
     if (activeTab.value === 0) showMatchView.value = true;
     if (activeTab.value === 1) showDiffView.value = true;
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 // Set the active tab to the diff view when the similarity is >= 90%.
@@ -129,7 +129,7 @@ watch(
       activeTab.value = 1;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 // Active pair of files.

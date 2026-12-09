@@ -46,7 +46,7 @@ const items = computed(() =>
     report: report,
     isFromSharing: report.fromSharing,
     done: report.hasFinalStatus(),
-  }))
+  })),
 );
 
 const selectedReportId = ref<string | undefined>();
@@ -65,7 +65,7 @@ const shareDialog = ref(false);
 // Open the dialog for a specific report.
 const openInfoDialog = (
   e: Event,
-  value: { item: { report: Report } }
+  value: { item: { report: Report } },
 ): void => {
   selectedReportId.value = value.item.report.id;
   infoDialog.value = true;

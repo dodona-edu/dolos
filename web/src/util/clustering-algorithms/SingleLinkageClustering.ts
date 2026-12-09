@@ -5,7 +5,7 @@ import { Cluster, Clustering, ClusteringGraph } from "./ClusterTypes";
 export function singleLinkageCluster(
   pairs: Pair[],
   files: File[],
-  similarity: number
+  similarity: number,
 ): Clustering {
   const clusterGraph = getClusteringGraph(new Set(pairs), similarity);
   const alreadySeenFileSet = new Set<number>();
@@ -22,7 +22,7 @@ export function singleLinkageCluster(
       if (getClusterElements(cluster).size > 1) {
         clusters.push(cluster);
         getClusterElements(cluster).forEach((el) =>
-          alreadySeenFileSet.add(el.id)
+          alreadySeenFileSet.add(el.id),
         );
       }
     }
@@ -35,7 +35,7 @@ function exploreCluster(
   currentNode: number,
   graph: ClusteringGraph,
   similarity: number,
-  currentCluster?: Cluster
+  currentCluster?: Cluster,
 ): Cluster {
   const cluster = currentCluster ?? new Set();
 

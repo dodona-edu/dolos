@@ -24,7 +24,7 @@ interface UseClusterReturn {
  * Calculate the clustering.
  */
 export function useCluster(
-  cluster: MaybeRef<Cluster | null | undefined>
+  cluster: MaybeRef<Cluster | null | undefined>,
 ): UseClusterReturn {
   const pairStore = usePairStore();
 

@@ -36,5 +36,5 @@ export default withVueTs(
     ...pluginPlaywright.configs["flat/recommended"],
     files: ["tests/**/*.ts"],
   },
-  skipFormatting
+  skipFormatting,
 );

@@ -43,12 +43,12 @@ const colors = {
 // File to display
 // Based on the pair & the given side.
 const file = computed(() =>
-  props.side === "left" ? props.pair.leftFile : props.pair.rightFile
+  props.side === "left" ? props.pair.leftFile : props.pair.rightFile,
 );
 const ignoredKgrams = computed(() =>
   props.side === "left"
     ? props.pair.leftIgnoredKgrams
-    : props.pair.rightIgnoredKgrams
+    : props.pair.rightIgnoredKgrams,
 );
 
 // List of matches, sorted on the start line & column.
@@ -59,7 +59,7 @@ const matches = computed(() => {
   return matches.sort(
     (a, b) =>
       (a[props.side].startRow - b[props.side].startRow) * 10000 +
-      (a[props.side].startCol - b[props.side].startCol)
+      (a[props.side].startCol - b[props.side].startCol),
   );
 });
 // Selected match
@@ -119,7 +119,7 @@ const scrollToMatch = (match: Fragment): void => {
       lineNumber: match[props.side].startRow,
       column: match[props.side].startCol,
     },
-    monaco.editor.ScrollType.Smooth
+    monaco.editor.ScrollType.Smooth,
   );
 };
 
@@ -198,7 +198,7 @@ const initializeSelections = (): void => {
 
 const areRegionsEqual = (
   region1: Fragment["left"],
-  region2: Fragment["left"]
+  region2: Fragment["left"],
 ) => {
   return (
     region1.startRow === region2.startRow &&
@@ -380,7 +380,7 @@ watch(
   () => {
     destroy();
     initialize();
-  }
+  },
 );
 
 // When the selected match changes, update the decorations.
@@ -391,7 +391,7 @@ watch(
 
     // Scroll to the match when the editor is not the focused editor.
     if (match && !editor.value?.hasTextFocus()) scrollToMatch(match);
-  }
+  },
 );
 
 // When the hovering match changes, update the decorations.
@@ -399,7 +399,7 @@ watch(
   () => props.hoveringMatch,
   () => {
     initializeDecorations();
-  }
+  },
 );
 </script>
 

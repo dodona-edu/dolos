@@ -9,7 +9,7 @@ import { parse, ParseRemoteConfig } from "papaparse";
  */
 export function parseCsv<T>(
   url: string,
-  options?: ParseRemoteConfig<T>
+  options?: ParseRemoteConfig<T>,
 ): Promise<T[]> {
   return new Promise<T[]>((resolve, reject) => {
     parse(url, {

@@ -45,7 +45,7 @@ describe("useReportsStore", () => {
       JSON.stringify([
         { id: "1", name: "A", status: "running" },
         { id: "2", name: "B", status: "running" },
-      ])
+      ]),
     );
     vi.spyOn(axios, "get")
       .mockRejectedValueOnce(new Error("Network Error"))

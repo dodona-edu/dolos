@@ -65,7 +65,7 @@ const margin = {
 const size = useElementSize(timeseriesElement);
 // Width & height
 const width = computed(
-  () => (props.width ?? size.width.value) - margin.left - margin.right
+  () => (props.width ?? size.width.value) - margin.left - margin.right,
 );
 const height = computed(() => props.height - margin.top - margin.bottom);
 
@@ -77,7 +77,7 @@ const timeseriesContent = timeseries.append("g");
 
 // Node cursor
 const nodeCursor = computed(() =>
-  props.nodeClickable ? "pointer" : "default"
+  props.nodeClickable ? "pointer" : "default",
 );
 
 // Node tooltip
@@ -107,7 +107,7 @@ const draw = (): void => {
     .attr("height", height.value + margin.top + margin.bottom);
   timeseriesContent.attr(
     "transform",
-    "translate(" + margin.left + "," + margin.top + ")"
+    "translate(" + margin.left + "," + margin.top + ")",
   );
 
   // Clear the timeseries.
@@ -120,7 +120,7 @@ const draw = (): void => {
       d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [
         Date,
         Date,
-      ]
+      ],
     )
     .range([0, width.value]);
   const xAxis = timeseriesContent
@@ -173,8 +173,8 @@ const draw = (): void => {
       (d: TimeDataType[]) =>
         emit(
           "filedata",
-          d.map((f) => f.file)
-        )
+          d.map((f) => f.file),
+        ),
     );
   }
 
@@ -185,9 +185,9 @@ const draw = (): void => {
       "x",
       d3
         .forceX<TimeDataType>((d) =>
-          xScale(d?.file?.extra?.timestamp || new Date())
+          xScale(d?.file?.extra?.timestamp || new Date()),
         )
-        .strength(1)
+        .strength(1),
     )
     .force("y", d3.forceY(height.value / 2))
     .force("collision", d3.forceCollide().radius(5).strength(0.1))
@@ -220,7 +220,7 @@ watch(
   () => [cutoffDebounced.value, legend.value],
   () => {
     draw();
-  }
+  },
 );
 
 // Watch width changes & update the size.
@@ -234,7 +234,7 @@ watch(
   () => {
     drawSelected();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(() => {

@@ -19,8 +19,8 @@ const reports = useReportsStore();
 const reportRoute = computed(() => reports.getReportRouteById(props.report.id));
 const reportDate = computed(() =>
   DateTime.fromISO(props.report.date ?? "").toLocaleString(
-    DateTime.DATETIME_FULL
-  )
+    DateTime.DATETIME_FULL,
+  ),
 );
 
 // If the report is finished or errored.
@@ -29,7 +29,7 @@ const isDone = computed(
     props.report.status === "finished" ||
     props.report.status === "error" ||
     props.report.status === "failed" ||
-    props.report.status === "purged"
+    props.report.status === "purged",
 );
 </script>
 

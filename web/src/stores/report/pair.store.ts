@@ -59,7 +59,7 @@ export const usePairStore = defineStore("pairs", () => {
   });
   const pairsActiveList = computed<Pair[]>(() => {
     return Object.values(pairsActiveById.value).sort(
-      (a, b) => b.similarity - a.similarity
+      (a, b) => b.similarity - a.similarity,
     );
   });
 
@@ -69,7 +69,7 @@ export const usePairStore = defineStore("pairs", () => {
   // Data worker
   type DataWorker = typeof import("../../api/workers/data.worker");
   const dataWorker = new ComlinkWorker<DataWorker>(
-    new URL("../../api/workers/data.worker.ts", import.meta.url)
+    new URL("../../api/workers/data.worker.ts", import.meta.url),
   );
 
   // Fetch the pairs from the CSV file.
@@ -101,7 +101,7 @@ export const usePairStore = defineStore("pairs", () => {
       customOptions,
       kgrams,
       ignoredKgrams,
-      ignoredFile
+      ignoredFile,
     );
     pairsById.value[pair.id] = pairWithFragments;
     return pairWithFragments;
@@ -116,7 +116,7 @@ export const usePairStore = defineStore("pairs", () => {
   function getPairs(file: File): Pair[] {
     return (
       pairsActiveList.value.filter(
-        (pair) => pair.leftFile === file || pair.rightFile === file
+        (pair) => pair.leftFile === file || pair.rightFile === file,
       ) ?? []
     );
   }
@@ -126,8 +126,8 @@ export const usePairStore = defineStore("pairs", () => {
     singleLinkageCluster(
       pairsActiveList.value,
       fileStore.filesActiveList,
-      settingsStore.cutoffDebounced
-    )
+      settingsStore.cutoffDebounced,
+    ),
   );
 
   // Sorted Clustering
@@ -144,8 +144,8 @@ export const usePairStore = defineStore("pairs", () => {
     // Find a cluster that contains a pair that contains the file.
     return clustering.value.find((cluster) =>
       [...cluster].some(
-        (pair) => pair.leftFile === file || pair.rightFile === file
-      )
+        (pair) => pair.leftFile === file || pair.rightFile === file,
+      ),
     );
   }
 

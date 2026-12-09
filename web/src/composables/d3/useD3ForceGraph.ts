@@ -86,7 +86,7 @@ export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
       simulation,
       selectedNode,
       selectedGroup,
-      options.onNodeClick
+      options.onNodeClick,
     );
 
     const canvas = d3.select<HTMLCanvasElement, D3Node>(context.canvas);

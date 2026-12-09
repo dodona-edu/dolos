@@ -31,7 +31,7 @@ function updateGroups(data: Data): void {
 
 export function createSimulation(
   context: CanvasRenderingContext2D,
-  data: Data
+  data: Data,
 ): Simulation {
   const distanceMin = 30;
   const distanceMax = 30;

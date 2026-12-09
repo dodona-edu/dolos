@@ -11,7 +11,7 @@ const UPLOAD_REPORT_STATUSES = [
 export type UploadReportStatus = (typeof UPLOAD_REPORT_STATUSES)[number];
 
 export function isUploadReportStatus(
-  value: unknown
+  value: unknown,
 ): value is UploadReportStatus {
   return UPLOAD_REPORT_STATUSES.some((status) => status === value);
 }

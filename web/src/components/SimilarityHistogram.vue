@@ -40,7 +40,7 @@ const binsData = computed(() =>
       return score.longestFragmentScore?.longestFragmentWrtSize || 0;
     }
     return 0;
-  })
+  }),
 );
 
 // Name of the field.
@@ -68,10 +68,10 @@ const margin = {
 const size = useElementSize(histogramElement);
 // Width & height
 const width = computed<number>(() =>
-  Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0)
+  Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0),
 );
 const height = computed<number>(() =>
-  Math.max(props.height - margin.top - margin.bottom, 0)
+  Math.max(props.height - margin.top - margin.bottom, 0),
 );
 
 // Histogram D3
@@ -150,14 +150,14 @@ const draw = (): void => {
       .attr("x", 1)
       .attr(
         "transform",
-        (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")"
+        (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")",
       )
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
       .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
       .style("cursor", "pointer")
       .on("mouseover", (e: MouseEvent, d) =>
-        tooltip.onMouseOver(e, tooltipMessage(d))
+        tooltip.onMouseOver(e, tooltipMessage(d)),
       )
       .on("mousemove", (e: MouseEvent) => tooltip.onMouseMove(e))
       .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e))
@@ -270,7 +270,7 @@ watch(binsData, () => draw());
 // Update the histogram when the line value changes.
 watch(
   () => props.lineValue,
-  () => draw()
+  () => draw(),
 );
 
 onMounted(() => {

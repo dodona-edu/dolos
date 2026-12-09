@@ -126,7 +126,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const { clusterFilesSet, clusterAverageSimilarity } = useCluster(
-  toRef(props, "selectedCluster")
+  toRef(props, "selectedCluster"),
 );
 
 // Timestamp of the selected node.

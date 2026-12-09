@@ -34,7 +34,7 @@ export const useKgramStore = defineStore("kgrams", () => {
   // Parse the k-grams from a CSV string.
   function parse(
     kgramData: KgramRow[],
-    filesById: File[]
+    filesById: File[],
   ): {
     kgrams: Kgram[];
     ignored: Kgram[];
@@ -79,7 +79,7 @@ export const useKgramStore = defineStore("kgrams", () => {
     // Make sure the file store is hydrated.
     if (!fileStore.hydrated) {
       throw new Error(
-        "The file store must be hydrated before the kgram store."
+        "The file store must be hydrated before the kgram store.",
       );
     }
 

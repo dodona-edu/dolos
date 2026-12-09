@@ -50,7 +50,7 @@ export class Report {
     public readonly stderr?: string,
     public error?: string,
     public slug?: string,
-    fromSharing?: boolean
+    fromSharing?: boolean,
   ) {
     this.fromSharing = fromSharing || false;
   }
@@ -62,7 +62,7 @@ export class Report {
   static fromResponse(
     response: ReportResponse,
     slug?: string,
-    fromSharing?: boolean
+    fromSharing?: boolean,
   ): Report {
     return new Report(
       response.id,
@@ -74,7 +74,7 @@ export class Report {
       response.stderr?.replace(/\s*.\[\d+m\[error\].\[\d+m\s*/g, ""),
       response.error ?? undefined,
       slug,
-      fromSharing
+      fromSharing,
     );
   }
 
@@ -89,7 +89,7 @@ export class Report {
       report.stderr,
       undefined,
       report.referenceId,
-      report.isFromSharing
+      report.isFromSharing,
     );
   }
 
@@ -106,7 +106,7 @@ export class Report {
 
   // Returns undefined when the id or the status is missing or invalid.
   private static fromSerialized(
-    object: Record<string, unknown>
+    object: Record<string, unknown>,
   ): Report | undefined {
     const { id, status } = object;
     if (typeof id !== "string" || !isUploadReportStatus(status)) {
@@ -122,7 +122,7 @@ export class Report {
       optionalString(object.stderr),
       optionalString(object.error),
       optionalString(object.slug),
-      object.fromSharing === true
+      object.fromSharing === true,
     );
   }
 }

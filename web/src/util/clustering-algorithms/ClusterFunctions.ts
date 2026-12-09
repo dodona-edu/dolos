@@ -30,7 +30,7 @@ export function getAverageClusterSimilarity(cluster: Cluster): number {
  */
 export function getClusteringGraph(
   pairs: Set<Pair>,
-  similarity = 0
+  similarity = 0,
 ): ClusteringGraph {
   const map = new ListMap<number, Edge>();
   for (const pair of pairs) {

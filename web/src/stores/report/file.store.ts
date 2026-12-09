@@ -22,7 +22,7 @@ import {
  */
 function nextPaint(): Promise<void> {
   return new Promise((resolve) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
   );
 }
 
@@ -49,7 +49,7 @@ export const useFileStore = defineStore("file", () => {
 
   const filesActiveById = shallowRef<File[]>([]);
   const filesActiveList = computed<File[]>(() =>
-    Object.values(filesActiveById.value)
+    Object.values(filesActiveById.value),
   );
 
   const legend = ref<Legend>({});
@@ -66,17 +66,17 @@ export const useFileStore = defineStore("file", () => {
   // The type annotation breaks a type inference cycle between the file and pair stores.
   const scoringCalculator: ComputedRef<FileInterestingnessCalculator> =
     computed(
-      () => new FileInterestingnessCalculator(pairStore.pairsActiveList)
+      () => new FileInterestingnessCalculator(pairStore.pairsActiveList),
     );
   const scoredFiles = computed<Map<File, FileScoring>>(() => {
     const files = filesList.value;
     const calculator = scoringCalculator.value;
     return new Map(
-      files.map((file) => [file, calculator.calculateFileScoring(file)])
+      files.map((file) => [file, calculator.calculateFileScoring(file)]),
     );
   });
   const scoredFilesList = computed<FileScoring[]>(() =>
-    Array.from(scoredFiles.value.values())
+    Array.from(scoredFiles.value.values()),
   );
   const similarities = computed<Map<File, SimilarityScore | null>>(
     () =>
@@ -84,11 +84,11 @@ export const useFileStore = defineStore("file", () => {
         scoredFilesList.value.map(({ file, similarityScore }) => [
           file,
           similarityScore,
-        ])
-      )
+        ]),
+      ),
   );
   const similaritiesList = computed<SimilarityScore[]>(() =>
-    Array.from(similarities.value.values()).filter((s) => s !== null)
+    Array.from(similarities.value.values()).filter((s) => s !== null),
   );
 
   // Functions
@@ -106,7 +106,7 @@ export const useFileStore = defineStore("file", () => {
   }
 
   async function fetch(
-    url: string = dataUrl.value + "/files.csv"
+    url: string = dataUrl.value + "/files.csv",
   ): Promise<FileRow[]> {
     return await parseCsv<FileRow>(url);
   }
@@ -166,7 +166,7 @@ export const useFileStore = defineStore("file", () => {
         filesActiveById.value = files;
       }
     },
-    { deep: true }
+    { deep: true },
   );
 
   return {

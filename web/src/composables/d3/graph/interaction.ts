@@ -6,7 +6,7 @@ import { ShallowRef } from "vue";
 
 export function createTooltips(
   simulation: Simulation,
-  parent: HTMLElement
+  parent: HTMLElement,
 ): (s: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => void {
   const tooltip = useD3Tooltip({ relativeToTarget: true, parent });
   const showTooltip = (event: MouseEvent): void => {
@@ -20,7 +20,7 @@ export function createTooltips(
     }
   };
   return (
-    selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>
+    selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>,
   ) => {
     selection
       .on("mouseover", showTooltip)
@@ -40,7 +40,7 @@ interface DragSubjectEvent {
 }
 
 export function createDrag(
-  simulation: Simulation
+  simulation: Simulation,
 ): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
   let startX: number;
   let startY: number;
@@ -48,7 +48,10 @@ export function createDrag(
   return d3
     .drag<HTMLCanvasElement, D3Node, D3Node>()
     .subject((event: DragSubjectEvent) =>
-      simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!
+      simulation.findNode(
+        event.sourceEvent.offsetX,
+        event.sourceEvent.offsetY,
+      )!,
     )
     .on("start", (event: DragEvent) => {
       startX = event.subject.x;
@@ -76,7 +79,7 @@ export function createSelect(
   simulation: Simulation,
   selectedNode: ShallowRef<Node | undefined>,
   selectedCluster: ShallowRef<Group | undefined>,
-  onNodeClick?: (node: Node) => void
+  onNodeClick?: (node: Node) => void,
 ): (s: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => void {
   return (canvas: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => {
     canvas.on("click", (event: MouseEvent) => {

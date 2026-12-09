@@ -79,7 +79,7 @@ const container = shallowRef<HTMLElement>();
 const containerSize = useElementSize(container);
 const width = computed<number>(() => props.width ?? containerSize.width.value);
 const height = computed<number>(
-  () => props.height ?? containerSize.height.value
+  () => props.height ?? containerSize.height.value,
 );
 
 const fileStore = useFileStore();
@@ -138,7 +138,7 @@ watchEffect(() => {
       (pair) =>
         pair.similarity >= cutoff &&
         fileIds.has(pair.rightFile.id) &&
-        fileIds.has(pair.leftFile.id)
+        fileIds.has(pair.leftFile.id),
     )
     .map((pair) => ({
       id: pair.id,
@@ -161,7 +161,7 @@ watchEffect(() => {
       Array.from(clustering[i]).flatMap((pair) => [
         pair.rightFile.id,
         pair.leftFile.id,
-      ])
+      ]),
     );
     clusters.push({
       id: i,
@@ -172,7 +172,7 @@ watchEffect(() => {
 
   if (!showSingletons) {
     const singletons = new Set(
-      edges.flatMap((edge) => [edge.sourceId, edge.targetId])
+      edges.flatMap((edge) => [edge.sourceId, edge.targetId]),
     );
     nodes = nodes.filter((file) => singletons.has(file.id));
   }

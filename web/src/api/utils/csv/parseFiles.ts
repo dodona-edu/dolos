@@ -182,7 +182,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
 
   // Assign colors and pseudo-labels alphabetically for consistency.
   const sortedLabels = Object.values(labels).sort((a, b) =>
-    a.name.localeCompare(b.name)
+    a.name.localeCompare(b.name),
   );
   for (let i = 0; i < sortedLabels.length; i++) {
     sortedLabels[i].color = COLOR_CATEGORY20[i % COLOR_CATEGORY20.length];

@@ -1,7 +1,7 @@
 import { Pair } from "@/api/models";
 
 export function pairsAsNestedMap(
-  pairs: Pair[]
+  pairs: Pair[],
 ): Map<number, Map<number, Pair>> {
   const map = new Map<number, Map<number, Pair>>();
 

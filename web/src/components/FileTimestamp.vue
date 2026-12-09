@@ -33,7 +33,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const timestamp = computed(
-  () => props.file?.extra?.timestamp ?? props.timestamp ?? new Date()
+  () => props.file?.extra?.timestamp ?? props.timestamp ?? new Date(),
 );
 const timeShort = computed(() => formatShortDateTime(timestamp.value));
 const timeLong = computed(() => formatLongDateTime(timestamp.value));

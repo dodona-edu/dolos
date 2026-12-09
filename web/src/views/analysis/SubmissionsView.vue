@@ -74,7 +74,7 @@ const endSimilarity = useRouteQuery("endSimilarity", 1.0, {
 
 // If the similarity filter is applied.
 const isSimilarityFilterApplied = computed(
-  () => startSimilarity.value !== 0 || endSimilarity.value !== 1
+  () => startSimilarity.value !== 0 || endSimilarity.value !== 1,
 );
 
 // Clear the similarity filter.

@@ -23,7 +23,7 @@
                   <span>
                     {{
                       DateTime.fromISO(createdAt).toLocaleString(
-                        DateTime.DATETIME_FULL
+                        DateTime.DATETIME_FULL,
                       )
                     }}
                   </span>
@@ -281,7 +281,7 @@ const highestSimilarityPair = computed<Pair | null>(() => {
   const pairs = Object.values(pairStore.pairsActive);
   return pairs.reduce(
     (a: Pair | null, b: Pair) => ((a?.similarity ?? 0) > b.similarity ? a : b),
-    null
+    null,
   );
 });
 
@@ -294,7 +294,7 @@ const highestSimilarity = computed(() => {
 // Similarities map for every file
 // Contains the max similarity for each file.
 const similarities = computed(() =>
-  similaritiesList.value.map((f) => f?.similarity || 0)
+  similaritiesList.value.map((f) => f?.similarity || 0),
 );
 
 // Average maximum similarity.

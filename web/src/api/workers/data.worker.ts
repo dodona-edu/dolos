@@ -18,7 +18,7 @@ import {
 // Parse a list of Dolos fragments into a list of fragment models.
 export function parseFragments(
   dolosFragments: DolosFragment[],
-  kmersMap: Map<Hash, Kgram>
+  kmersMap: Map<Hash, Kgram>,
 ): Fragment[] {
   return dolosFragments.map((dolosFragment: DolosFragment): Fragment => {
     return {
@@ -30,7 +30,7 @@ export function parseFragments(
         const kgram = kmersMap.get(occurrence.fingerprint.hash);
         if (kgram === undefined) {
           throw new Error(
-            `Kgram hash not found: ${occurrence.fingerprint.hash}`
+            `Kgram hash not found: ${occurrence.fingerprint.hash}`,
           );
         }
         return {
@@ -46,7 +46,7 @@ export function parseFragments(
 function getIgnoredKgrams(
   reportPair: DolosPair,
   leftFile: TokenizedFile,
-  rightFile: TokenizedFile
+  rightFile: TokenizedFile,
 ) {
   const leftIgnoredKgrams = [];
   const rightIgnoredKgrams = [];
@@ -77,12 +77,12 @@ export function populateFragments(
   metadata: Metadata,
   kgrams: Kgram[],
   ignoredKgrams: Kgram[],
-  ignoredFile?: File
+  ignoredFile?: File,
 ): Pair {
   const { kgramLength, kgramsInWindow } = metadata;
   if (typeof kgramLength !== "number" || typeof kgramsInWindow !== "number") {
     throw new Error(
-      "The report metadata has no numeric kgramLength or kgramsInWindow."
+      "The report metadata has no numeric kgramLength or kgramsInWindow.",
     );
   }
   const kmers = kgrams;

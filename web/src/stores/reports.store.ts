@@ -32,7 +32,7 @@ export const useReportsStore = defineStore("reports", () => {
   const POLLING_INTERVAL_MS = 1000;
   const polling = ref<Map<string, number>>(new Map());
   const pollingInterval = shallowRef<ReturnType<typeof setInterval> | null>(
-    null
+    null,
   );
 
   function startPolling(report: Report) {
@@ -41,7 +41,7 @@ export const useReportsStore = defineStore("reports", () => {
       // poll() handles its own errors.
       pollingInterval.value = setInterval(
         () => void poll(),
-        POLLING_INTERVAL_MS
+        POLLING_INTERVAL_MS,
       );
     }
   }
@@ -79,7 +79,7 @@ export const useReportsStore = defineStore("reports", () => {
   async function uploadReport(
     name: string,
     file: File,
-    language?: string
+    language?: string,
   ): Promise<Report> {
     const data = new FormData();
     data.append("dataset[zipfile]", file);
@@ -90,12 +90,12 @@ export const useReportsStore = defineStore("reports", () => {
 
     const response = await axios.post<ReportResponse>(
       `${import.meta.env.VITE_API_URL}/reports`,
-      data
+      data,
     );
 
     if (response.status !== 201) {
       throw new Error(
-        `HTTP error while uploading report: ${response.statusText}`
+        `HTTP error while uploading report: ${response.statusText}`,
       );
     }
 
@@ -113,7 +113,7 @@ export const useReportsStore = defineStore("reports", () => {
     const response = await axios.get<ReportResponse>(url);
     if (response.status !== 200) {
       throw new Error(
-        `HTTP error while fetching shared report: ${response.statusText}`
+        `HTTP error while fetching shared report: ${response.statusText}`,
       );
     }
     const slug = findNextSlug(response.data.name);
@@ -139,7 +139,7 @@ export const useReportsStore = defineStore("reports", () => {
       report = Report.fromResponse(
         response.data,
         previous.slug,
-        previous.fromSharing
+        previous.fromSharing,
       );
     }
     reports.value[existing] = report;

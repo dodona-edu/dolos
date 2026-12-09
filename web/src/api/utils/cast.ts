@@ -1,7 +1,7 @@
 import { MetadataRow, MetaRowType } from "@/api/models";
 
 export function castToType(
-  row: Pick<MetadataRow, "value" | "type">
+  row: Pick<MetadataRow, "value" | "type">,
 ): MetaRowType {
   const { value, type } = row;
   if (type === "boolean") {

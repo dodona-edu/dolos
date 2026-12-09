@@ -11,7 +11,7 @@ const MONACO_IDS: Partial<Record<string, string>> = {
  * or `undefined` when the name is not a string.
  */
 export function monacoLanguage(
-  language: MetadataValue | undefined
+  language: MetadataValue | undefined,
 ): string | undefined {
   if (typeof language !== "string") {
     return undefined;

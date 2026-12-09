@@ -19,7 +19,7 @@ export const useMetadataStore = defineStore("metadata", () => {
   // Parse the metadata from a CSV string.
   function parse(data: MetadataRow[]): Metadata {
     return Object.fromEntries(
-      data.map((row) => [row.property, castToType(row).value])
+      data.map((row) => [row.property, castToType(row).value]),
     );
   }
 

@@ -3,7 +3,7 @@ import { ParseRemoteConfig } from "papaparse";
 type CsvWorker = typeof import("../../workers/csv.worker");
 
 const csvWorker = new ComlinkWorker<CsvWorker>(
-  new URL("../../workers/csv.worker.ts", import.meta.url)
+  new URL("../../workers/csv.worker.ts", import.meta.url),
 );
 
 /**
@@ -12,7 +12,7 @@ const csvWorker = new ComlinkWorker<CsvWorker>(
  */
 export function parseCsv<T>(
   url: string,
-  options?: ParseRemoteConfig<T>
+  options?: ParseRemoteConfig<T>,
 ): Promise<T[]> {
   return csvWorker.parseCsv(url, options) as Promise<T[]>;
 }
