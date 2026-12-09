@@ -16,7 +16,7 @@ import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 interface Props {
-  field: "similarity" | "longestFragment" | "totalOverlap";
+  field: "similarity" | "longestFragment";
   file: File;
 }
 const props = withDefaults(defineProps<Props>(), {});
@@ -38,11 +38,6 @@ const lineValue = computed(() => {
         : score.longestFragmentScore?.pair;
 
   if (!pair) return null;
-
-  if (props.field === "totalOverlap") {
-    const covered = props.file.id === pair?.leftFile.id ? pair.leftCovered : pair?.rightCovered;
-    return (covered ?? 0) / props.file.amountOfKgrams;
-  }
 
   if (props.field === "longestFragment") {
     return (pair?.longestFragment ?? 0) / props.file.amountOfKgrams;

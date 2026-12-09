@@ -12,7 +12,7 @@ import { useRouter } from "vue-router";
 import * as d3 from "d3";
 
 interface Props {
-  field: "similarity" | "longestFragment" | "totalOverlap";
+  field: "similarity" | "longestFragment";
   ticks: number;
   height?: number;
   width?: number;
@@ -36,9 +36,6 @@ const binsData = computed(() =>
     if (props.field === "similarity") {
       return score.similarityScore?.similarity || 0;
     }
-    if (props.field === "totalOverlap") {
-      return score.totalOverlapScore?.totalOverlapWrtSize || 0;
-    }
     if (props.field === "longestFragment") {
       return score.longestFragmentScore?.longestFragmentWrtSize || 0;
     }
@@ -50,9 +47,6 @@ const binsData = computed(() =>
 const fieldName = computed(() => {
   if (props.field === "similarity") {
     return "Similarity";
-  }
-  if (props.field === "totalOverlap") {
-    return "Total Overlap";
   }
   if (props.field === "longestFragment") {
     return "Longest Fragment";

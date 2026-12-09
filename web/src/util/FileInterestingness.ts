@@ -8,14 +8,11 @@ export type SimilarityScore = {
 };
 
 type TotalOverlapScore = {
-  totalOverlapTokens: number;
-  totalOverlapWrtSize: number;
   pair: Pair;
   weightedScore: number;
 };
 
 type LongestFragmentScore = {
-  longestFragmentTokens: number;
   longestFragmentWrtSize: number;
   pair: Pair;
   weightedScore: number;
@@ -26,7 +23,6 @@ export type FileScoring = {
   similarityScore: SimilarityScore | null;
   totalOverlapScore: TotalOverlapScore | null;
   longestFragmentScore: LongestFragmentScore | null
-  finalScore: number;
 };
 
 export class FileInterestingnessCalculator {
@@ -35,7 +31,6 @@ export class FileInterestingnessCalculator {
   private longestFragmentWeight = 4 / 12;
   private similarityWeight = 3 / 12;
   private totalOverlapWeight = 2 / 12;
-  private semanticWeight = 3 / 12;
 
   constructor(private pairs: Pair[]) {
     this.pairMap = pairsAsNestedMap(pairs);
@@ -45,21 +40,12 @@ export class FileInterestingnessCalculator {
     const similarityScore = this.calculateSimilarityScore(file);
     const totalOverlapScore = this.totalOverlapScore(file);
     const longestFragmentScore = this.longestFragmentScore(file);
-    // The smallest files have arbitrarily high scores. Therefore, we linearly adjust total weight
-    const smallFileWeight = file.amountOfKgrams < 15 ? (file.amountOfKgrams / 15) : 1;
-
-    const finalScore =
-      ((similarityScore?.weightedScore || 0) +
-      (totalOverlapScore?.weightedScore || 0) +
-      (longestFragmentScore?.weightedScore || 0)) *
-      smallFileWeight;
 
     return {
       file,
       similarityScore,
       totalOverlapScore,
       longestFragmentScore,
-      finalScore
     };
   }
 
@@ -96,8 +82,6 @@ export class FileInterestingnessCalculator {
 
     return {
       pair,
-      totalOverlapTokens: fileOverlapTokens,
-      totalOverlapWrtSize: fileOverlapTokens / file.amountOfKgrams,
       weightedScore:
         this.steepSquareScaling(fileOverlapTokens / file.amountOfKgrams) * this.totalOverlapWeight
     };
@@ -116,7 +100,6 @@ export class FileInterestingnessCalculator {
 
     return {
       pair,
-      longestFragmentTokens: pair.longestFragment,
       longestFragmentWrtSize: pair.longestFragment / file.amountOfKgrams,
       // If the file is too small in total, we don't match it at all.
       weightedScore: file.amountOfKgrams > 10
