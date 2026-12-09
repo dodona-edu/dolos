@@ -1,4 +1,4 @@
-export const UPLOAD_REPORT_STATUSES = [
+const UPLOAD_REPORT_STATUSES = [
   "queued",
   "running",
   "failed",

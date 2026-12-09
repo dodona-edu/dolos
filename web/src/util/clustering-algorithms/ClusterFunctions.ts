@@ -41,7 +41,3 @@ export function getClusteringGraph(
   }
   return map;
 }
-
-export function getClusterIntersect(cluster1: Cluster, cluster2: Cluster): Cluster {
-  return new Set(Array.from(cluster1).filter(c => cluster2.has(c)));
-}

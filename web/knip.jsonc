@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Vuetify SASS settings, loaded through `styles.configFile` in vite.config.ts.
+  "entry": ["src/styles/settings.scss"]
+}

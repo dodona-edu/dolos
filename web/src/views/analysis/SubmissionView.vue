@@ -86,7 +86,6 @@
                   <label-text
                     :label="label.name"
                     :color="label.color"
-                    colored
                   />
                 </div>
 

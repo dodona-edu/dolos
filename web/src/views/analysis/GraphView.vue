@@ -31,7 +31,6 @@
             :current-clustering="clustering"
             :selected-node="selectedNode"
             :selected-cluster="selectedCluster"
-            :legend="legend"
           />
         </graph-canvas>
       </v-col>
