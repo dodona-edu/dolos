@@ -10,9 +10,7 @@ const MONACO_IDS: Partial<Record<string, string>> = {
  * Returns the Monaco language id for a language name of the report metadata,
  * or `undefined` when the name is not a string.
  */
-export function monacoLanguage(
-  language: MetadataValue | undefined,
-): string | undefined {
+export function monacoLanguage(language: MetadataValue | undefined): string | undefined {
   if (typeof language !== "string") {
     return undefined;
   }

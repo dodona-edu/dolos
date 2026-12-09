@@ -5,11 +5,7 @@ import * as d3 from "d3";
 import { Data } from "@/composables/d3/graph/data";
 import { createSimulation } from "@/composables/d3/graph/simulation";
 import { seedClusterLayout } from "@/composables/d3/graph/layout";
-import {
-  createDrag,
-  createSelect,
-  createTooltips,
-} from "@/composables/d3/graph/interaction";
+import { createDrag, createSelect, createTooltips } from "@/composables/d3/graph/interaction";
 
 export { Node, Edge, Group };
 
@@ -31,9 +27,7 @@ interface D3ForceGraph {
 
 export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
   const data = new Data();
-  const context: CanvasRenderingContext2D = document
-    .createElement("canvas")
-    .getContext("2d")!;
+  const context: CanvasRenderingContext2D = document.createElement("canvas").getContext("2d")!;
 
   const simulation = createSimulation(context, data);
 
@@ -81,13 +75,7 @@ export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
 
     const tooltip = createTooltips(simulation, options.container.value!);
     const drag = createDrag(simulation);
-    const select = createSelect(
-      data,
-      simulation,
-      selectedNode,
-      selectedGroup,
-      options.onNodeClick,
-    );
+    const select = createSelect(data, simulation, selectedNode, selectedGroup, options.onNodeClick);
 
     const canvas = d3.select<HTMLCanvasElement, D3Node>(context.canvas);
     canvas.call(drag);

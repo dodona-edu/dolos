@@ -10,11 +10,7 @@ export default withVueTs(
   // Keep the no-unsafe-* rules on; withVueTs turns them off by default.
   { allowComponentTypeUnsafety: false },
   { name: "app/files-to-lint", files: ["**/*.{vue,ts,mts,tsx}"] },
-  globalIgnores([
-    "dist/**",
-    "coverage/**",
-    "src/types/imports-components.d.ts",
-  ]),
+  globalIgnores(["dist/**", "coverage/**", "src/types/imports-components.d.ts"]),
 
   pluginVue.configs["flat/recommended"],
   vueTsConfigs.recommendedTypeChecked,

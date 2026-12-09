@@ -56,15 +56,12 @@ export class FileInterestingnessCalculator {
       return null;
     }
 
-    const pair = pairArray.reduce((a, b) =>
-      a.similarity > b.similarity ? a : b,
-    );
+    const pair = pairArray.reduce((a, b) => (a.similarity > b.similarity ? a : b));
 
     return {
       pair,
       similarity: pair.similarity,
-      weightedScore:
-        this.steepSquareScaling(pair.similarity) * this.similarityWeight,
+      weightedScore: this.steepSquareScaling(pair.similarity) * this.similarityWeight,
     };
   }
 
@@ -75,18 +72,13 @@ export class FileInterestingnessCalculator {
       return null;
     }
 
-    const pair = pairArray.reduce((a, b) =>
-      a.totalOverlap > b.totalOverlap ? a : b,
-    );
+    const pair = pairArray.reduce((a, b) => (a.totalOverlap > b.totalOverlap ? a : b));
 
-    const fileOverlapTokens =
-      pair.leftFile.id === file.id ? pair.leftCovered : pair.rightCovered;
+    const fileOverlapTokens = pair.leftFile.id === file.id ? pair.leftCovered : pair.rightCovered;
 
     return {
       pair,
-      weightedScore:
-        this.steepSquareScaling(fileOverlapTokens / file.amountOfKgrams) *
-        this.totalOverlapWeight,
+      weightedScore: this.steepSquareScaling(fileOverlapTokens / file.amountOfKgrams) * this.totalOverlapWeight,
     };
   }
 
@@ -97,9 +89,7 @@ export class FileInterestingnessCalculator {
       return null;
     }
 
-    const pair = pairArray.reduce((a, b) =>
-      a.longestFragment > b.longestFragment ? a : b,
-    );
+    const pair = pairArray.reduce((a, b) => (a.longestFragment > b.longestFragment ? a : b));
 
     return {
       pair,
@@ -107,9 +97,7 @@ export class FileInterestingnessCalculator {
       // If the file is too small in total, we don't match it at all.
       weightedScore:
         file.amountOfKgrams > 10
-          ? this.steepSquareScaling(
-              pair.longestFragment / file.amountOfKgrams,
-            ) * this.longestFragmentWeight
+          ? this.steepSquareScaling(pair.longestFragment / file.amountOfKgrams) * this.longestFragmentWeight
           : 0,
     };
   }

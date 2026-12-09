@@ -23,9 +23,7 @@ interface UseClusterReturn {
 /**
  * Calculate the clustering.
  */
-export function useCluster(
-  cluster: MaybeRef<Cluster | null | undefined>,
-): UseClusterReturn {
+export function useCluster(cluster: MaybeRef<Cluster | null | undefined>): UseClusterReturn {
   const pairStore = usePairStore();
 
   // List of files in the cluster.

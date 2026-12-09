@@ -42,13 +42,9 @@ const colors = {
 
 // File to display
 // Based on the pair & the given side.
-const file = computed(() =>
-  props.side === "left" ? props.pair.leftFile : props.pair.rightFile,
-);
+const file = computed(() => (props.side === "left" ? props.pair.leftFile : props.pair.rightFile));
 const ignoredKgrams = computed(() =>
-  props.side === "left"
-    ? props.pair.leftIgnoredKgrams
-    : props.pair.rightIgnoredKgrams,
+  props.side === "left" ? props.pair.leftIgnoredKgrams : props.pair.rightIgnoredKgrams,
 );
 
 // List of matches, sorted on the start line & column.
@@ -58,8 +54,7 @@ const matches = computed(() => {
 
   return matches.sort(
     (a, b) =>
-      (a[props.side].startRow - b[props.side].startRow) * 10000 +
-      (a[props.side].startCol - b[props.side].startCol),
+      (a[props.side].startRow - b[props.side].startRow) * 10000 + (a[props.side].startCol - b[props.side].startCol),
   );
 });
 // Selected match
@@ -100,9 +95,7 @@ const getMatchAtPosition = (row: number, col: number): Fragment | null => {
     if (!inRowRange || !inColRange) continue;
 
     // Check if the found match has a smaller length.
-    const length =
-      (side.endRow - side.startRow + 1) * 10000 +
-      (side.endCol - side.startCol + 1);
+    const length = (side.endRow - side.startRow + 1) * 10000 + (side.endCol - side.startCol + 1);
     if (length < smallestMatchLength) {
       smallestMatch = match;
       smallestMatchLength = length;
@@ -196,10 +189,7 @@ const initializeSelections = (): void => {
   }
 };
 
-const areRegionsEqual = (
-  region1: Fragment["left"],
-  region2: Fragment["left"],
-) => {
+const areRegionsEqual = (region1: Fragment["left"], region2: Fragment["left"]) => {
   return (
     region1.startRow === region2.startRow &&
     region1.startCol === region2.startCol &&
@@ -211,10 +201,7 @@ const areRegionsEqual = (
 const areMatchesEqual = (match1: Fragment | null, match2: Fragment | null) => {
   if (!match1 || !match2) return false;
 
-  return (
-    areRegionsEqual(match1.left, match2.left) &&
-    areRegionsEqual(match1.right, match2.right)
-  );
+  return areRegionsEqual(match1.left, match2.left) && areRegionsEqual(match1.right, match2.right);
 };
 
 // Initialize the editor decorations
@@ -224,20 +211,16 @@ const initializeDecorations = (): void => {
     const match = selection.match;
     let classname = "highlight-match";
     if (typeof match !== "string") {
-      if (areMatchesEqual(match, selectedMatch?.value))
-        classname += " highlight-match--selected";
-      else if (areMatchesEqual(match, hoveringMatch?.value))
-        classname += " highlight-match--hovering";
+      if (areMatchesEqual(match, selectedMatch?.value)) classname += " highlight-match--selected";
+      else if (areMatchesEqual(match, hoveringMatch?.value)) classname += " highlight-match--hovering";
     } else if (match === "ignored") {
       classname += " highlight-match--ignored";
     }
 
     let color = colors.match;
     if (typeof match !== "string") {
-      if (areMatchesEqual(match, selectedMatch?.value))
-        color = colors.matchSelected;
-      else if (areMatchesEqual(match, hoveringMatch?.value))
-        color = colors.matchHovering;
+      if (areMatchesEqual(match, selectedMatch?.value)) color = colors.matchSelected;
+      else if (areMatchesEqual(match, hoveringMatch?.value)) color = colors.matchHovering;
     }
 
     return {
@@ -256,8 +239,7 @@ const initializeDecorations = (): void => {
   if (decorations.value) {
     decorations.value.set(decorationOptions);
   } else {
-    decorations.value =
-      editor.value?.createDecorationsCollection(decorationOptions);
+    decorations.value = editor.value?.createDecorationsCollection(decorationOptions);
   }
 };
 
@@ -321,11 +303,8 @@ const initialize = (): void => {
     run: () => {
       if (!matches.value) return;
 
-      const index = selectedMatch.value
-        ? matches.value?.indexOf(selectedMatch.value)
-        : 0;
-      const nextIndex =
-        index === null || index === matches.value.length - 1 ? 0 : index + 1;
+      const index = selectedMatch.value ? matches.value?.indexOf(selectedMatch.value) : 0;
+      const nextIndex = index === null || index === matches.value.length - 1 ? 0 : index + 1;
       const nextMatch = matches.value?.[nextIndex];
 
       // Scroll to the match.
@@ -343,11 +322,8 @@ const initialize = (): void => {
     run: () => {
       if (!matches.value) return;
 
-      const index = selectedMatch.value
-        ? matches.value?.indexOf(selectedMatch.value)
-        : 0;
-      const prevIndex =
-        index === null || index === 0 ? matches.value.length - 1 : index - 1;
+      const index = selectedMatch.value ? matches.value?.indexOf(selectedMatch.value) : 0;
+      const prevIndex = index === null || index === 0 ? matches.value.length - 1 : index - 1;
       const prevMatch = matches.value?.[prevIndex];
 
       // Scroll to the match.

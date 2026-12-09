@@ -42,9 +42,7 @@ const language = shallowRef<string | null>(null);
 const languages = [{ name: "Automatic", value: null }, ...LANGUAGES];
 
 const accept = shallowRef<boolean>(false);
-const acceptRules = [
-  (v: boolean) => v || "Please accept the conditions if you want to continue.",
-];
+const acceptRules = [(v: boolean) => v || "Please accept the conditions if you want to continue."];
 
 // Upload progress
 const uploadProgress = shallowRef(25);
@@ -101,11 +99,7 @@ const onSubmit = async (): Promise<void> => {
 
     // Upload the file.
     try {
-      const report = await reports.uploadReport(
-        name.value ?? file.value!.name,
-        file.value!,
-        language.value ?? "",
-      );
+      const report = await reports.uploadReport(name.value ?? file.value!.name, file.value!, language.value ?? "");
 
       // Set the report as active.
       reportActiveId.value = report.id;
@@ -114,10 +108,7 @@ const onSubmit = async (): Promise<void> => {
       if (axios.isAxiosError(e) && e.code == "ERR_NETWORK") {
         handleError("Could not connect to the API.");
       } else {
-        handleError(
-          "An error occurred while uploading the file: " +
-            (e instanceof Error ? e.message : String(e)),
-        );
+        handleError("An error occurred while uploading the file: " + (e instanceof Error ? e.message : String(e)));
       }
     } finally {
       uploadProgress.value = 0;
@@ -139,9 +130,7 @@ watch(
 
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
-        handleError(
-          `An error occurred while analyzing the dataset (${report.error})`,
-        );
+        handleError(`An error occurred while analyzing the dataset (${report.error})`);
       }
     }
   },
@@ -158,28 +147,17 @@ watch(
 
     <v-card-text>
       <v-alert class="mb-2" type="info" variant="tonal" closable>
-        Datasets and reports older than 30 days may be deleted from our server
-        to save space. You can always delete the data yourself.
+        Datasets and reports older than 30 days may be deleted from our server to save space. You can always delete the
+        data yourself.
       </v-alert>
 
       <v-window v-model="step" class="upload-stepper">
         <v-window-item :value="1">
           <div v-if="error">
-            <v-alert
-              v-if="error"
-              class="mb-4"
-              variant="tonal"
-              type="error"
-              density="compact"
-            >
+            <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
               {{ error }}
             </v-alert>
-            <v-textarea
-              v-if="stderr"
-              readonly
-              :rows="Math.min(15, stderr?.split('\n').length)"
-              :model-value="stderr"
-            />
+            <v-textarea v-if="stderr" readonly :rows="Math.min(15, stderr?.split('\n').length)" :model-value="stderr" />
           </div>
 
           <v-form v-model="valid" class="mt-2" fast-fail @submit="onSubmit">
@@ -220,27 +198,16 @@ watch(
             />
 
             <p class="mt-4">
-              When you upload a dataset, it will be analyzed on our server. Only
-              you and the people you share the report with will be able to view
-              the analysis results.
+              When you upload a dataset, it will be analyzed on our server. Only you and the people you share the report
+              with will be able to view the analysis results.
             </p>
-            <v-checkbox
-              v-model="accept"
-              :rules="acceptRules"
-              label="I accept the above conditions."
-              color="primary"
-            />
+            <v-checkbox v-model="accept" :rules="acceptRules" label="I accept the above conditions." color="primary" />
           </v-form>
 
           <v-card-actions class="pa-0">
             <v-spacer />
 
-            <v-btn
-              color="primary"
-              elevation="0"
-              :disabled="!valid"
-              @click="onSubmit"
-            >
+            <v-btn color="primary" elevation="0" :disabled="!valid" @click="onSubmit">
               Analyze
               <v-icon end>mdi-folder-search-outline</v-icon>
             </v-btn>
@@ -250,13 +217,7 @@ watch(
         <v-window-item :value="2">
           <span>Uploading file...</span>
 
-          <v-progress-linear
-            indeterminate
-            reverse
-            class="mt-2"
-            color="primary"
-            height="25"
-          />
+          <v-progress-linear indeterminate reverse class="mt-2" color="primary" height="25" />
 
           <v-card-actions class="mt-4 pa-0">
             <v-spacer />
@@ -269,13 +230,9 @@ watch(
         </v-window-item>
 
         <v-window-item :value="3">
-          <span v-if="reportActive?.status === 'queued'">
-            Waiting for analysis is to start...
-          </span>
+          <span v-if="reportActive?.status === 'queued'"> Waiting for analysis is to start... </span>
 
-          <span v-if="reportActive?.status === 'running'">
-            Running analysis...
-          </span>
+          <span v-if="reportActive?.status === 'running'"> Running analysis... </span>
 
           <v-progress-linear
             :color="reportActive?.status === 'queued' ? 'warning' : 'primary'"
@@ -290,12 +247,7 @@ watch(
           <v-card-actions class="mt-4 pa-0">
             <v-spacer />
 
-            <v-btn
-              color="error"
-              variant="text"
-              elevation="0"
-              @click="handleCancel"
-            >
+            <v-btn color="error" variant="text" elevation="0" @click="handleCancel">
               Cancel analysis
               <v-icon end>mdi-close</v-icon>
             </v-btn>
@@ -303,12 +255,7 @@ watch(
         </v-window-item>
 
         <v-window-item :value="4">
-          <v-alert
-            type="success"
-            border="start"
-            class="flex-grow-1"
-            variant="tonal"
-          >
+          <v-alert type="success" border="start" class="flex-grow-1" variant="tonal">
             Your dataset has been analysed.
           </v-alert>
 

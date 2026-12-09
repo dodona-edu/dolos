@@ -27,9 +27,7 @@ describe("useReportsStore", () => {
       status: 201,
       data: { id: "1", name: "Test", status: "queued" },
     });
-    const get = vi
-      .spyOn(axios, "get")
-      .mockRejectedValue(new Error("Network Error"));
+    const get = vi.spyOn(axios, "get").mockRejectedValue(new Error("Network Error"));
     const store = useReportsStore();
 
     await store.uploadReport("Test", new File([], "test.zip"));

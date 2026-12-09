@@ -7,9 +7,7 @@ import { useFileStore } from "@/stores/report";
 /**
  * Create a partial legend for the given files.
  */
-export function usePartialLegend(
-  files: MaybeRef<File[]>,
-): WritableComputedRef<Legend> {
+export function usePartialLegend(files: MaybeRef<File[]>): WritableComputedRef<Legend> {
   const fileStore = useFileStore();
   const { legend } = storeToRefs(fileStore);
 

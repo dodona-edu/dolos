@@ -41,9 +41,7 @@ export function useReportLoader() {
       await pairStore.hydrate();
 
       loadingText.value = "Calculating initial cut-off...";
-      settingsStore.cutoff = guessSimilarityThreshold(
-        pairStore.pairsActiveList,
-      );
+      settingsStore.cutoff = guessSimilarityThreshold(pairStore.pairsActiveList);
       settingsStore.cutoffDefault = settingsStore.cutoff;
     } catch (e) {
       error.value = e instanceof Error ? e : String(e);

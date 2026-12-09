@@ -67,12 +67,8 @@ const margin = {
 // Container size
 const size = useElementSize(histogramElement);
 // Width & height
-const width = computed<number>(() =>
-  Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0),
-);
-const height = computed<number>(() =>
-  Math.max(props.height - margin.top - margin.bottom, 0),
-);
+const width = computed<number>(() => Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0));
+const height = computed<number>(() => Math.max(props.height - margin.top - margin.bottom, 0));
 
 // Histogram D3
 const histogramChart = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -117,8 +113,7 @@ const draw = (): void => {
   // X-ticks
   const xDomain = x.domain();
   const xTicks = x.ticks(props.ticks);
-  const xTicksAjusted =
-    xTicks[xTicks.length - 1] === xDomain[1] ? xTicks.slice(0, -1) : xTicks;
+  const xTicksAjusted = xTicks[xTicks.length - 1] === xDomain[1] ? xTicks.slice(0, -1) : xTicks;
 
   // Histogram
   const histogram = d3.bin().domain([0, 1]).thresholds(xTicksAjusted);
@@ -148,17 +143,12 @@ const draw = (): void => {
       .enter()
       .append("rect")
       .attr("x", 1)
-      .attr(
-        "transform",
-        (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")",
-      )
+      .attr("transform", (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")")
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
       .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
       .style("cursor", "pointer")
-      .on("mouseover", (e: MouseEvent, d) =>
-        tooltip.onMouseOver(e, tooltipMessage(d)),
-      )
+      .on("mouseover", (e: MouseEvent, d) => tooltip.onMouseOver(e, tooltipMessage(d)))
       .on("mousemove", (e: MouseEvent) => tooltip.onMouseMove(e))
       .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e))
       .on("click", (_: MouseEvent, d) => {

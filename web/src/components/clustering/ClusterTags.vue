@@ -43,17 +43,11 @@ const draw = (): void => {
   const widthNoOverlap = elementIdealWidth * props.currentFiles.length;
   const actualWidth = Math.min(widthNoOverlap, width.value - elementIdealWidth);
 
-  const scale = d3
-    .scaleLinear()
-    .domain([0, props.currentFiles.length])
-    .range([0, actualWidth]);
+  const scale = d3.scaleLinear().domain([0, props.currentFiles.length]).range([0, actualWidth]);
 
   // Create the groups.
   const groups = listContent
-    .attr(
-      "transform",
-      `translate(${elementIdealWidth / 2}, ${elementIdealWidth / 2 + 1.5})`,
-    )
+    .attr("transform", `translate(${elementIdealWidth / 2}, ${elementIdealWidth / 2 + 1.5})`)
     .selectAll("g")
     .data(props.currentFiles)
     .enter()

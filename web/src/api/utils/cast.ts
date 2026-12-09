@@ -1,8 +1,6 @@
 import { MetadataRow, MetaRowType } from "@/api/models";
 
-export function castToType(
-  row: Pick<MetadataRow, "value" | "type">,
-): MetaRowType {
+export function castToType(row: Pick<MetadataRow, "value" | "type">): MetaRowType {
   const { value, type } = row;
   if (type === "boolean") {
     return { type, value: value ? value.toLowerCase() === "true" : false };

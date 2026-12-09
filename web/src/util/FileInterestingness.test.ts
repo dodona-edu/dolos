@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  FileInterestingnessCalculator,
-  getLargestFieldOfScore,
-} from "./FileInterestingness";
+import { FileInterestingnessCalculator, getLargestFieldOfScore } from "./FileInterestingness";
 import { createFile, createPair } from "@/test/fixtures";
 
 describe("FileInterestingnessCalculator", () => {

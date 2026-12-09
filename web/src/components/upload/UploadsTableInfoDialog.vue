@@ -17,11 +17,7 @@ const open = useVModel(props, "open", emit);
 const reports = useReportsStore();
 
 const reportRoute = computed(() => reports.getReportRouteById(props.report.id));
-const reportDate = computed(() =>
-  DateTime.fromISO(props.report.date ?? "").toLocaleString(
-    DateTime.DATETIME_FULL,
-  ),
-);
+const reportDate = computed(() => DateTime.fromISO(props.report.date ?? "").toLocaleString(DateTime.DATETIME_FULL));
 
 // If the report is finished or errored.
 const isDone = computed(
@@ -65,13 +61,7 @@ const isDone = computed(
       <template v-if="props.report.status === 'queued'">
         <v-card-text>
           Waiting for analysis to start...
-          <v-progress-linear
-            color="warning"
-            stream
-            model-value="0"
-            buffer-value="0"
-            class="mt-2"
-          />
+          <v-progress-linear color="warning" stream model-value="0" buffer-value="0" class="mt-2" />
         </v-card-text>
       </template>
 
@@ -84,24 +74,14 @@ const isDone = computed(
       </template>
 
       <!-- Status: Error or Failed -->
-      <template
-        v-else-if="
-          props.report.status === 'error' || props.report.status === 'failed'
-        "
-      >
+      <template v-else-if="props.report.status === 'error' || props.report.status === 'failed'">
         <v-card-text color="error">
           <v-alert type="error" variant="tonal" class="mt-2 mb-2">
-            <p class="font-weight-bold">
-              Unable to execute the analysis for the uploaded file.
-            </p>
+            <p class="font-weight-bold">Unable to execute the analysis for the uploaded file.</p>
           </v-alert>
           <v-expand-transition>
             <div>
-              <v-textarea
-                readonly
-                rows="15"
-                :model-value="props.report.stderr"
-              />
+              <v-textarea readonly rows="15" :model-value="props.report.stderr" />
             </div>
           </v-expand-transition>
         </v-card-text>
@@ -110,9 +90,7 @@ const isDone = computed(
       <!-- Status: Finished -->
       <template v-else-if="props.report.status === 'finished'">
         <v-card-text>
-          <v-alert type="success" variant="tonal" class="mt-2 mb-0">
-            Analysis was completed successfully.
-          </v-alert>
+          <v-alert type="success" variant="tonal" class="mt-2 mb-0"> Analysis was completed successfully. </v-alert>
         </v-card-text>
       </template>
 
@@ -120,10 +98,8 @@ const isDone = computed(
       <template v-else-if="props.report.status === 'purged'">
         <v-card-text>
           <v-alert type="warning" variant="tonal" class="mt-2 mb-0">
-            This report has been deleted on the server and is no longer
-            available.<br />
-            Old reports are automatically deleted after 30 days to save storage
-            space.
+            This report has been deleted on the server and is no longer available.<br />
+            Old reports are automatically deleted after 30 days to save storage space.
           </v-alert>
         </v-card-text>
       </template>
@@ -131,12 +107,7 @@ const isDone = computed(
       <v-divider />
       <v-card-actions>
         <!-- Delete -->
-        <v-btn
-          variant="text"
-          color="error"
-          :disabled="!isDone"
-          @click="$emit('open:delete')"
-        >
+        <v-btn variant="text" color="error" :disabled="!isDone" @click="$emit('open:delete')">
           Delete
           <v-icon end>mdi-delete</v-icon>
         </v-btn>
@@ -153,12 +124,7 @@ const isDone = computed(
         </v-btn>
 
         <!-- Download ZIP -->
-        <v-btn
-          v-if="props.report.datasetURL"
-          variant="text"
-          color="primary"
-          :href="props.report.datasetURL"
-        >
+        <v-btn v-if="props.report.datasetURL" variant="text" color="primary" :href="props.report.datasetURL">
           Dataset
           <v-icon end>mdi-download</v-icon>
         </v-btn>

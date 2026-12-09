@@ -10,9 +10,7 @@
 
       <div class="pb-4">
         <h2 class="heading-title">Cluster {{ clusterId }}</h2>
-        <div class="heading-subtitle text-medium-emphasis">
-          Relevant information about the current cluster.
-        </div>
+        <div class="heading-subtitle text-medium-emphasis">Relevant information about the current cluster.</div>
       </div>
 
       <v-row>
@@ -25,13 +23,7 @@
 
             <v-window v-model="activeTab" class="mt-2">
               <v-window-item>
-                <submissions-table
-                  :files="clusterFiles"
-                  :items-per-page="15"
-                  pagination
-                  dense
-                  order
-                />
+                <submissions-table :files="clusterFiles" :items-per-page="15" pagination dense order />
               </v-window-item>
 
               <v-window-item>
@@ -51,15 +43,9 @@
                 <v-icon color="info">mdi-information</v-icon>
 
                 <span class="ml-2">
-                  The dataset you analyzed did not contain timestamps, so some
-                  visualizations will not be available. Learn how to add
-                  metadata
-                  <a
-                    href="https://dolos.ugent.be/guide/dodona.html"
-                    target="_blank"
-                  >
-                    here </a
-                  >.
+                  The dataset you analyzed did not contain timestamps, so some visualizations will not be available.
+                  Learn how to add metadata
+                  <a href="https://dolos.ugent.be/guide/dodona.html" target="_blank"> here </a>.
                 </span>
               </div>
             </v-card-text>
@@ -79,9 +65,7 @@
         <v-col cols="12" md="4">
           <v-card>
             <v-card-title>Cluster Graph</v-card-title>
-            <v-card-subtitle>
-              Visual representation of submissions in the same cluster.
-            </v-card-subtitle>
+            <v-card-subtitle> Visual representation of submissions in the same cluster. </v-card-subtitle>
             <v-card-text class="cluster-graph">
               <graph-canvas
                 :pairs="clusterPairs"
@@ -101,10 +85,7 @@
 
           <v-card v-if="showHeatmap" class="mt-4">
             <v-card-title>Cluster Heatmap</v-card-title>
-            <v-card-subtitle>
-              Visualization of the pairs within this cluster, darker is more
-              similar.
-            </v-card-subtitle>
+            <v-card-subtitle> Visualization of the pairs within this cluster, darker is more similar. </v-card-subtitle>
             <v-card-text>
               <cluster-heat-map :cluster="cluster" :height="500" />
             </v-card-text>

@@ -3,9 +3,7 @@
     <v-row class="pb-4 align-center">
       <v-col cols="12" md="6">
         <h2 class="heading-title">Submissions</h2>
-        <div class="heading-subtitle text-medium-emphasis">
-          All analyzed submissions with their highest similarity.
-        </div>
+        <div class="heading-subtitle text-medium-emphasis">All analyzed submissions with their highest similarity.</div>
       </v-col>
 
       <v-col cols="12" md="6">
@@ -21,27 +19,14 @@
       </v-col>
     </v-row>
 
-    <v-alert
-      v-if="isSimilarityFilterApplied"
-      class="mb-4"
-      type="info"
-      variant="tonal"
-      density="compact"
-    >
+    <v-alert v-if="isSimilarityFilterApplied" class="mb-4" type="info" variant="tonal" density="compact">
       <div class="d-flex justify-space-between align-center">
         <div>
           Showing submissions with highest similarity between
-          {{ (startSimilarity * 100).toFixed(0) }}% and
-          {{ (endSimilarity * 100).toFixed(0) }}%.
+          {{ (startSimilarity * 100).toFixed(0) }}% and {{ (endSimilarity * 100).toFixed(0) }}%.
         </div>
 
-        <v-btn
-          variant="text"
-          append-icon="mdi-close"
-          @click.prevent="clearSimilarityFilter"
-        >
-          Clear filter
-        </v-btn>
+        <v-btn variant="text" append-icon="mdi-close" @click.prevent="clearSimilarityFilter"> Clear filter </v-btn>
       </div>
     </v-alert>
 
@@ -73,9 +58,7 @@ const endSimilarity = useRouteQuery("endSimilarity", 1.0, {
 });
 
 // If the similarity filter is applied.
-const isSimilarityFilterApplied = computed(
-  () => startSimilarity.value !== 0 || endSimilarity.value !== 1,
-);
+const isSimilarityFilterApplied = computed(() => startSimilarity.value !== 0 || endSimilarity.value !== 1);
 
 // Clear the similarity filter.
 const clearSimilarityFilter = (): void => {
@@ -87,9 +70,7 @@ const clearSimilarityFilter = (): void => {
 const filesActiveListFiltered = computed(() => {
   return filesActiveList.value.filter((file) => {
     const similarity = fileStore.similarities.get(file)?.similarity ?? 0;
-    return (
-      similarity >= startSimilarity.value && similarity <= endSimilarity.value
-    );
+    return similarity >= startSimilarity.value && similarity <= endSimilarity.value;
   });
 });
 

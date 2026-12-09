@@ -54,11 +54,7 @@
         <v-window v-model="activeTab" class="mt-4">
           <v-window-item class="compare-tab">
             <template v-if="showMatchView">
-              <pair-code-match
-                class="compare-editor"
-                :pair="activePair"
-                :metadata="props.metadata"
-              />
+              <pair-code-match class="compare-editor" :pair="activePair" :metadata="props.metadata" />
             </template>
           </v-window-item>
 
@@ -74,15 +70,10 @@
                 density="compact"
                 closable
               >
-                The diff view has been automatically selected, as the files have
-                a similarity >= 80%.
+                The diff view has been automatically selected, as the files have a similarity >= 80%.
               </v-alert>
 
-              <pair-code-diff
-                class="compare-editor"
-                :pair="activePair"
-                :metadata="props.metadata"
-              />
+              <pair-code-diff class="compare-editor" :pair="activePair" :metadata="props.metadata" />
             </template>
           </v-window-item>
         </v-window>

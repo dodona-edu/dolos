@@ -1,10 +1,6 @@
 <template>
   <div>
-    <page-navbar
-      v-model:drawer="drawer"
-      v-model:settings="settings"
-      :to="{ name: 'Overview' }"
-    />
+    <page-navbar v-model:drawer="drawer" v-model:settings="settings" :to="{ name: 'Overview' }" />
     <page-sidebar v-model="drawer" variant="analysis" />
 
     <v-main>

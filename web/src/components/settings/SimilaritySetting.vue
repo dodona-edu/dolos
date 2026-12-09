@@ -1,8 +1,6 @@
 <template>
   <div class="similarity-setting">
-    <label v-if="!compact" class="text-medium-emphasis"
-      >Threshold ≥ {{ (cutoff * 100).toFixed(0) }}%</label
-    >
+    <label v-if="!compact" class="text-medium-emphasis">Threshold ≥ {{ (cutoff * 100).toFixed(0) }}%</label>
 
     <div class="d-flex justify-space-between align-center ga-2">
       <span v-if="props.compact"> {{ (cutoff * 100).toFixed(0) }}% </span>
@@ -16,13 +14,7 @@
         track-size="2"
         thumb-size="16"
       />
-      <v-btn
-        color="primary"
-        density="comfortable"
-        variant="text"
-        icon="mdi-restore"
-        @click="resetCutoff"
-      />
+      <v-btn color="primary" density="comfortable" variant="text" icon="mdi-restore" @click="resetCutoff" />
     </div>
   </div>
 </template>

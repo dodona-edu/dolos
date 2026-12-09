@@ -59,11 +59,7 @@ export class Report {
     return this.status !== "queued" && this.status !== "running";
   }
 
-  static fromResponse(
-    response: ReportResponse,
-    slug?: string,
-    fromSharing?: boolean,
-  ): Report {
+  static fromResponse(response: ReportResponse, slug?: string, fromSharing?: boolean): Report {
     return new Report(
       response.id,
       response.name,
@@ -105,9 +101,7 @@ export class Report {
   }
 
   // Returns undefined when the id or the status is missing or invalid.
-  private static fromSerialized(
-    object: Record<string, unknown>,
-  ): Report | undefined {
+  private static fromSerialized(object: Record<string, unknown>): Report | undefined {
     const { id, status } = object;
     if (typeof id !== "string" || !isUploadReportStatus(status)) {
       return undefined;

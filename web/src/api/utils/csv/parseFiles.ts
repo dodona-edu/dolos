@@ -91,8 +91,7 @@ export interface ParseFilesResult {
 }
 
 export function parseFiles(fileData: FileRow[]): ParseFilesResult {
-  const randomName = (): string =>
-    uniqueNamesGenerator({ dictionaries: [names], length: 1 });
+  const randomName = (): string => uniqueNamesGenerator({ dictionaries: [names], length: 1 });
   const randomLabel = (): string =>
     uniqueNamesGenerator({
       dictionaries: [animals],
@@ -144,9 +143,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
       astAndMappingLoaded: true,
       ast,
       mapping: parseJsonArray(row.mapping, isSelection),
-      amountOfKgrams: row.amountOfKgrams
-        ? Number(row.amountOfKgrams)
-        : ast.length,
+      amountOfKgrams: row.amountOfKgrams ? Number(row.amountOfKgrams) : ast.length,
       ignored: row.ignored === "true",
       label,
       extra: { timestamp, fullName: extra.fullName, labels: extra.labels },
@@ -154,9 +151,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
         path: pseudoPath,
         shortPath: pseudoPath,
         fullName: pseudoName,
-        timestamp: timestamp
-          ? new Date(timestamp.getTime() - timeOffset)
-          : undefined,
+        timestamp: timestamp ? new Date(timestamp.getTime() - timeOffset) : undefined,
       },
       original: {
         path: row.path,
@@ -181,9 +176,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
   }
 
   // Assign colors and pseudo-labels alphabetically for consistency.
-  const sortedLabels = Object.values(labels).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  );
+  const sortedLabels = Object.values(labels).sort((a, b) => a.name.localeCompare(b.name));
   for (let i = 0; i < sortedLabels.length; i++) {
     sortedLabels[i].color = COLOR_CATEGORY20[i % COLOR_CATEGORY20.length];
     sortedLabels[i].pseudoLabel = randomLabel();

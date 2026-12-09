@@ -2,11 +2,7 @@ import { File, Pair } from "@/api/models";
 import { getClusterElements, getClusteringGraph } from "./ClusterFunctions";
 import { Cluster, Clustering, ClusteringGraph } from "./ClusterTypes";
 
-export function singleLinkageCluster(
-  pairs: Pair[],
-  files: File[],
-  similarity: number,
-): Clustering {
+export function singleLinkageCluster(pairs: Pair[], files: File[], similarity: number): Clustering {
   const clusterGraph = getClusteringGraph(new Set(pairs), similarity);
   const alreadySeenFileSet = new Set<number>();
 
@@ -21,9 +17,7 @@ export function singleLinkageCluster(
       // If it's actually connected to something, add it to the clusters list
       if (getClusterElements(cluster).size > 1) {
         clusters.push(cluster);
-        getClusterElements(cluster).forEach((el) =>
-          alreadySeenFileSet.add(el.id),
-        );
+        getClusterElements(cluster).forEach((el) => alreadySeenFileSet.add(el.id));
       }
     }
   }

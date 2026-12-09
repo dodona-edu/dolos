@@ -78,9 +78,7 @@ export const useKgramStore = defineStore("kgrams", () => {
   async function hydrate(): Promise<void> {
     // Make sure the file store is hydrated.
     if (!fileStore.hydrated) {
-      throw new Error(
-        "The file store must be hydrated before the kgram store.",
-      );
+      throw new Error("The file store must be hydrated before the kgram store.");
     }
 
     const parsed = parse(await fetch(), fileStore.filesById);

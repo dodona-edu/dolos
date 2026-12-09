@@ -8,11 +8,7 @@
           <v-list class="selected-info-list" density="compact">
             <v-list-item class="selected-info-list-item">
               <v-icon start>mdi-account-outline</v-icon>
-              <span>{{
-                selectedNode.extra.fullName ||
-                selectedNode.shortPath ||
-                "unknown"
-              }}</span>
+              <span>{{ selectedNode.extra.fullName || selectedNode.shortPath || "unknown" }}</span>
             </v-list-item>
 
             <v-list-item class="selected-info-list-item">
@@ -23,16 +19,11 @@
                     :color="selectedNodeLegend?.color || 'grey'"
                   />
                 </div>
-                <span class="ml-4">{{
-                  selectedNodeLegend?.name || "unknown"
-                }}</span>
+                <span class="ml-4">{{ selectedNodeLegend?.name || "unknown" }}</span>
               </div>
             </v-list-item>
 
-            <v-list-item
-              v-if="selectedNodeTimestamp"
-              class="selected-info-list-item"
-            >
+            <v-list-item v-if="selectedNodeTimestamp" class="selected-info-list-item">
               <v-icon start>mdi-clock-outline</v-icon>
               <span>{{ selectedNodeTimestamp }}</span>
             </v-list-item>
@@ -40,11 +31,7 @@
 
           <v-card-actions>
             <v-spacer />
-            <v-btn
-              color="primary"
-              variant="text"
-              :to="{ name: 'Submission', params: { fileId: selectedNode.id } }"
-            >
+            <v-btn color="primary" variant="text" :to="{ name: 'Submission', params: { fileId: selectedNode.id } }">
               View submission
               <v-icon end>mdi-chevron-right</v-icon>
             </v-btn>
@@ -66,10 +53,7 @@
 
             <v-list-item class="selected-info-list-item">
               <v-icon start>mdi-approximately-equal</v-icon>
-              <span
-                >{{ (clusterAverageSimilarity * 100).toFixed(2) }}% average
-                similarity</span
-              >
+              <span>{{ (clusterAverageSimilarity * 100).toFixed(2) }}% average similarity</span>
             </v-list-item>
           </v-list>
 
@@ -125,9 +109,7 @@ const props = withDefaults(defineProps<Props>(), {
   selectedCluster: undefined,
 });
 
-const { clusterFilesSet, clusterAverageSimilarity } = useCluster(
-  toRef(props, "selectedCluster"),
-);
+const { clusterFilesSet, clusterAverageSimilarity } = useCluster(toRef(props, "selectedCluster"));
 
 // Timestamp of the selected node.
 const selectedNodeTimestamp = computed(() => {
@@ -146,8 +128,7 @@ const selectedNodeLegend = computed(() => {
 const selectedClusterIndex = computed(() => {
   if (!props.selectedCluster) return 0;
 
-  const sortFn = (a: Cluster, b: Cluster): number =>
-    getClusterElements(b).size - getClusterElements(a).size;
+  const sortFn = (a: Cluster, b: Cluster): number => getClusterElements(b).size - getClusterElements(a).size;
   const sortedClustering = Array.from(props.currentClustering).sort(sortFn);
   return sortedClustering.indexOf(props.selectedCluster);
 });

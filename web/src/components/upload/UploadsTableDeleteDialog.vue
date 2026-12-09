@@ -48,9 +48,7 @@ const confirm = async (): Promise<void> => {
   } catch (error) {
     // Open error snackbar.
     snackbar.open({
-      message:
-        "Failed to delete report: " +
-        (error instanceof Error ? error.message : String(error)),
+      message: "Failed to delete report: " + (error instanceof Error ? error.message : String(error)),
       color: "error",
       timeout: 5000,
     });
@@ -74,42 +72,23 @@ const confirm = async (): Promise<void> => {
       </v-card-title>
 
       <v-card-text v-if="props.report.status == 'purged'">
-        <div>
-          Are you sure you want to delete "{{ props.report.name }}" from the
-          list?
-        </div>
+        <div>Are you sure you want to delete "{{ props.report.name }}" from the list?</div>
 
-        <div>
-          This report has already been deleted from the server. This action
-          cannot be undone.
-        </div>
+        <div>This report has already been deleted from the server. This action cannot be undone.</div>
       </v-card-text>
 
       <v-card-text v-else>
         <div>Are you sure you want to delete "{{ props.report.name }}"?</div>
 
-        <div>
-          This will delete the upload and all associated data. This action
-          cannot be undone.
-        </div>
+        <div>This will delete the upload and all associated data. This action cannot be undone.</div>
       </v-card-text>
 
       <v-card-actions>
         <v-spacer />
 
-        <v-btn color="error" variant="text" :disabled="loading" @click="cancel">
-          Cancel
-        </v-btn>
+        <v-btn color="error" variant="text" :disabled="loading" @click="cancel"> Cancel </v-btn>
 
-        <v-btn
-          color="primary"
-          variant="text"
-          :disabled="loading"
-          :loading="loading"
-          @click="confirm"
-        >
-          Delete
-        </v-btn>
+        <v-btn color="primary" variant="text" :disabled="loading" :loading="loading" @click="confirm"> Delete </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

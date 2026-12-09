@@ -27,16 +27,8 @@ export class SelectionTool<T extends xCoord> {
   }
 
   private initalizeOnHover(): void {
-    this.svg
-      .append("line")
-      .attr("class", "selectionLine1")
-      .attr("stroke", "black")
-      .attr("visibility", "hidden");
-    this.svg
-      .append("line")
-      .attr("class", "selectionLine2")
-      .attr("stroke", "black")
-      .attr("visibility", "hidden");
+    this.svg.append("line").attr("class", "selectionLine1").attr("stroke", "black").attr("visibility", "hidden");
+    this.svg.append("line").attr("class", "selectionLine2").attr("stroke", "black").attr("visibility", "hidden");
 
     this.svg
       .append("rect")
@@ -123,19 +115,14 @@ export class SelectionTool<T extends xCoord> {
       .attr("visibility", "visible");
 
     this.selectionListener(
-      this.getSelectionData(
-        Math.min(xCoord, this.draggingStartedPoint),
-        Math.max(xCoord, this.draggingStartedPoint),
-      ),
+      this.getSelectionData(Math.min(xCoord, this.draggingStartedPoint), Math.max(xCoord, this.draggingStartedPoint)),
     );
   }
 
   private getSelectionData(minCoord: number, maxCoord: number): T[] {
     const x = (d: T): number => d.x || 0;
     return this.data.filter(
-      (d) =>
-        x(d) > minCoord - this.size().margin.left &&
-        x(d) < maxCoord - this.size().margin.left,
+      (d) => x(d) > minCoord - this.size().margin.left && x(d) < maxCoord - this.size().margin.left,
     );
   }
 }

@@ -35,12 +35,7 @@
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          :dense="props.dense"
-          progress
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" :dense="props.dense" progress dim-below-cutoff />
       </span>
     </template>
 
@@ -52,9 +47,7 @@
               v-if="props.order"
               v-bind="activatorProps"
               class="me-1"
-              :class="
-                item.order === 1 ? 'text-primary' : 'text-medium-emphasis'
-              "
+              :class="item.order === 1 ? 'text-primary' : 'text-medium-emphasis'"
             >
               #{{ item.order }}
             </span>

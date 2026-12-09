@@ -63,10 +63,7 @@ const deleteDialog = ref(false);
 const shareDialog = ref(false);
 
 // Open the dialog for a specific report.
-const openInfoDialog = (
-  e: Event,
-  value: { item: { report: Report } },
-): void => {
+const openInfoDialog = (e: Event, value: { item: { report: Report } }): void => {
   selectedReportId.value = value.item.report.id;
   infoDialog.value = true;
 };
@@ -127,8 +124,7 @@ const openShareDialog = (item: { report: Report }): void => {
 
       <template #no-data>
         Your uploads will appear here. See our
-        <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a
-        report.
+        <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a report.
       </template>
     </v-data-table>
 
@@ -140,16 +136,8 @@ const openShareDialog = (item: { report: Report }): void => {
       @open:delete="deleteDialog = true"
     />
 
-    <uploads-table-delete-dialog
-      v-if="selectedReport"
-      v-model:open="deleteDialog"
-      :report="selectedReport"
-    />
+    <uploads-table-delete-dialog v-if="selectedReport" v-model:open="deleteDialog" :report="selectedReport" />
 
-    <uploads-table-share-dialog
-      v-if="selectedReport"
-      v-model:open="shareDialog"
-      :report="selectedReport"
-    />
+    <uploads-table-share-dialog v-if="selectedReport" v-model:open="shareDialog" :report="selectedReport" />
   </div>
 </template>

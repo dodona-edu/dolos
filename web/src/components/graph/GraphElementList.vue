@@ -1,10 +1,5 @@
 <template>
-  <v-table
-    class="graph-list"
-    fixed-header
-    :height="props.maxHeight"
-    density="compact"
-  >
+  <v-table class="graph-list" fixed-header :height="props.maxHeight" density="compact">
     <thead>
       <tr>
         <th>Submission</th>
@@ -26,9 +21,7 @@
           <td class="d-flex align-center">
             <label-dot :file="file" />
 
-            <span class="ml-2">{{
-              file.extra.fullName ?? file.shortPath
-            }}</span>
+            <span class="ml-2">{{ file.extra.fullName ?? file.shortPath }}</span>
           </td>
 
           <td v-if="hasTimestamps">
@@ -62,9 +55,7 @@ const { hasTimestamps } = storeToRefs(useFileStore());
 // List of files in the cluster.
 // Sorted by timestamp.
 const files = computed(() => {
-  return getClusterElementsArray(props.cluster).sort(
-    timestampSort<File>((f) => f.extra.timestamp || new Date()),
-  );
+  return getClusterElementsArray(props.cluster).sort(timestampSort<File>((f) => f.extra.timestamp || new Date()));
 });
 </script>
 

@@ -17,10 +17,7 @@ export function optionalString(value: unknown): string | undefined {
  *
  * @throws {Error} When the JSON is not an array or an element fails the check.
  */
-export function parseJsonArray<T>(
-  json: string,
-  isElement: (value: unknown) => value is T,
-): T[] {
+export function parseJsonArray<T>(json: string, isElement: (value: unknown) => value is T): T[] {
   const value: unknown = JSON.parse(json);
   if (!Array.isArray(value) || !value.every(isElement)) {
     throw new Error("The JSON value is not an array of the expected type.");

@@ -9,21 +9,15 @@
         />
 
         <div class="pb-4">
-          <h2 class="heading-title">
-            Submission by {{ file.extra.fullName ?? file.shortPath }}
-          </h2>
-          <div class="heading-subtitle text-medium-emphasis">
-            Relevant information about the current submission.
-          </div>
+          <h2 class="heading-title">Submission by {{ file.extra.fullName ?? file.shortPath }}</h2>
+          <div class="heading-subtitle text-medium-emphasis">Relevant information about the current submission.</div>
         </div>
 
         <v-row>
           <v-col cols="12" md="8">
             <v-card>
               <v-card-title>Compare</v-card-title>
-              <v-card-subtitle class="pb-2">
-                Compare this submission with other submissions
-              </v-card-subtitle>
+              <v-card-subtitle class="pb-2"> Compare this submission with other submissions </v-card-subtitle>
 
               <submissions-pairs-table :file="file" />
             </v-card>
@@ -34,23 +28,16 @@
                 Visual representation of which submission was submitted first.
               </v-card-subtitle>
 
-              <v-card-text v-if="!cluster">
-                Submission is not part of any cluster.
-              </v-card-text>
+              <v-card-text v-if="!cluster"> Submission is not part of any cluster. </v-card-text>
 
               <v-card-text v-else-if="!hasTimestamps">
                 <div class="d-flex align-center info-text">
                   <v-icon color="info">mdi-information</v-icon>
 
                   <span class="ml-2">
-                    The dataset you analyzed did not contain timestamps, so some
-                    visualizations will not be available. Learn how to add
-                    metadata
-                    <a
-                      href="https://dolos.ugent.be/guide/dodona.html"
-                      target="_blank"
-                      >here</a
-                    >.
+                    The dataset you analyzed did not contain timestamps, so some visualizations will not be available.
+                    Learn how to add metadata
+                    <a href="https://dolos.ugent.be/guide/dodona.html" target="_blank">here</a>.
                   </span>
                 </div>
               </v-card-text>
@@ -69,9 +56,7 @@
 
             <v-card class="mt-4">
               <v-card-title>Code viewer</v-card-title>
-              <v-card-subtitle class="pb-2">
-                View the code of this submission.
-              </v-card-subtitle>
+              <v-card-subtitle class="pb-2"> View the code of this submission. </v-card-subtitle>
 
               <submission-code class="submission-code" :file="file" />
             </v-card>
@@ -100,12 +85,8 @@
 
             <v-card class="mt-4">
               <v-card-title>Cluster Graph</v-card-title>
-              <v-card-subtitle>
-                Visual representation of submissions in the same cluster.
-              </v-card-subtitle>
-              <v-card-text v-if="!cluster">
-                Submission is not part of any cluster.
-              </v-card-text>
+              <v-card-subtitle> Visual representation of submissions in the same cluster. </v-card-subtitle>
+              <v-card-text v-if="!cluster"> Submission is not part of any cluster. </v-card-text>
               <v-card-text v-else>
                 <div class="submission-graph">
                   <graph-canvas
@@ -129,8 +110,7 @@
             <v-card class="mt-4">
               <v-card-title>Similarity histogram</v-card-title>
               <v-card-subtitle>
-                Highest similarity of this submission (red) compared to the
-                highest similarity of other submissions.
+                Highest similarity of this submission (red) compared to the highest similarity of other submissions.
               </v-card-subtitle>
               <v-card-text>
                 <submission-histogram field="similarity" :file="file" />
@@ -140,8 +120,7 @@
             <v-card class="mt-4">
               <v-card-title>Longest fragment histogram</v-card-title>
               <v-card-subtitle>
-                Longest fragment of this submission (red) compared to the
-                longest fragment of other submissions.
+                Longest fragment of this submission (red) compared to the longest fragment of other submissions.
               </v-card-subtitle>
               <v-card-text>
                 <submission-histogram field="longestFragment" :file="file" />

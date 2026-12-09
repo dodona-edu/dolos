@@ -19,9 +19,7 @@ export function createTooltips(
       tooltip.hide();
     }
   };
-  return (
-    selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>,
-  ) => {
+  return (selection: d3.Selection<HTMLCanvasElement, D3Node, null, undefined>) => {
     selection
       .on("mouseover", showTooltip)
       .on("mousemove", showTooltip)
@@ -39,20 +37,13 @@ interface DragSubjectEvent {
   sourceEvent: MouseEvent;
 }
 
-export function createDrag(
-  simulation: Simulation,
-): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
+export function createDrag(simulation: Simulation): d3.DragBehavior<HTMLCanvasElement, D3Node, D3Node> {
   let startX: number;
   let startY: number;
 
   return d3
     .drag<HTMLCanvasElement, D3Node, D3Node>()
-    .subject((event: DragSubjectEvent) =>
-      simulation.findNode(
-        event.sourceEvent.offsetX,
-        event.sourceEvent.offsetY,
-      )!,
-    )
+    .subject((event: DragSubjectEvent) => simulation.findNode(event.sourceEvent.offsetX, event.sourceEvent.offsetY)!)
     .on("start", (event: DragEvent) => {
       startX = event.subject.x;
       startY = event.subject.y;
@@ -67,8 +58,7 @@ export function createDrag(
     .on("end", (event: DragEvent) => {
       const dx = event.x - startX;
       const dy = event.y - startY;
-      if (dx * dx + dy * dy > 1 && !event.active && !simulation.paused.value)
-        simulation.reheat();
+      if (dx * dx + dy * dy > 1 && !event.active && !simulation.paused.value) simulation.reheat();
       event.subject.fx = null;
       event.subject.fy = null;
     });

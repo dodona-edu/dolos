@@ -31,18 +31,13 @@ export const useReportsStore = defineStore("reports", () => {
   const MAX_POLLS = 90; // Default execution timeout is 60s
   const POLLING_INTERVAL_MS = 1000;
   const polling = ref<Map<string, number>>(new Map());
-  const pollingInterval = shallowRef<ReturnType<typeof setInterval> | null>(
-    null,
-  );
+  const pollingInterval = shallowRef<ReturnType<typeof setInterval> | null>(null);
 
   function startPolling(report: Report) {
     polling.value.set(report.id, 0);
     if (pollingInterval.value == null) {
       // poll() handles its own errors.
-      pollingInterval.value = setInterval(
-        () => void poll(),
-        POLLING_INTERVAL_MS,
-      );
+      pollingInterval.value = setInterval(() => void poll(), POLLING_INTERVAL_MS);
     }
   }
 
@@ -76,11 +71,7 @@ export const useReportsStore = defineStore("reports", () => {
   }
 
   // Upload a new report
-  async function uploadReport(
-    name: string,
-    file: File,
-    language?: string,
-  ): Promise<Report> {
+  async function uploadReport(name: string, file: File, language?: string): Promise<Report> {
     const data = new FormData();
     data.append("dataset[zipfile]", file);
     data.append("dataset[name]", name);
@@ -88,15 +79,10 @@ export const useReportsStore = defineStore("reports", () => {
       data.append("dataset[programming_language]", language);
     }
 
-    const response = await axios.post<ReportResponse>(
-      `${import.meta.env.VITE_API_URL}/reports`,
-      data,
-    );
+    const response = await axios.post<ReportResponse>(`${import.meta.env.VITE_API_URL}/reports`, data);
 
     if (response.status !== 201) {
-      throw new Error(
-        `HTTP error while uploading report: ${response.statusText}`,
-      );
+      throw new Error(`HTTP error while uploading report: ${response.statusText}`);
     }
 
     const slug = findNextSlug(name);
@@ -112,9 +98,7 @@ export const useReportsStore = defineStore("reports", () => {
     const url = getReportUrlById(reportId);
     const response = await axios.get<ReportResponse>(url);
     if (response.status !== 200) {
-      throw new Error(
-        `HTTP error while fetching shared report: ${response.statusText}`,
-      );
+      throw new Error(`HTTP error while fetching shared report: ${response.statusText}`);
     }
     const slug = findNextSlug(response.data.name);
     const report = Report.fromResponse(response.data, slug, true);
@@ -136,11 +120,7 @@ export const useReportsStore = defineStore("reports", () => {
       previous.status = "api_error";
       report = previous;
     } else {
-      report = Report.fromResponse(
-        response.data,
-        previous.slug,
-        previous.fromSharing,
-      );
+      report = Report.fromResponse(response.data, previous.slug, previous.fromSharing);
     }
     reports.value[existing] = report;
 

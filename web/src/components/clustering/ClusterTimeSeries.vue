@@ -5,14 +5,7 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  shallowRef,
-  watch,
-  toRef,
-  onMounted,
-  onUnmounted,
-  computed,
-} from "vue";
+import { shallowRef, watch, toRef, onMounted, onUnmounted, computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useSettingsStore } from "@/stores/report";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
@@ -64,9 +57,7 @@ const margin = {
 // Container size
 const size = useElementSize(timeseriesElement);
 // Width & height
-const width = computed(
-  () => (props.width ?? size.width.value) - margin.left - margin.right,
-);
+const width = computed(() => (props.width ?? size.width.value) - margin.left - margin.right);
 const height = computed(() => props.height - margin.top - margin.bottom);
 
 // Timeseries D3
@@ -76,9 +67,7 @@ const timeseriesContent = timeseries.append("g");
 // Selected outline
 
 // Node cursor
-const nodeCursor = computed(() =>
-  props.nodeClickable ? "pointer" : "default",
-);
+const nodeCursor = computed(() => (props.nodeClickable ? "pointer" : "default"));
 
 // Node tooltip
 const tooltip = useD3Tooltip({ relativeToMouse: true });
@@ -105,10 +94,7 @@ const draw = (): void => {
   timeseries
     .attr("width", width.value + margin.left + margin.right)
     .attr("height", height.value + margin.top + margin.bottom);
-  timeseriesContent.attr(
-    "transform",
-    "translate(" + margin.left + "," + margin.top + ")",
-  );
+  timeseriesContent.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
   // Clear the timeseries.
   timeseriesContent.selectAll("*").remove();
@@ -116,12 +102,7 @@ const draw = (): void => {
   // Add the x-axis.
   const xScale = d3
     .scaleTime<number, number>()
-    .domain(
-      d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [
-        Date,
-        Date,
-      ],
-    )
+    .domain(d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [Date, Date])
     .range([0, width.value]);
   const xAxis = timeseriesContent
     .append("g")
@@ -181,14 +162,7 @@ const draw = (): void => {
   // Add simulation
   simulation.value = d3
     .forceSimulation<TimeDataType>(files)
-    .force(
-      "x",
-      d3
-        .forceX<TimeDataType>((d) =>
-          xScale(d?.file?.extra?.timestamp || new Date()),
-        )
-        .strength(1),
-    )
+    .force("x", d3.forceX<TimeDataType>((d) => xScale(d?.file?.extra?.timestamp || new Date())).strength(1))
     .force("y", d3.forceY(height.value / 2))
     .force("collision", d3.forceCollide().radius(5).strength(0.1))
     .alpha(1)

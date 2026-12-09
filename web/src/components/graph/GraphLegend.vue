@@ -1,9 +1,6 @@
 <template>
   <ul v-if="Object.values(legend).length > 0" class="legend">
-    <li
-      v-for="legendDatum of Object.values(legendValue).sort()"
-      :key="legendDatum.name"
-    >
+    <li v-for="legendDatum of Object.values(legendValue).sort()" :key="legendDatum.name">
       <label>
         <input
           v-model="legendDatum.selected"

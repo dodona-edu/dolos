@@ -5,12 +5,7 @@
 
     <!-- Options -->
     <div class="graph-options">
-      <v-btn
-        :color="graph.paused.value ? 'success' : 'warning'"
-        variant="text"
-        rounded
-        @click="onPauseClick"
-      >
+      <v-btn :color="graph.paused.value ? 'success' : 'warning'" variant="text" rounded @click="onPauseClick">
         <template v-if="graph.paused.value">
           <v-icon start>mdi-play-outline</v-icon>
           Resume
@@ -31,12 +26,7 @@ import { useElementSize, useVModel } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { File, Legend, Pair } from "@/api/models";
 import { Clustering, Cluster } from "@/util/clustering-algorithms/ClusterTypes";
-import {
-  useD3ForceGraph,
-  Node,
-  Edge,
-  Group,
-} from "@/composables/d3/useD3ForceGraph";
+import { useD3ForceGraph, Node, Edge, Group } from "@/composables/d3/useD3ForceGraph";
 import { useSettingsStore, useFileStore } from "@/stores/report";
 
 interface Props {
@@ -64,11 +54,7 @@ const props = withDefaults(defineProps<Props>(), {
   nodeSize: 7,
 });
 
-const emit = defineEmits([
-  "update:selectedNode",
-  "update:selectedCluster",
-  "click:node",
-]);
+const emit = defineEmits(["update:selectedNode", "update:selectedCluster", "click:node"]);
 
 const selectedNode = useVModel(props, "selectedNode", emit);
 const selectedCluster = useVModel(props, "selectedCluster", emit);
@@ -78,9 +64,7 @@ const container = shallowRef<HTMLElement>();
 // Container size
 const containerSize = useElementSize(container);
 const width = computed<number>(() => props.width ?? containerSize.width.value);
-const height = computed<number>(
-  () => props.height ?? containerSize.height.value,
-);
+const height = computed<number>(() => props.height ?? containerSize.height.value);
 
 const fileStore = useFileStore();
 const { cutoffDebounced } = storeToRefs(useSettingsStore());
@@ -134,12 +118,7 @@ watchEffect(() => {
   const fileIds = new Set(files.map((file) => file.id));
 
   const edges: Edge[] = pairs
-    .filter(
-      (pair) =>
-        pair.similarity >= cutoff &&
-        fileIds.has(pair.rightFile.id) &&
-        fileIds.has(pair.leftFile.id),
-    )
+    .filter((pair) => pair.similarity >= cutoff && fileIds.has(pair.rightFile.id) && fileIds.has(pair.leftFile.id))
     .map((pair) => ({
       id: pair.id,
       sourceId: pair.rightFile.id,
@@ -157,12 +136,7 @@ watchEffect(() => {
   const clusters: Group[] = [];
   clustersById = [];
   for (let i = 0; i < clustering.length; i++) {
-    const nodes = new Set(
-      Array.from(clustering[i]).flatMap((pair) => [
-        pair.rightFile.id,
-        pair.leftFile.id,
-      ]),
-    );
+    const nodes = new Set(Array.from(clustering[i]).flatMap((pair) => [pair.rightFile.id, pair.leftFile.id]));
     clusters.push({
       id: i,
       nodeIds: Array.from(nodes).filter((id) => fileIds.has(id)),
@@ -171,9 +145,7 @@ watchEffect(() => {
   }
 
   if (!showSingletons) {
-    const singletons = new Set(
-      edges.flatMap((edge) => [edge.sourceId, edge.targetId]),
-    );
+    const singletons = new Set(edges.flatMap((edge) => [edge.sourceId, edge.targetId]));
     nodes = nodes.filter((file) => singletons.has(file.id));
   }
 

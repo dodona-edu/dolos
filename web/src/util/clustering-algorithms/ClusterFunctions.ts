@@ -16,10 +16,7 @@ export function getClusterElementsArray(cluster: Cluster): File[] {
 }
 
 export function getAverageClusterSimilarity(cluster: Cluster): number {
-  return (
-    Array.from(cluster).reduce((s, edge) => s + edge.similarity, 0) /
-    cluster.size
-  );
+  return Array.from(cluster).reduce((s, edge) => s + edge.similarity, 0) / cluster.size;
 }
 
 /**
@@ -28,10 +25,7 @@ export function getAverageClusterSimilarity(cluster: Cluster): number {
  * @param similarity cutoff similarity that belongs to the graph. Default is 0: everything belongs to the graph.
  * @returns map of file => pair
  */
-export function getClusteringGraph(
-  pairs: Set<Pair>,
-  similarity = 0,
-): ClusteringGraph {
+export function getClusteringGraph(pairs: Set<Pair>, similarity = 0): ClusteringGraph {
   const map = new ListMap<number, Edge>();
   for (const pair of pairs) {
     if (pair.similarity >= similarity) {

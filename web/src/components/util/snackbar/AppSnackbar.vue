@@ -27,12 +27,7 @@ bus.on((event, payload) => {
     <span>{{ options?.message }}</span>
 
     <template #actions>
-      <v-btn
-        variant="text"
-        icon="mdi-close"
-        size="small"
-        @click="open = false"
-      />
+      <v-btn variant="text" icon="mdi-close" size="small" @click="open = false" />
     </template>
   </v-snackbar>
 </template>

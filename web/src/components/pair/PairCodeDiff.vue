@@ -40,14 +40,8 @@ const initialize = (): void => {
 
   // Monaco file models.
   const language = monacoLanguage(props.metadata.language);
-  const leftFileModel = monaco.editor.createModel(
-    props.pair.leftFile.content,
-    language,
-  );
-  const rightFileModel = monaco.editor.createModel(
-    props.pair.rightFile.content,
-    language,
-  );
+  const leftFileModel = monaco.editor.createModel(props.pair.leftFile.content, language);
+  const rightFileModel = monaco.editor.createModel(props.pair.rightFile.content, language);
 
   // Monaco diff editor
   editor.value = monaco.editor.createDiffEditor(editorElem.value, {
