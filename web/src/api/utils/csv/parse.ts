@@ -2,9 +2,7 @@ import { ParseRemoteConfig } from "papaparse";
 
 type CsvWorker = typeof import("../../workers/csv.worker");
 
-const csvWorker = new ComlinkWorker<CsvWorker>(
-  new URL("../../workers/csv.worker.ts", import.meta.url)
-);
+const csvWorker = new ComlinkWorker<CsvWorker>(new URL("../../workers/csv.worker.ts", import.meta.url));
 
 /**
  * Parse a remote CSV file into an array of objects.

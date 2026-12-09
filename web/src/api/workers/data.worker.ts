@@ -1,20 +1,9 @@
 import { fileToTokenizedFile } from "@/api/utils";
-import {
-  File,
-  Pair,
-  Kgram,
-  Metadata,
-  Fragment,
-  PairedOccurrence,
-  Hash,
-} from "@/api/models";
+import { File, Pair, Kgram, Metadata, Fragment, PairedOccurrence, Hash } from "@/api/models";
 import { Fragment as DolosFragment, FingerprintIndex, TokenizedFile, Pair as DolosPair } from "@dodona/dolos-core";
 
 // Parse a list of Dolos fragments into a list of fragment models.
-export function parseFragments(
-  dolosFragments: DolosFragment[],
-  kmersMap: Map<Hash, Kgram>
-): Fragment[] {
+export function parseFragments(dolosFragments: DolosFragment[], kmersMap: Map<Hash, Kgram>): Fragment[] {
   return dolosFragments.map((dolosFragment: DolosFragment): Fragment => {
     return {
       active: true,
@@ -56,7 +45,7 @@ function getIgnoredKgrams(reportPair: DolosPair, leftFile: TokenizedFile, rightF
 
   return {
     leftIgnoredKgrams,
-    rightIgnoredKgrams
+    rightIgnoredKgrams,
   };
 }
 
@@ -82,12 +71,12 @@ export function populateFragments(
     const ignored = fileToTokenizedFile(ignoredFile);
     index.addIgnoredFile(ignored);
   }
-  index.addIgnoredHashes(ignoredKgrams.map(k => k.hash));
+  index.addIgnoredHashes(ignoredKgrams.map((k) => k.hash));
   const reportPair = index.getPair(leftFile, rightFile);
 
   const kmersMap: Map<Hash, Kgram> = new Map();
   // kmers is sparse (indexed by id); forEach skips the holes.
-  kmers.forEach(kmer => kmersMap.set(kmer.hash, kmer));
+  kmers.forEach((kmer) => kmersMap.set(kmer.hash, kmer));
   const ignoredKgramsMap = getIgnoredKgrams(reportPair, leftFile, rightFile);
 
   pair.fragments = parseFragments(reportPair.buildFragments(), kmersMap);

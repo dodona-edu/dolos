@@ -3,9 +3,7 @@
     <label v-if="!compact" class="text-medium-emphasis">Threshold ≥ {{ (cutoff * 100).toFixed(0) }}%</label>
 
     <div class="d-flex justify-space-between align-center ga-2">
-      <span v-if="props.compact">
-        {{ (cutoff * 100).toFixed(0) }}%
-      </span>
+      <span v-if="props.compact"> {{ (cutoff * 100).toFixed(0) }}% </span>
       <v-slider
         v-model.number="cutoff"
         min="0.25"

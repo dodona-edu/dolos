@@ -2,11 +2,7 @@ import { File, Pair } from "@/api/models";
 import { getClusterElements, getClusteringGraph } from "./ClusterFunctions";
 import { Cluster, Clustering, ClusteringGraph } from "./ClusterTypes";
 
-export function singleLinkageCluster(
-  pairs: Pair[],
-  files: File[],
-  similarity: number
-): Clustering {
+export function singleLinkageCluster(pairs: Pair[], files: File[], similarity: number): Clustering {
   const clusterGraph = getClusteringGraph(new Set(pairs), similarity);
   const alreadySeenFileSet = new Set<number>();
 
@@ -21,7 +17,7 @@ export function singleLinkageCluster(
       // If it's actually connected to something, add it to the clusters list
       if (getClusterElements(cluster).size > 1) {
         clusters.push(cluster);
-        getClusterElements(cluster).forEach(el => alreadySeenFileSet.add(el.id));
+        getClusterElements(cluster).forEach((el) => alreadySeenFileSet.add(el.id));
       }
     }
   }
@@ -33,20 +29,20 @@ function exploreCluster(
   currentNode: number,
   graph: ClusteringGraph,
   similarity: number,
-  currentCluster?: Cluster
+  currentCluster?: Cluster,
 ): Cluster {
   const cluster = currentCluster ?? new Set();
 
   // Find applicable neighbours and add them
   const neighbours = graph
     .get(currentNode)
-    ?.filter(nb => !cluster.has(nb)) // no double edges
-    .filter(nb => nb.similarity >= similarity); // above minimum similarity
+    ?.filter((nb) => !cluster.has(nb)) // no double edges
+    .filter((nb) => nb.similarity >= similarity); // above minimum similarity
 
-  neighbours?.forEach(n => cluster.add(n));
+  neighbours?.forEach((n) => cluster.add(n));
 
   // Continue cluster exploration with newly found neighbours
-  neighbours?.forEach(n => {
+  neighbours?.forEach((n) => {
     exploreCluster(n.leftFile.id, graph, similarity, cluster);
     exploreCluster(n.rightFile.id, graph, similarity, cluster);
   });

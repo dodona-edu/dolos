@@ -16,6 +16,15 @@ export default withVueTs(
   vueTsConfigs.recommendedTypeChecked,
   pluginVuetify.configs["flat/recommended-v4"],
   {
+    name: "app/vue-rules",
+    files: ["**/*.vue"],
+    rules: {
+      "vue/block-lang": ["error", { script: { lang: "ts" } }],
+      "vue/component-api-style": ["error", ["script-setup"]],
+      "vue/no-unused-properties": "error",
+    },
+  },
+  {
     ...pluginVitest.configs.recommended,
     files: ["src/**/*.{test,spec}.ts"],
   },

@@ -12,10 +12,24 @@ export const DEFAULT_LABEL: Label = {
 };
 
 const COLOR_CATEGORY20 = [
-  "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-  "#8c564b", "#e377c2", "#bcbd22", "#17becf", "#aec7e8",
-  "#ffbb78", "#98df8a", "#ff9896", "#c5b0d5", "#c49c94",
-  "#f7b6d2", "#dbdb8d", "#9edae5",
+  "#1f77b4",
+  "#ff7f0e",
+  "#2ca02c",
+  "#d62728",
+  "#9467bd",
+  "#8c564b",
+  "#e377c2",
+  "#bcbd22",
+  "#17becf",
+  "#aec7e8",
+  "#ffbb78",
+  "#98df8a",
+  "#ff9896",
+  "#c5b0d5",
+  "#c49c94",
+  "#f7b6d2",
+  "#dbdb8d",
+  "#9edae5",
 ];
 
 /**
@@ -58,11 +72,13 @@ function isString(value: unknown): value is string {
 }
 
 function isSelection(value: unknown): value is Selection {
-  return isRecord(value) &&
+  return (
+    isRecord(value) &&
     typeof value.startRow === "number" &&
     typeof value.startCol === "number" &&
     typeof value.endRow === "number" &&
-    typeof value.endCol === "number";
+    typeof value.endCol === "number"
+  );
 }
 
 export interface ParseFilesResult {
@@ -75,10 +91,13 @@ export interface ParseFilesResult {
 }
 
 export function parseFiles(fileData: FileRow[]): ParseFilesResult {
-  const randomName = (): string =>
-    uniqueNamesGenerator({ dictionaries: [names], length: 1 });
+  const randomName = (): string => uniqueNamesGenerator({ dictionaries: [names], length: 1 });
   const randomLabel = (): string =>
-    uniqueNamesGenerator({ dictionaries: [animals], style: "capital", length: 1 });
+    uniqueNamesGenerator({
+      dictionaries: [animals],
+      style: "capital",
+      length: 1,
+    });
 
   const timeOffset = Math.random() * 1000 * 60 * 60 * 24 * 20;
 
@@ -132,9 +151,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
         path: pseudoPath,
         shortPath: pseudoPath,
         fullName: pseudoName,
-        timestamp: timestamp
-          ? new Date(timestamp.getTime() - timeOffset)
-          : undefined,
+        timestamp: timestamp ? new Date(timestamp.getTime() - timeOffset) : undefined,
       },
       original: {
         path: row.path,
@@ -159,9 +176,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
   }
 
   // Assign colors and pseudo-labels alphabetically for consistency.
-  const sortedLabels = Object.values(labels).sort((a, b) =>
-    a.name.localeCompare(b.name)
-  );
+  const sortedLabels = Object.values(labels).sort((a, b) => a.name.localeCompare(b.name));
   for (let i = 0; i < sortedLabels.length; i++) {
     sortedLabels[i].color = COLOR_CATEGORY20[i % COLOR_CATEGORY20.length];
     sortedLabels[i].pseudoLabel = randomLabel();

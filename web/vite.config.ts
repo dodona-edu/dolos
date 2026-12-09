@@ -36,7 +36,7 @@ export default defineConfig((): UserConfig => {
     worker: {
       plugins: () => [
         // Comlink Plugin.
-        comlink()
+        comlink(),
       ],
     },
     resolve: {
@@ -45,14 +45,14 @@ export default defineConfig((): UserConfig => {
       },
     },
     server: {
-      port: 8080
+      port: 8080,
     },
     preview: {
-      port: 8080
+      port: 8080,
     },
     build: {
-      target: "esnext"
-    }
+      target: "esnext",
+    },
   };
   return config;
 });

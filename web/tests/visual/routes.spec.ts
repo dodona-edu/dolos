@@ -39,7 +39,12 @@ type Route = {
 const ROUTES: Route[] = [
   { name: "01-overview", hash: "#/", ready: ".hero-title" },
   { name: "02-pairs", hash: "#/pairs" },
-  { name: "03-pair", hash: "#/pairs/48730", ready: ".monaco-editor", maxDiffPixelRatio: 0.05 },
+  {
+    name: "03-pair",
+    hash: "#/pairs/48730",
+    ready: ".monaco-editor",
+    maxDiffPixelRatio: 0.05,
+  },
   { name: "04-submissions", hash: "#/submissions" },
   { name: "05-submission", hash: "#/submissions/1" },
   { name: "06-graph", hash: "#/graph", canvas: true },
@@ -88,7 +93,7 @@ async function waitForCanvasStable(page: Page): Promise<void> {
         prev = sig;
         return stable;
       },
-      { message: "canvas did not settle", intervals: [500], timeout: 20_000 }
+      { message: "canvas did not settle", intervals: [500], timeout: 20_000 },
     )
     .toBe(true);
 }
@@ -102,7 +107,7 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify(route.stubReport ?? {}),
-    })
+    }),
   );
 
   await page.goto(`/${route.hash}`);

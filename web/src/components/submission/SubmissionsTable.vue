@@ -35,12 +35,7 @@
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          :dense="props.dense"
-          progress
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" :dense="props.dense" progress dim-below-cutoff />
       </span>
     </template>
 
@@ -113,10 +108,12 @@ const searchValue = useVModel(props, "search", emit);
 // Table sort
 const sortBy = computed<DataTableSortItem[]>(() => {
   if (props.disableSorting) return [];
-  return [{
-    key: "similarity",
-    order: "desc",
-  }]
+  return [
+    {
+      key: "similarity",
+      order: "desc",
+    },
+  ];
 });
 
 // Table headers
@@ -200,4 +197,3 @@ const rowClicked = (e: Event, value: { item: { id: number } }): void => {
   void router.push({ name: "Submission", params: { fileId: value.item.id } });
 };
 </script>
-

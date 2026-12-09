@@ -3,12 +3,7 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  shallowRef,
-  computed,
-  watch,
-  onMounted,
-} from "vue";
+import { shallowRef, computed, watch, onMounted } from "vue";
 import { useElementSize } from "@vueuse/core";
 import { File } from "@/api/models";
 import { useD3Tooltip } from "@/composables";
@@ -48,17 +43,11 @@ const draw = (): void => {
   const widthNoOverlap = elementIdealWidth * props.currentFiles.length;
   const actualWidth = Math.min(widthNoOverlap, width.value - elementIdealWidth);
 
-  const scale = d3
-    .scaleLinear()
-    .domain([0, props.currentFiles.length])
-    .range([0, actualWidth]);
+  const scale = d3.scaleLinear().domain([0, props.currentFiles.length]).range([0, actualWidth]);
 
   // Create the groups.
   const groups = listContent
-    .attr(
-      "transform",
-      `translate(${elementIdealWidth / 2}, ${((elementIdealWidth) / 2) + 1.5})`
-    )
+    .attr("transform", `translate(${elementIdealWidth / 2}, ${elementIdealWidth / 2 + 1.5})`)
     .selectAll("g")
     .data(props.currentFiles)
     .enter()
@@ -100,7 +89,10 @@ const draw = (): void => {
 };
 
 // Update the list when the files change.
-watch(() => props.currentFiles, () => draw());
+watch(
+  () => props.currentFiles,
+  () => draw(),
+);
 // Update the list when the width changes.
 watch(width, () => draw());
 

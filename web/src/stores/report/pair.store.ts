@@ -2,20 +2,11 @@ import { defineStore } from "pinia";
 import { PairRow, parseCsv, parsePairs } from "@/api/utils";
 import { shallowRef, computed } from "vue";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
-import {
-  singleLinkageCluster
-} from "@/util/clustering-algorithms/SingleLinkageClustering";
-import {
-  useSettingsStore,
-  useFileStore,
-  useKgramStore,
-  useMetadataStore,
-} from "@/stores/report";
+import { singleLinkageCluster } from "@/util/clustering-algorithms/SingleLinkageClustering";
+import { useSettingsStore, useFileStore, useKgramStore, useMetadataStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
 import { File, Pair } from "@/api/models";
-import {
-  getClusterElements
-} from "@/util/clustering-algorithms/ClusterFunctions";
+import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunctions";
 
 /**
  * Store containing the pair data & helper functions.
@@ -62,13 +53,12 @@ export const usePairStore = defineStore("pairs", () => {
     return Object.values(pairsActiveById.value).sort((a, b) => b.similarity - a.similarity);
   });
 
-
   // If this store has been hydrated.
   const hydrated = shallowRef(false);
 
   // Data worker
   type DataWorker = typeof import("../../api/workers/data.worker");
-  const dataWorker = new ComlinkWorker<DataWorker>((new URL("../../api/workers/data.worker.ts", import.meta.url)));
+  const dataWorker = new ComlinkWorker<DataWorker>(new URL("../../api/workers/data.worker.ts", import.meta.url));
 
   // Fetch the pairs from the CSV file.
   async function fetch(): Promise<PairRow[]> {
@@ -94,7 +84,13 @@ export const usePairStore = defineStore("pairs", () => {
     const ignoredKgrams = kgramStore.ignoredKgrams;
     const ignoredFile = fileStore.ignoredFile;
 
-    const pairWithFragments = await dataWorker.populateFragments(pair, customOptions, kgrams, ignoredKgrams, ignoredFile);
+    const pairWithFragments = await dataWorker.populateFragments(
+      pair,
+      customOptions,
+      kgrams,
+      ignoredKgrams,
+      ignoredFile,
+    );
     pairsById.value[pair.id] = pairWithFragments;
     return pairWithFragments;
   }
@@ -111,7 +107,7 @@ export const usePairStore = defineStore("pairs", () => {
 
   // Clustering
   const clustering = computed(() =>
-    singleLinkageCluster(pairsActiveList.value, fileStore.filesActiveList, settingsStore.cutoffDebounced)
+    singleLinkageCluster(pairsActiveList.value, fileStore.filesActiveList, settingsStore.cutoffDebounced),
   );
 
   // Sorted Clustering
@@ -126,7 +122,7 @@ export const usePairStore = defineStore("pairs", () => {
 
     // Find a cluster that contains a pair that contains the file.
     return clustering.value.find((cluster) =>
-      [...cluster].some((pair) => pair.leftFile === file || pair.rightFile === file)
+      [...cluster].some((pair) => pair.leftFile === file || pair.rightFile === file),
     );
   }
 

@@ -34,10 +34,10 @@ export const useKgramStore = defineStore("kgrams", () => {
   // Parse the k-grams from a CSV string.
   function parse(
     kgramData: KgramRow[],
-    filesById: File[]
+    filesById: File[],
   ): {
-    kgrams: Kgram[],
-    ignored: Kgram[]
+    kgrams: Kgram[];
+    ignored: Kgram[];
   } {
     const kgrams: Kgram[] = [];
     const ignored: Kgram[] = [];
@@ -57,11 +57,10 @@ export const useKgramStore = defineStore("kgrams", () => {
       } else {
         kgrams[id] = kgram;
       }
-
     }
     return {
       kgrams,
-      ignored
+      ignored,
     };
   }
 
@@ -79,9 +78,7 @@ export const useKgramStore = defineStore("kgrams", () => {
   async function hydrate(): Promise<void> {
     // Make sure the file store is hydrated.
     if (!fileStore.hydrated) {
-      throw new Error(
-        "The file store must be hydrated before the kgram store."
-      );
+      throw new Error("The file store must be hydrated before the kgram store.");
     }
 
     const parsed = parse(await fetch(), fileStore.filesById);

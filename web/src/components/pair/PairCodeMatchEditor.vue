@@ -6,14 +6,7 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  ref,
-  shallowRef,
-  onMounted,
-  onUnmounted,
-  watch,
-  computed,
-} from "vue";
+import { ref, shallowRef, onMounted, onUnmounted, watch, computed } from "vue";
 import { Pair, Metadata, Fragment } from "@/api/models";
 import { useVModel } from "@vueuse/core";
 import * as monaco from "monaco-editor";
@@ -34,7 +27,6 @@ interface Selection {
   isWholeLine: boolean;
 }
 
-
 useMonacoEditorWorkers();
 
 const props = withDefaults(defineProps<Props>(), {});
@@ -50,8 +42,10 @@ const colors = {
 
 // File to display
 // Based on the pair & the given side.
-const file = computed(() => props.side === "left" ? props.pair.leftFile : props.pair.rightFile);
-const ignoredKgrams = computed(() => props.side === "left" ? props.pair.leftIgnoredKgrams : props.pair.rightIgnoredKgrams);
+const file = computed(() => (props.side === "left" ? props.pair.leftFile : props.pair.rightFile));
+const ignoredKgrams = computed(() =>
+  props.side === "left" ? props.pair.leftIgnoredKgrams : props.pair.rightIgnoredKgrams,
+);
 
 // List of matches, sorted on the start line & column.
 const matches = computed(() => {
@@ -60,8 +54,7 @@ const matches = computed(() => {
 
   return matches.sort(
     (a, b) =>
-      (a[props.side].startRow - b[props.side].startRow) * 10000 +
-      (a[props.side].startCol - b[props.side].startCol)
+      (a[props.side].startRow - b[props.side].startRow) * 10000 + (a[props.side].startCol - b[props.side].startCol),
   );
 });
 // Selected match
@@ -119,7 +112,7 @@ const scrollToMatch = (match: Fragment): void => {
       lineNumber: match[props.side].startRow,
       column: match[props.side].startCol,
     },
-    monaco.editor.ScrollType.Smooth
+    monaco.editor.ScrollType.Smooth,
   );
 };
 
@@ -197,51 +190,51 @@ const initializeSelections = (): void => {
 };
 
 const areRegionsEqual = (region1: Fragment["left"], region2: Fragment["left"]) => {
-  return region1.startRow === region2.startRow &&
-         region1.startCol === region2.startCol &&
-         region1.endRow === region2.endRow &&
-         region1.endCol === region2.endCol;
+  return (
+    region1.startRow === region2.startRow &&
+    region1.startCol === region2.startCol &&
+    region1.endRow === region2.endRow &&
+    region1.endCol === region2.endCol
+  );
 };
 
 const areMatchesEqual = (match1: Fragment | null, match2: Fragment | null) => {
   if (!match1 || !match2) return false;
 
-  return areRegionsEqual(match1.left, match2.left) &&
-         areRegionsEqual(match1.right, match2.right);
+  return areRegionsEqual(match1.left, match2.left) && areRegionsEqual(match1.right, match2.right);
 };
 
 // Initialize the editor decorations
 const initializeDecorations = (): void => {
   // Convert the selections into Monaco decorations.
   const decorationOptions = selections.value.map((selection) => {
-      const match = selection.match;
-      let classname = "highlight-match";
-      if (typeof match !== "string") {
-        if (areMatchesEqual(match, selectedMatch?.value)) classname += " highlight-match--selected";
-        else if (areMatchesEqual(match, hoveringMatch?.value)) classname += " highlight-match--hovering";
-      }
-      else if (match === "ignored") {
-        classname += " highlight-match--ignored";
-      }
+    const match = selection.match;
+    let classname = "highlight-match";
+    if (typeof match !== "string") {
+      if (areMatchesEqual(match, selectedMatch?.value)) classname += " highlight-match--selected";
+      else if (areMatchesEqual(match, hoveringMatch?.value)) classname += " highlight-match--hovering";
+    } else if (match === "ignored") {
+      classname += " highlight-match--ignored";
+    }
 
-      let color = colors.match;
-      if (typeof match !== "string") {
-        if (areMatchesEqual(match, selectedMatch?.value)) color = colors.matchSelected;
-        else if (areMatchesEqual(match, hoveringMatch?.value)) color = colors.matchHovering;
-      }
+    let color = colors.match;
+    if (typeof match !== "string") {
+      if (areMatchesEqual(match, selectedMatch?.value)) color = colors.matchSelected;
+      else if (areMatchesEqual(match, hoveringMatch?.value)) color = colors.matchHovering;
+    }
 
-      return {
-        range: selection.range,
-        options: {
-          isWholeLine: selection.isWholeLine,
-          className: classname,
-          overviewRuler: {
-            position: monaco.editor.OverviewRulerLane.Full,
-            color,
-          },
+    return {
+      range: selection.range,
+      options: {
+        isWholeLine: selection.isWholeLine,
+        className: classname,
+        overviewRuler: {
+          position: monaco.editor.OverviewRulerLane.Full,
+          color,
         },
-      };
-    });
+      },
+    };
+  });
 
   if (decorations.value) {
     decorations.value.set(decorationOptions);
@@ -266,7 +259,7 @@ const initialize = (): void => {
     contextmenu: false,
     minimap: {
       enabled: false,
-    }
+    },
   });
 
   // Initialize the selections.
@@ -318,7 +311,7 @@ const initialize = (): void => {
       scrollToMatch(nextMatch);
       // Set the selected match.
       selectedMatch.value = nextMatch ?? null;
-    }
+    },
   });
 
   // Allow using the shift+tab key to cycle through the matches, in reverse.
@@ -337,7 +330,7 @@ const initialize = (): void => {
       scrollToMatch(prevMatch);
       // Set the selected match.
       selectedMatch.value = prevMatch ?? null;
-    }
+    },
   });
 };
 
@@ -363,7 +356,7 @@ watch(
   () => {
     destroy();
     initialize();
-  }
+  },
 );
 
 // When the selected match changes, update the decorations.

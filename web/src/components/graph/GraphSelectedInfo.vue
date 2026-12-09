@@ -23,10 +23,7 @@
               </div>
             </v-list-item>
 
-            <v-list-item
-              v-if="selectedNodeTimestamp"
-              class="selected-info-list-item"
-            >
+            <v-list-item v-if="selectedNodeTimestamp" class="selected-info-list-item">
               <v-icon start>mdi-clock-outline</v-icon>
               <span>{{ selectedNodeTimestamp }}</span>
             </v-list-item>
@@ -34,11 +31,7 @@
 
           <v-card-actions>
             <v-spacer />
-            <v-btn
-              color="primary"
-              variant="text"
-              :to="{ name: 'Submission', params: { fileId: selectedNode.id } }"
-            >
+            <v-btn color="primary" variant="text" :to="{ name: 'Submission', params: { fileId: selectedNode.id } }">
               View submission
               <v-icon end>mdi-chevron-right</v-icon>
             </v-btn>
@@ -64,10 +57,7 @@
             </v-list-item>
           </v-list>
 
-          <graph-element-list
-            :cluster="selectedCluster"
-            max-height="30vh"
-          />
+          <graph-element-list :cluster="selectedCluster" max-height="30vh" />
 
           <v-card-actions>
             <v-spacer />
@@ -119,9 +109,7 @@ const props = withDefaults(defineProps<Props>(), {
   selectedCluster: undefined,
 });
 
-const { clusterFilesSet, clusterAverageSimilarity } = useCluster(
-  toRef(props, "selectedCluster")
-);
+const { clusterFilesSet, clusterAverageSimilarity } = useCluster(toRef(props, "selectedCluster"));
 
 // Timestamp of the selected node.
 const selectedNodeTimestamp = computed(() => {
@@ -140,8 +128,7 @@ const selectedNodeLegend = computed(() => {
 const selectedClusterIndex = computed(() => {
   if (!props.selectedCluster) return 0;
 
-  const sortFn = (a: Cluster, b: Cluster): number =>
-    getClusterElements(b).size - getClusterElements(a).size;
+  const sortFn = (a: Cluster, b: Cluster): number => getClusterElements(b).size - getClusterElements(a).size;
   const sortedClustering = Array.from(props.currentClustering).sort(sortFn);
   return sortedClustering.indexOf(props.selectedCluster);
 });

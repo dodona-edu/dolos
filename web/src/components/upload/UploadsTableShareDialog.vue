@@ -17,9 +17,7 @@ const emit = defineEmits(["update:open", "update:reports"]);
 const router = useRouter();
 const reports = useReportsStore();
 
-const reportShareRoute = computed(() =>
-  reports.getReportShareRouteById(props.report.id)
-);
+const reportShareRoute = computed(() => reports.getReportShareRouteById(props.report.id));
 
 const open = useVModel(props, "open", emit);
 const snackbar = useSnackbar();

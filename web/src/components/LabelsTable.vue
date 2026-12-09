@@ -24,13 +24,7 @@
           </td>
 
           <td class="text-end">
-            <v-switch
-              v-model="label.selected"
-              color="primary"
-              density="compact"
-              inset
-              hide-details
-            />
+            <v-switch v-model="label.selected" color="primary" density="compact" inset hide-details />
           </td>
         </tr>
       </template>
@@ -38,11 +32,8 @@
       <template v-else>
         <tr>
           <td colspan="3" class="py-4">
-            The dataset you analyzed did not contain labels. Learn how to add
-            metadata
-            <a href="https://dolos.ugent.be/guide/dodona.html" target="_blank"
-              >here</a
-            >.
+            The dataset you analyzed did not contain labels. Learn how to add metadata
+            <a href="https://dolos.ugent.be/guide/dodona.html" target="_blank">here</a>.
           </td>
         </tr>
       </template>

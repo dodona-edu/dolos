@@ -8,5 +8,5 @@ const pair = usePairStore();
 
 <template>
   <PairView v-if="pair.hasOnlyOnePair" :pair-id="String(pair.onlyPair?.id)" />
-  <OverviewView v-else />   
+  <OverviewView v-else />
 </template>

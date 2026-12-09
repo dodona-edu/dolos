@@ -1,9 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  getClusterElements,
-  getAverageClusterSimilarity,
-  getClusteringGraph,
-} from "./ClusterFunctions";
+import { getClusterElements, getAverageClusterSimilarity, getClusteringGraph } from "./ClusterFunctions";
 import { Cluster } from "./ClusterTypes";
 import { createFile, createPair } from "@/test/fixtures";
 
@@ -13,10 +9,7 @@ const f3 = createFile(3);
 
 describe("getClusterElements", () => {
   it("collects the unique files on both sides of each pair", () => {
-    const cluster: Cluster = new Set([
-      createPair(1, f1, f2, 0.5),
-      createPair(2, f2, f3, 0.6),
-    ]);
+    const cluster: Cluster = new Set([createPair(1, f1, f2, 0.5), createPair(2, f2, f3, 0.6)]);
     const elements = getClusterElements(cluster);
     expect(elements).toEqual(new Set([f1, f2, f3]));
   });
@@ -24,10 +17,7 @@ describe("getClusterElements", () => {
 
 describe("getAverageClusterSimilarity", () => {
   it("averages the similarity over all pairs in the cluster", () => {
-    const cluster: Cluster = new Set([
-      createPair(1, f1, f2, 0.4),
-      createPair(2, f2, f3, 0.6),
-    ]);
+    const cluster: Cluster = new Set([createPair(1, f1, f2, 0.4), createPair(2, f2, f3, 0.6)]);
     expect(getAverageClusterSimilarity(cluster)).toBeCloseTo(0.5, 6);
   });
 });

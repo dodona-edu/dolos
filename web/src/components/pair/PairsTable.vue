@@ -11,10 +11,7 @@
     @click:row="rowClicked"
   >
     <template #item.similarity="{ item }">
-      <similarity-display
-        :similarity="+item.similarity"
-        progress
-      />
+      <similarity-display :similarity="+item.similarity" progress />
     </template>
   </v-data-table>
 </template>
@@ -43,10 +40,12 @@ const router = useRouter();
 const searchValue = useVModel(props, "search", emit);
 
 // Table sort
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: "similarity",
-  order: "desc",
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "similarity",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed<DataTableHeader[]>(() => [
@@ -58,11 +57,13 @@ const headers = computed<DataTableHeader[]>(() => [
 ]);
 
 // Footer props
-const footerProps = computed(() => { return {
-  itemsPerPageOptions: [props.itemsPerPage, 25, 50, 100, -1],
-  showCurrentPage: true,
-  showFirstLastPage: true,
-}});
+const footerProps = computed(() => {
+  return {
+    itemsPerPageOptions: [props.itemsPerPage, 25, 50, 100, -1],
+    showCurrentPage: true,
+    showFirstLastPage: true,
+  };
+});
 
 interface PairItem {
   pair: Pair;
@@ -94,11 +95,14 @@ onMounted(() => calculateItems());
 // Calculate the items when the pairs change.
 watch(
   () => props.pairs,
-  () => calculateItems()
+  () => calculateItems(),
 );
 
 // When a row is clicked.
 const rowClicked = (e: Event, value: { item: PairItem }): void => {
-  void router.push({ name: "Pair", params: { pairId: String(value.item.pair.id) } });
+  void router.push({
+    name: "Pair",
+    params: { pairId: String(value.item.pair.id) },
+  });
 };
 </script>

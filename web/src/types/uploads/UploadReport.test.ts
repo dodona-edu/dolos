@@ -14,7 +14,7 @@ describe("Report", () => {
         error: null,
       },
       "shared",
-      true
+      true,
     );
 
     const [restored] = Report.arrayFromSerialized(JSON.stringify([report]));

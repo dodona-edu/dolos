@@ -1,25 +1,21 @@
-import type {  Edge, Node, D3Node, Group } from "@/composables/d3/graph/data";
+import type { Edge, Node, D3Node, Group } from "@/composables/d3/graph/data";
 import { onMounted, onUnmounted, ShallowRef, Ref, shallowRef } from "vue";
 import { useDebounceFn, useEventListener } from "@vueuse/core";
 import * as d3 from "d3";
 import { Data } from "@/composables/d3/graph/data";
 import { createSimulation } from "@/composables/d3/graph/simulation";
 import { seedClusterLayout } from "@/composables/d3/graph/layout";
-import {
-  createDrag,
-  createSelect,
-  createTooltips
-} from "@/composables/d3/graph/interaction";
+import { createDrag, createSelect, createTooltips } from "@/composables/d3/graph/interaction";
 
 export { Node, Edge, Group };
 
 interface D3ForceGraphOptions {
-  nodeSize: Ref<number>,
+  nodeSize: Ref<number>;
   container: ShallowRef<HTMLElement | undefined>;
   nodeTooltip: Ref<boolean>;
   onNodeClick?: (node: Node) => void;
-  width: Ref<number>,
-  height: Ref<number>,
+  width: Ref<number>;
+  height: Ref<number>;
 }
 
 interface D3ForceGraph {
@@ -29,13 +25,11 @@ interface D3ForceGraph {
   selectedGroup: ShallowRef<Group | undefined>;
 }
 
-
 export function useD3ForceGraph(options: D3ForceGraphOptions): D3ForceGraph {
   const data = new Data();
   const context: CanvasRenderingContext2D = document.createElement("canvas").getContext("2d")!;
 
   const simulation = createSimulation(context, data);
-
 
   const selectedNode = shallowRef();
   const selectedGroup = shallowRef();

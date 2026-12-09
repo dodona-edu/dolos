@@ -1,7 +1,7 @@
 <template>
-    <span class="label" :style="style">
-      {{ label }}
-    </span>
+  <span class="label" :style="style">
+    {{ label }}
+  </span>
 </template>
 
 <script lang="ts" setup>

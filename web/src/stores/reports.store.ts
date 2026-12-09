@@ -1,11 +1,10 @@
-import {Report, ReportResponse} from "@/types/uploads/UploadReport";
-import {useLocalStorage} from "@vueuse/core";
-import {defineStore} from "pinia";
-import {computed, onMounted, ref, shallowRef} from "vue";
-import {useRoute} from "vue-router";
+import { Report, ReportResponse } from "@/types/uploads/UploadReport";
+import { useLocalStorage } from "@vueuse/core";
+import { defineStore } from "pinia";
+import { computed, onMounted, ref, shallowRef } from "vue";
+import { useRoute } from "vue-router";
 import slugify from "slugify";
 import axios from "axios";
-
 
 export const useReportsStore = defineStore("reports", () => {
   // List of uploaded reports in localstorage.
@@ -13,7 +12,7 @@ export const useReportsStore = defineStore("reports", () => {
     serializer: {
       read: (v: string) => Report.arrayFromSerialized(v),
       write: (v: Report[]) => JSON.stringify(v),
-    }
+    },
   });
 
   function findNextSlug(name: string) {
@@ -22,8 +21,8 @@ export const useReportsStore = defineStore("reports", () => {
 
     let i = 1;
     while (reports.value.find((r) => r.slug === slug)) {
-        i += 1;
-        slug = `${base}-${i}`;
+      i += 1;
+      slug = `${base}-${i}`;
     }
 
     return slug;
@@ -80,10 +79,7 @@ export const useReportsStore = defineStore("reports", () => {
       data.append("dataset[programming_language]", language);
     }
 
-    const response = await axios.post<ReportResponse>(
-      `${import.meta.env.VITE_API_URL}/reports`,
-      data
-    );
+    const response = await axios.post<ReportResponse>(`${import.meta.env.VITE_API_URL}/reports`, data);
 
     if (response.status !== 201) {
       throw new Error(`HTTP error while uploading report: ${response.statusText}`);
@@ -189,7 +185,7 @@ export const useReportsStore = defineStore("reports", () => {
         markApiError(report.id, error);
       }
     }
-    const pending = reports.value.filter(report => !report.hasFinalStatus());
+    const pending = reports.value.filter((report) => !report.hasFinalStatus());
     for (const report of pending) {
       startPolling(report);
     }

@@ -21,10 +21,12 @@ const reports = useReportsStore();
 const search = useVModel(props, "search", emit);
 
 // Table sort.
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: "date",
-  order: "desc"
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "date",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed<DataTableHeader[]>(() => [
@@ -44,13 +46,13 @@ const items = computed(() =>
     report: report,
     isFromSharing: report.fromSharing,
     done: report.hasFinalStatus(),
-  }))
+  })),
 );
 
 const selectedReportId = ref<string | undefined>();
 const selectedReport = computed(() => {
   if (selectedReportId.value) {
-    return reports.getReportById(selectedReportId.value)
+    return reports.getReportById(selectedReportId.value);
   } else {
     return undefined;
   }
@@ -96,7 +98,7 @@ const openShareDialog = (item: { report: Report }): void => {
       </template>
 
       <template #item.date="{ item }">
-        <file-timestamp :timestamp="item.date" long/>
+        <file-timestamp :timestamp="item.date" long />
       </template>
 
       <!-- Actions -->
@@ -121,8 +123,8 @@ const openShareDialog = (item: { report: Report }): void => {
       </template>
 
       <template #no-data>
-        Your uploads will appear here.
-        See our <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a report.
+        Your uploads will appear here. See our
+        <a href="https://dolos.ugent.be/try/">demo</a> page for an example of a report.
       </template>
     </v-data-table>
 
@@ -134,16 +136,8 @@ const openShareDialog = (item: { report: Report }): void => {
       @open:delete="deleteDialog = true"
     />
 
-    <uploads-table-delete-dialog
-      v-if="selectedReport"
-      v-model:open="deleteDialog"
-      :report="selectedReport"
-    />
+    <uploads-table-delete-dialog v-if="selectedReport" v-model:open="deleteDialog" :report="selectedReport" />
 
-    <uploads-table-share-dialog
-      v-if="selectedReport"
-      v-model:open="shareDialog"
-      :report="selectedReport"
-    />
+    <uploads-table-share-dialog v-if="selectedReport" v-model:open="shareDialog" :report="selectedReport" />
   </div>
 </template>

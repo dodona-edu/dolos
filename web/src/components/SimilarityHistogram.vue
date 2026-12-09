@@ -40,7 +40,7 @@ const binsData = computed(() =>
       return score.longestFragmentScore?.longestFragmentWrtSize || 0;
     }
     return 0;
-  })
+  }),
 );
 
 // Name of the field.
@@ -143,17 +143,12 @@ const draw = (): void => {
       .enter()
       .append("rect")
       .attr("x", 1)
-      .attr(
-        "transform",
-        (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")"
-      )
+      .attr("transform", (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")")
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
       .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
       .style("cursor", "pointer")
-      .on("mouseover", (e: MouseEvent, d) =>
-        tooltip.onMouseOver(e, tooltipMessage(d))
-      )
+      .on("mouseover", (e: MouseEvent, d) => tooltip.onMouseOver(e, tooltipMessage(d)))
       .on("mousemove", (e: MouseEvent) => tooltip.onMouseMove(e))
       .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e))
       .on("click", (_: MouseEvent, d) => {
@@ -235,7 +230,7 @@ const draw = (): void => {
       .attr("stroke-width", 1)
       .attr("pointer-events", "none")
       .attr("z-index", 2);
-    
+
     // Line text
     if (props.lineText) {
       histogramChart
@@ -263,7 +258,10 @@ watch(width, () => draw());
 watch(binsData, () => draw());
 
 // Update the histogram when the line value changes.
-watch(() => props.lineValue, () => draw());
+watch(
+  () => props.lineValue,
+  () => draw(),
+);
 
 onMounted(() => {
   histogramElement.value?.prepend(histogramChart.node() ?? "");

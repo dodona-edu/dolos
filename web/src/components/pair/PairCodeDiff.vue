@@ -21,8 +21,6 @@ import { useMonacoEditorWorkers } from "@/composables/useMonacoEditorWorkers";
 import * as monaco from "monaco-editor";
 import { monacoLanguage } from "@/util/MonacoLanguage";
 
-
-
 interface Props {
   pair: Pair;
   metadata: Metadata;

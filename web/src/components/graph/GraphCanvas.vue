@@ -5,12 +5,7 @@
 
     <!-- Options -->
     <div class="graph-options">
-      <v-btn
-        :color="graph.paused.value ? 'success' : 'warning'"
-        variant="text"
-        rounded
-        @click="onPauseClick"
-      >
+      <v-btn :color="graph.paused.value ? 'success' : 'warning'" variant="text" rounded @click="onPauseClick">
         <template v-if="graph.paused.value">
           <v-icon start>mdi-play-outline</v-icon>
           Resume
@@ -26,13 +21,7 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  toRef,
-  shallowRef,
-  computed,
-  watch,
-  watchEffect,
-} from "vue";
+import { toRef, shallowRef, computed, watch, watchEffect } from "vue";
 import { useElementSize, useVModel } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { File, Legend, Pair } from "@/api/models";
@@ -115,7 +104,6 @@ watch(graph.selectedGroup, (group) => {
   }
 });
 
-
 // Updates the nodes and edges shown in the graph.
 
 // The watchEffect will track which inputs are used when first calculated and will
@@ -138,7 +126,7 @@ watchEffect(() => {
       similarity: pair.similarity,
     }));
 
-  let nodes: Node[] = files.map(file => ({
+  let nodes: Node[] = files.map((file) => ({
     id: file.id,
     name: file.extra.fullName ?? file.shortPath,
     timestamp: file.extra.timestamp,
@@ -148,8 +136,11 @@ watchEffect(() => {
   const clusters: Group[] = [];
   clustersById = [];
   for (let i = 0; i < clustering.length; i++) {
-    const nodes = new Set(Array.from(clustering[i]).flatMap(pair => [pair.rightFile.id, pair.leftFile.id]));
-    clusters.push({ id: i, nodeIds: Array.from(nodes).filter((id) => fileIds.has(id)) });
+    const nodes = new Set(Array.from(clustering[i]).flatMap((pair) => [pair.rightFile.id, pair.leftFile.id]));
+    clusters.push({
+      id: i,
+      nodeIds: Array.from(nodes).filter((id) => fileIds.has(id)),
+    });
     clustersById.push(clustering[i]);
   }
 
@@ -165,7 +156,6 @@ watchEffect(() => {
 const onPauseClick = (): void => {
   graph.paused.value = !graph.paused.value;
 };
-
 </script>
 
 <style lang="scss">

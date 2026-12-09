@@ -5,9 +5,7 @@
         {{ reportName }}
       </h2>
       <h2 v-else class="hero-title">Dolos</h2>
-      <div class="hero-subtitle text-medium-emphasis">
-        Source code plagiarism detection report
-      </div>
+      <div class="hero-subtitle text-medium-emphasis">Source code plagiarism detection report</div>
     </div>
 
     <v-row>
@@ -16,7 +14,6 @@
           <v-card-title class="pb-0">Report info</v-card-title>
 
           <v-list class="info-list" density="compact">
-
             <v-list-item v-if="createdAt">
               <v-tooltip location="top">
                 <template #activator="{ props }">
@@ -79,10 +76,7 @@
             <div class="stat-card-value">
               <similarity-display :similarity="highestSimilarity" text />
             </div>
-            <router-link
-              class="stat-card-subtitle text-medium-emphasis"
-              :to="{ name: 'Submissions' }"
-            >
+            <router-link class="stat-card-subtitle text-medium-emphasis" :to="{ name: 'Submissions' }">
               View submissions
             </router-link>
           </div>
@@ -98,9 +92,7 @@
             <h3 class="stat-card-title">
               Average similarity
 
-              <info-dot>
-                Average of the highest similarity for each submission.
-              </info-dot>
+              <info-dot> Average of the highest similarity for each submission. </info-dot>
             </h3>
             <div class="stat-card-value">
               <similarity-display :similarity="averageSimilarity" text />
@@ -122,16 +114,13 @@
               Clusters
 
               <info-dot>
-                Submissions are grouped into clusters based on their similarity.
-                If a submission pair has a similarity above the threshold, they
-                will belong to the same cluster.
+                Submissions are grouped into clusters based on their similarity. If a submission pair has a similarity
+                above the threshold, they will belong to the same cluster.
               </info-dot>
             </h3>
             <div class="stat-card-value">{{ clustering.length }}</div>
             <div class="stat-card-subtitle text-medium-emphasis">
-              Based on the current threshold ({{
-                (settingsStore.cutoff * 100).toFixed(0)
-              }}%)
+              Based on the current threshold ({{ (settingsStore.cutoff * 100).toFixed(0) }}%)
             </div>
           </div>
         </v-card>
@@ -146,11 +135,9 @@
                 Similarity distribution
 
                 <info-dot>
-                  This plot shows the distribution of the similarity for the
-                  analysed submissions. This distribution looks different for
-                  every dataset, and shows you which degrees of similarity may
-                  be interesting to look at. You can also use it to tweak the
-                  interpolated cluster cutoff value.
+                  This plot shows the distribution of the similarity for the analysed submissions. This distribution
+                  looks different for every dataset, and shows you which degrees of similarity may be interesting to
+                  look at. You can also use it to tweak the interpolated cluster cutoff value.
                 </info-dot>
               </v-card-title>
             </v-col>
@@ -175,24 +162,14 @@
       <v-col cols="12" md="6">
         <v-card>
           <v-card-title>Submissions</v-card-title>
-          <v-card-subtitle>
-            Highlights the most suspicious individual submissions, useful for
-            exams.
-          </v-card-subtitle>
+          <v-card-subtitle> Highlights the most suspicious individual submissions, useful for exams. </v-card-subtitle>
 
-          <submissions-table
-            :files="submissionsOverview"
-            :limit="10"
-            concise
-            disable-sorting
-          />
+          <submissions-table :files="submissionsOverview" :limit="10" concise disable-sorting />
 
           <v-card-actions>
             <v-spacer />
             <v-btn color="primary" variant="text" block :to="{ name: 'Submissions' }">
-              <span v-if="filesCount > 1">
-                View all {{ filesCount }} submissions
-              </span>
+              <span v-if="filesCount > 1"> View all {{ filesCount }} submissions </span>
               <span v-else>View all submissions</span>
               <v-icon end>mdi-chevron-right</v-icon>
             </v-btn>
@@ -203,24 +180,14 @@
       <v-col cols="12" md="6">
         <v-card>
           <v-card-title>Clusters</v-card-title>
-          <v-card-subtitle>
-            Aggregates submissions in groups, useful for exercises.
-          </v-card-subtitle>
+          <v-card-subtitle> Aggregates submissions in groups, useful for exercises. </v-card-subtitle>
 
-          <clusters-table
-            :clusters="clustersOverview"
-            :limit="10"
-            :pagination="false"
-            concise
-            disable-sorting
-          />
+          <clusters-table :clusters="clustersOverview" :limit="10" :pagination="false" concise disable-sorting />
 
           <v-card-actions>
             <v-spacer />
             <v-btn color="primary" variant="text" block :to="{ name: 'Clusters' }">
-              <span v-if="clustersCount > 1">
-                View all {{ clustersCount }} clusters
-              </span>
+              <span v-if="clustersCount > 1"> View all {{ clustersCount }} clusters </span>
               <span v-else>View all clusters</span>
               <v-icon end>mdi-chevron-right</v-icon>
             </v-btn>
@@ -237,12 +204,7 @@ import { storeToRefs } from "pinia";
 import { Pair } from "@/api/models";
 import { DateTime } from "luxon";
 import { languageName } from "@/util/Languages";
-import {
-  useSettingsStore,
-  useFileStore,
-  usePairStore,
-  useMetadataStore,
-} from "@/stores/report";
+import { useSettingsStore, useFileStore, usePairStore, useMetadataStore } from "@/stores/report";
 
 const settingsStore = useSettingsStore();
 const fileStore = useFileStore();
@@ -266,10 +228,7 @@ const filesCount = computed(() => fileStore.filesActiveList.length);
 // Highest similarity pair.
 const highestSimilarityPair = computed<Pair | null>(() => {
   const pairs = Object.values(pairStore.pairsActive);
-  return pairs.reduce(
-    (a: Pair | null, b: Pair) => ((a?.similarity ?? 0) > b.similarity ? a : b),
-    null
-  );
+  return pairs.reduce((a: Pair | null, b: Pair) => ((a?.similarity ?? 0) > b.similarity ? a : b), null);
 });
 
 // Highest similarity.
@@ -280,9 +239,7 @@ const highestSimilarity = computed(() => {
 
 // Similarities map for every file
 // Contains the max similarity for each file.
-const similarities = computed(() =>
-  similaritiesList.value.map((f) => f?.similarity || 0)
-);
+const similarities = computed(() => similaritiesList.value.map((f) => f?.similarity || 0));
 
 // Average maximum similarity.
 const averageSimilarity = computed(() => {
@@ -324,12 +281,11 @@ const calculateBinColor = (x0: number, x1: number): string => {
   // x1 represents the end value of the bin.
   return x1 <= settingsStore.cutoff ? "rgba(25, 118, 210, 0.25)" : "#1976D2";
 };
-
 </script>
 
 <style lang="scss" scoped>
-@use 'sass:map';
-@use 'vuetify/settings' as vuetify;
+@use "sass:map";
+@use "vuetify/settings" as vuetify;
 
 .hero {
   &-title {
@@ -428,7 +384,7 @@ const calculateBinColor = (x0: number, x1: number): string => {
     // Below the md breakpoint the columns stack, so there is no sibling column
     // to stretch this card against and the flex-basis:0 box would collapse to
     // nothing. Give it a real height to fall back on.
-    @media (max-width: (map.get(vuetify.$grid-breakpoints, 'md') - 0.02)) {
+    @media (max-width: (map.get(vuetify.$grid-breakpoints, "md") - 0.02)) {
       flex: none;
       height: 300px;
     }

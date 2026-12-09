@@ -80,6 +80,10 @@ jobs:
         working-directory: web
         run: npm run knip
 
+      - name: Check formatting 🎨
+        working-directory: web
+        run: npm run format:check
+
   test:
     name: "Web 🌐 - test 🧪"
     runs-on: ubuntu-latest

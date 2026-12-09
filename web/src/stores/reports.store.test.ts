@@ -38,13 +38,19 @@ describe("useReportsStore", () => {
   });
 
   it("loads the other reports on mount when one report fails", async () => {
-    localStorage.setItem("dolos:reports", JSON.stringify([
-      { id: "1", name: "A", status: "running" },
-      { id: "2", name: "B", status: "running" },
-    ]));
+    localStorage.setItem(
+      "dolos:reports",
+      JSON.stringify([
+        { id: "1", name: "A", status: "running" },
+        { id: "2", name: "B", status: "running" },
+      ]),
+    );
     vi.spyOn(axios, "get")
       .mockRejectedValueOnce(new Error("Network Error"))
-      .mockResolvedValueOnce({ status: 200, data: { id: "2", name: "B", status: "finished" } });
+      .mockResolvedValueOnce({
+        status: 200,
+        data: { id: "2", name: "B", status: "finished" },
+      });
 
     // The store reloads all reports in onMounted, so it needs a component.
     mount(defineComponent({ setup: () => (useReportsStore(), () => null) }), {

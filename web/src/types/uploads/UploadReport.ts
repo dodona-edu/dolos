@@ -37,7 +37,6 @@ type UploadReport = {
   isFromSharing: boolean;
 };
 
-
 export class Report {
   readonly fromSharing: boolean;
 
@@ -71,7 +70,7 @@ export class Report {
       response.stderr?.replace(/\s*.\[\d+m\[error\].\[\d+m\s*/g, ""),
       response.error ?? undefined,
       slug,
-      fromSharing
+      fromSharing,
     );
   }
 
@@ -86,7 +85,7 @@ export class Report {
       report.stderr,
       undefined,
       report.referenceId,
-      report.isFromSharing
+      report.isFromSharing,
     );
   }
 
@@ -97,8 +96,8 @@ export class Report {
     }
     return objects
       .filter(isRecord)
-      .map(object => Report.fromSerialized(object))
-      .filter(report => report !== undefined);
+      .map((object) => Report.fromSerialized(object))
+      .filter((report) => report !== undefined);
   }
 
   // Returns undefined when the id or the status is missing or invalid.
@@ -117,7 +116,7 @@ export class Report {
       optionalString(object.stderr),
       optionalString(object.error),
       optionalString(object.slug),
-      object.fromSharing === true
+      object.fromSharing === true,
     );
   }
 }

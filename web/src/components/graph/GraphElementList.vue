@@ -55,9 +55,7 @@ const { hasTimestamps } = storeToRefs(useFileStore());
 // List of files in the cluster.
 // Sorted by timestamp.
 const files = computed(() => {
-  return getClusterElementsArray(props.cluster).sort(
-    timestampSort<File>((f) => f.extra.timestamp || new Date())
-  );
+  return getClusterElementsArray(props.cluster).sort(timestampSort<File>((f) => f.extra.timestamp || new Date()));
 });
 </script>
 

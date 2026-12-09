@@ -43,7 +43,7 @@ export function seedClusterLayout(data: Data): void {
   }
 
   // Pack the units as circles, largest first → big clusters in the middle.
-  const circles: ClusterCircle[] = units.map(nodes => ({
+  const circles: ClusterCircle[] = units.map((nodes) => ({
     r: clusterRadius(nodes.length),
     nodes,
     x: 0,

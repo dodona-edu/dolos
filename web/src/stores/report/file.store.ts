@@ -4,11 +4,7 @@ import { File, Legend, Pair } from "@/api/models";
 import { useLoaderStore, useSettingsStore, usePairStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
 import { FileRow, parseCsv, parseFiles } from "@/api/utils";
-import {
-  FileInterestingnessCalculator,
-  FileScoring,
-  SimilarityScore,
-} from "@/util/FileInterestingness";
+import { FileInterestingnessCalculator, FileScoring, SimilarityScore } from "@/util/FileInterestingness";
 
 /**
  * Resolve after the browser has painted the next frame. nextTick/microtasks
@@ -17,9 +13,7 @@ import {
  * real painted frame in between.
  */
 function nextPaint(): Promise<void> {
-  return new Promise(resolve =>
-    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-  );
+  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
 }
 
 /**
@@ -44,9 +38,7 @@ export const useFileStore = defineStore("file", () => {
   const hasTimestamps = shallowRef(false);
 
   const filesActiveById = shallowRef<File[]>([]);
-  const filesActiveList = computed<File[]>(() =>
-    Object.values(filesActiveById.value)
-  );
+  const filesActiveList = computed<File[]>(() => Object.values(filesActiveById.value));
 
   const legend = ref<Legend>({});
   const labels = computed(() => Object.values(legend.value).reverse());
@@ -61,32 +53,19 @@ export const useFileStore = defineStore("file", () => {
 
   // The type annotation breaks a type inference cycle between the file and pair stores.
   const scoringCalculator: ComputedRef<FileInterestingnessCalculator> = computed(
-    () => new FileInterestingnessCalculator(pairStore.pairsActiveList)
+    () => new FileInterestingnessCalculator(pairStore.pairsActiveList),
   );
   const scoredFiles = computed<Map<File, FileScoring>>(() => {
     const files = filesList.value;
     const calculator = scoringCalculator.value;
-    return new Map(
-      files.map((file) => [file, calculator.calculateFileScoring(file)])
-    );
+    return new Map(files.map((file) => [file, calculator.calculateFileScoring(file)]));
   });
-  const scoredFilesList = computed<FileScoring[]>(() =>
-    Array.from(scoredFiles.value.values())
-  );
+  const scoredFilesList = computed<FileScoring[]>(() => Array.from(scoredFiles.value.values()));
   const similarities = computed<Map<File, SimilarityScore | null>>(
-    () =>
-      new Map(
-        scoredFilesList.value.map(({ file, similarityScore }) => [
-          file,
-          similarityScore,
-        ])
-      )
+    () => new Map(scoredFilesList.value.map(({ file, similarityScore }) => [file, similarityScore])),
   );
-  const similaritiesList = computed<SimilarityScore[]>(
-    () =>
-      Array.from(similarities.value.values()).filter(
-        (s) => s !== null
-      )
+  const similaritiesList = computed<SimilarityScore[]>(() =>
+    Array.from(similarities.value.values()).filter((s) => s !== null),
   );
 
   // Functions
@@ -103,9 +82,7 @@ export const useFileStore = defineStore("file", () => {
     hydrated.value = true;
   }
 
-  async function fetch(
-    url: string = dataUrl.value + "/files.csv"
-  ): Promise<FileRow[]> {
+  async function fetch(url: string = dataUrl.value + "/files.csv"): Promise<FileRow[]> {
     return await parseCsv<FileRow>(url);
   }
 
@@ -164,7 +141,7 @@ export const useFileStore = defineStore("file", () => {
         filesActiveById.value = files;
       }
     },
-    { deep: true }
+    { deep: true },
   );
 
   return {

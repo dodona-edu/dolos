@@ -53,7 +53,6 @@ const items = computed<BreadcrumbItem[]>(() => {
     });
   }
 
-
   if (route) {
     items.push({
       exact: true,
@@ -71,4 +70,3 @@ const backItem = computed(() => {
   return items?.value?.[items.value.length - 2]?.to;
 });
 </script>
-

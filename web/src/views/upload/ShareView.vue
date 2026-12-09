@@ -7,7 +7,7 @@ import { useRoute, useRouter } from "vue-router";
 const router = useRouter();
 const route = useRoute();
 const error = ref<string | undefined>();
-const task = ref<string>("Fetching report info")
+const task = ref<string>("Fetching report info");
 const reports = useReportsStore();
 
 // Fetch the report from the server and add it to the
@@ -16,7 +16,7 @@ onMounted(async () => {
   // Check if the report id is already present.
   let report = reports.getReportById(reportId);
 
-  try{
+  try {
     // If the report reference does not exist, generate a new one.
     if (report === undefined) {
       // Fetch the report from the server
@@ -30,11 +30,9 @@ onMounted(async () => {
       } else if (report.status === "running") {
         task.value = "Waiting for job to complete";
       }
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       report = await reports.reloadReport(reportId);
     }
-
-
   } catch (err) {
     error.value = err instanceof Error ? err.message : "Unknown error";
     return;
@@ -47,7 +45,6 @@ onMounted(async () => {
     // Go to the report.
     await router.push(reportRoute);
   }
-
 });
 </script>
 

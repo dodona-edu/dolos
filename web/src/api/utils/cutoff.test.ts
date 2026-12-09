@@ -9,10 +9,7 @@ describe("weightedDistributionIndex", () => {
 
   it("is symmetric around the configurable peak", () => {
     const peak = 0.5;
-    expect(weightedDistributionIndex(0.4, peak)).toBeCloseTo(
-      weightedDistributionIndex(0.6, peak),
-      3
-    );
+    expect(weightedDistributionIndex(0.4, peak)).toBeCloseTo(weightedDistributionIndex(0.6, peak), 3);
   });
 });
 
@@ -33,9 +30,7 @@ describe("getLocalMinima", () => {
 describe("guessSimilarityThreshold", () => {
   it("never returns less than the mean similarity", () => {
     const files = [createFile(1), createFile(2)];
-    const pairs = [0.1, 0.2, 0.85, 0.9, 0.95].map((s, i) =>
-      createPair(i, files[0], files[1], s)
-    );
+    const pairs = [0.1, 0.2, 0.85, 0.9, 0.95].map((s, i) => createPair(i, files[0], files[1], s));
     const mean = pairs.reduce((acc, p) => acc + p.similarity, 0) / pairs.length;
 
     const threshold = guessSimilarityThreshold(pairs);
@@ -48,10 +43,7 @@ describe("guessSimilarityThreshold", () => {
   it("locks a deterministic value for a bimodal distribution", () => {
     const files = [createFile(1), createFile(2)];
     // Two clusters of similarities separated by a gap around 0.5.
-    const values = [
-      0.1, 0.12, 0.15, 0.18, 0.2, 0.22,
-      0.8, 0.82, 0.85, 0.88, 0.9, 0.92,
-    ];
+    const values = [0.1, 0.12, 0.15, 0.18, 0.2, 0.22, 0.8, 0.82, 0.85, 0.88, 0.9, 0.92];
     const pairs = values.map((s, i) => createPair(i, files[0], files[1], s));
 
     expect(guessSimilarityThreshold(pairs)).toMatchInlineSnapshot(`0.765`);

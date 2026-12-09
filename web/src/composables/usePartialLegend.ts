@@ -20,7 +20,7 @@ export function usePartialLegend(files: MaybeRef<File[]>): WritableComputedRef<L
 
       // Remove keys that do not have a label in the filesset.
       for (const label of Object.values(partialLegend)) {
-        if (!value.some(f => f.label === label)) {
+        if (!value.some((f) => f.label === label)) {
           delete partialLegend[label.name];
         }
       }
@@ -29,6 +29,6 @@ export function usePartialLegend(files: MaybeRef<File[]>): WritableComputedRef<L
     },
     set(value) {
       legend.value = { ...legend.value, ...value };
-    }
+    },
   });
 }

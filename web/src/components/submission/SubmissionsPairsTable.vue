@@ -30,12 +30,7 @@
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          progress
-          dense
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" progress dense dim-below-cutoff />
       </span>
     </template>
 
@@ -52,18 +47,12 @@
             icon
             @click.stop=""
           >
-            <v-icon v-if="item.cluster === ClusterRelation.SAME">
-              mdi-circle-multiple
-            </v-icon>
-            <v-icon v-if="item.cluster === ClusterRelation.DIFFERENT">
-              mdi-circle-multiple-outline
-            </v-icon>
+            <v-icon v-if="item.cluster === ClusterRelation.SAME"> mdi-circle-multiple </v-icon>
+            <v-icon v-if="item.cluster === ClusterRelation.DIFFERENT"> mdi-circle-multiple-outline </v-icon>
           </v-btn>
         </template>
 
-        <span v-if="item.cluster === ClusterRelation.SAME">
-          In same cluster as the current submission.
-        </span>
+        <span v-if="item.cluster === ClusterRelation.SAME"> In same cluster as the current submission. </span>
 
         <span v-else-if="item.cluster === ClusterRelation.DIFFERENT">
           In different cluster than the current submission.
@@ -116,10 +105,12 @@ const cluster = computed(() => {
 });
 
 // Table sort
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: "similarity",
-  order: "desc",
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "similarity",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed(() => {
@@ -176,8 +167,7 @@ enum ClusterRelation {
 const items = computed(() => {
   return pairs.value.map((pair) => {
     // Get the other file.
-    const otherFile =
-      pair.leftFile === props.file ? pair.rightFile : pair.leftFile;
+    const otherFile = pair.leftFile === props.file ? pair.rightFile : pair.leftFile;
     // Cluster of the other file.
     const otherCluster = pairStore.getCluster(otherFile);
     // If the other file is part of the cluster of the current file.
@@ -206,7 +196,9 @@ const items = computed(() => {
 // When a row is clicked.
 const rowClicked = (e: Event, value: { item: { fileId: number } }) => {
   // Go to the pair page.
-  void router.push({ name: "Submission", params: { fileId: value.item.fileId } });
+  void router.push({
+    name: "Submission",
+    params: { fileId: value.item.fileId },
+  });
 };
 </script>
-

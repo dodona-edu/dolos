@@ -40,7 +40,7 @@ const initialize = (): void => {
     contextmenu: false,
     minimap: {
       enabled: true,
-    }
+    },
   });
 };
 

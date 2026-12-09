@@ -10,23 +10,14 @@
     @click:row="rowClicked"
   >
     <template #item.submissions="{ item }">
-      <cluster-tags
-        class="clusters-submissions"
-        :current-files="item.submissions"
-      />
+      <cluster-tags class="clusters-submissions" :current-files="item.submissions" />
     </template>
 
-    <template #item.size="{ item }">
-      {{ item.size }} submissions
-    </template>
+    <template #item.size="{ item }"> {{ item.size }} submissions </template>
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          progress
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" progress dim-below-cutoff />
       </span>
     </template>
 
@@ -62,10 +53,12 @@ const router = useRouter();
 const pairStore = usePairStore();
 
 // Table sort
-const sortBy = computed<DataTableSortItem[]>(() => [{
-  key: 'size',
-  order: 'desc'
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "size",
+    order: "desc",
+  },
+]);
 
 // Table headers
 const headers = computed(() => {
@@ -102,9 +95,7 @@ const items = computed(() => {
       id: pairStore.getClusterIndex(cluster),
       submissions: files,
       size: files.length,
-      similarity:
-        [...cluster].reduce((acc, pair) => acc + pair.similarity, 0) /
-        cluster.size,
+      similarity: [...cluster].reduce((acc, pair) => acc + pair.similarity, 0) / cluster.size,
       cluster,
     };
   });
@@ -127,7 +118,10 @@ const maxWidth = computed(() => {
 
 // When a row is clicked.
 const rowClicked = (e: Event, value: { item: { id: number } }): void => {
-  void router.push({ name: "Cluster", params: { clusterId: String(value.item.id) } });
+  void router.push({
+    name: "Cluster",
+    params: { clusterId: String(value.item.id) },
+  });
 };
 </script>
 
