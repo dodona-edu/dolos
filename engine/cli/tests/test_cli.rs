@@ -331,6 +331,21 @@ fn web_output_without_the_frontend_fails_with_a_hint() {
         .stderr(predicate::str::contains("cargo feature `web`"));
 }
 
+#[cfg(not(feature = "web"))]
+#[test]
+fn serve_without_the_frontend_fails_with_a_hint() {
+    let tmp = TempDir::new().unwrap();
+    let report_dir = csv_report(&tmp, &[]);
+
+    Command::cargo_bin("dolos")
+        .unwrap()
+        .args(["serve", "--no-open"])
+        .arg(report_dir)
+        .assert()
+        .code(1)
+        .stderr(predicate::str::contains("cargo feature `web`"));
+}
+
 #[test]
 fn library_errors_print_only_the_message() {
     dolos_run(&[SAMPLE1, SAMPLE2], &["-l", "python", "-qq"])

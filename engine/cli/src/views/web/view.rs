@@ -15,11 +15,8 @@ pub struct WebView {
 }
 
 impl WebView {
-    pub fn new(destination: Option<PathBuf>, host: String, port: u16, open_browser: bool) -> Self {
-        Self {
-            csv: CsvView::new(destination),
-            server: Server { host, port, open_browser },
-        }
+    pub fn new(destination: Option<PathBuf>, server: Server) -> Self {
+        Self { csv: CsvView::new(destination), server }
     }
 }
 
