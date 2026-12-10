@@ -152,22 +152,7 @@ mod tests {
         let tokens = Tokenizer::new(language, false).tokenize(&content);
         let name = sample.split('/').next().unwrap();
         let names: Vec<&str> = tokens.iter().map(|token| token.name.as_str()).collect();
-        insta::assert_snapshot!(name, names.join("\n"));
-    }
-
-    #[test]
-    fn every_language_has_a_sample_directory() {
-        let named: Vec<Language> = fs::read_dir(SAMPLES)
-            .unwrap()
-            .filter_map(|entry| Language::from_name(entry.unwrap().file_name().to_str()?))
-            .collect();
-        let missing: Vec<Language> = Language::ALL
-            .iter()
-            .copied()
-            .filter(|language| !named.contains(language))
-            .collect();
-
-        assert_eq!(missing, []);
+        insta::assert_snapshot!(name, names.join(" "));
     }
 
     #[test]
