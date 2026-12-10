@@ -2,24 +2,18 @@ name: Audit
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'engine/**/Cargo.toml'
-      - 'engine/Cargo.lock'
-      - '.github/workflows/audit.yml'
-  pull_request:
+    branches: [main, dolos3.0]
     paths:
       - 'engine/**/Cargo.toml'
       - 'engine/Cargo.lock'
       - '.github/workflows/audit.yml'
   schedule:
-    # Every Monday at 06:00 UTC.
-    - cron: '0 6 * * 1'
+    # Every day at 06:00 UTC. A scheduled run opens an issue for each new advisory.
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -35,8 +29,14 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
+        with:
+          # Scheduled runs start from `main`, which has no Rust engine before the Dolos 3.0 release.
+          # Remove this line after the release.
+          ref: ${{ github.event_name == 'schedule' && 'dolos3.0' || github.sha }}
 
       - name: Audit with RustSec 🔎
+        # Skip branches without the Rust engine.
+        if: hashFiles('engine/Cargo.lock') != ''
         uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
