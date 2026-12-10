@@ -2,7 +2,7 @@ name: Audit
 
 on:
   push:
-    branches: [main, dolos3.0]
+    branches: [main]
     paths:
       - 'engine/**/Cargo.toml'
       - 'engine/Cargo.lock'
@@ -29,14 +29,8 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-        with:
-          # Scheduled runs start from `main`, which has no Rust engine before the Dolos 3.0 release.
-          # Remove this line after the release.
-          ref: ${{ github.event_name == 'schedule' && 'dolos3.0' || github.sha }}
 
       - name: Audit with RustSec 🔎
-        # Skip branches without the Rust engine.
-        if: hashFiles('engine/Cargo.lock') != ''
         uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
