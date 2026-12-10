@@ -356,7 +356,7 @@ impl Language {
             Language::Groovy => Grammar {
                 names: &["Groovy"],
                 extensions: &["groovy", "gvy", "gy", "gsh"],
-                tree_sitter: Some(tree_sitter_groovy::LANGUAGE),
+                tree_sitter: Some(groovy::LANGUAGE),
             },
             #[cfg(feature = "lang-haskell")]
             Language::Haskell => Grammar {
@@ -478,10 +478,25 @@ impl Language {
             Language::Verilog => Grammar {
                 names: &["Verilog"],
                 extensions: &["v", "vh"],
-                tree_sitter: Some(tree_sitter_verilog::LANGUAGE),
+                tree_sitter: Some(tree_sitter_systemverilog::LANGUAGE),
             },
         }
     }
+}
+
+/// The Groovy grammar of `tree-sitter-groovy` from murtaza64. Its Rust binding has no
+/// `LANGUAGE` constant, only a `language()` function.
+#[cfg(feature = "lang-groovy")]
+mod groovy {
+    use tree_sitter_language::LanguageFn;
+    // Links the C parser that the build script of `tree-sitter-groovy` compiles.
+    use tree_sitter_groovy as _;
+
+    unsafe extern "C" {
+        fn tree_sitter_groovy() -> *const ();
+    }
+
+    pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_groovy) };
 }
 
 /// Returns `true` if `values` contains `value`, ignoring ASCII case.

@@ -9,7 +9,7 @@ private :
 public :
    MyTransform( int s ) : shift( s ) { } 
 
-  char operator( )( char c ) {
+  char operator()( char c ) {
       if ( isspace( c ) ) 
 	 return ' ' ;
       else {
