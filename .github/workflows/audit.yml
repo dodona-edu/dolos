@@ -8,8 +8,8 @@ on:
       - 'engine/Cargo.lock'
       - '.github/workflows/audit.yml'
   schedule:
-    # Every day at 06:00 UTC. A scheduled run opens an issue for each new advisory.
-    - cron: '0 6 * * *'
+    # Every Monday at 06:00 UTC. A scheduled run opens an issue for each new advisory.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 concurrency:
