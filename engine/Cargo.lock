@@ -416,6 +416,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac6b926516df9c60bfa16e107b21086399f8285a44ca9711344b9e553c5146e2"
 
 [[package]]
+name = "dekobon-tree-sitter-groovy"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1ceda7c631cb32508d968507a7416cf3520c57ccdfed6cacc24cbb01a16c293"
+dependencies = [
+ "cc",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "deranged"
 version = "0.5.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1866,6 +1876,7 @@ dependencies = [
 name = "tree-sitter-grammars"
 version = "0.1.0"
 dependencies = [
+ "dekobon-tree-sitter-groovy",
  "rstest",
  "tree-sitter",
  "tree-sitter-bash",
@@ -1876,7 +1887,6 @@ dependencies = [
  "tree-sitter-elixir",
  "tree-sitter-elm",
  "tree-sitter-go",
- "tree-sitter-groovy",
  "tree-sitter-haskell",
  "tree-sitter-java",
  "tree-sitter-javascript",
@@ -1897,15 +1907,6 @@ dependencies = [
  "tree-sitter-swift",
  "tree-sitter-systemverilog",
  "tree-sitter-typescript",
-]
-
-[[package]]
-name = "tree-sitter-groovy"
-version = "0.0.1"
-source = "git+https://github.com/murtaza64/tree-sitter-groovy.git#2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c"
-dependencies = [
- "cc",
- "tree-sitter",
 ]
 
 [[package]]
