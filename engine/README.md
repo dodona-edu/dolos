@@ -18,6 +18,18 @@ Requires a recent stable Rust toolchain. To build the CLI (which bundles support
 cargo build -p dolos-cli
 ```
 
+This build has no web frontend, so `--output-format web` fails. The cargo feature `web` embeds the frontend in the
+binary. It needs a build of `web/` in `engine/cli/web-dist/`:
+
+```sh
+# From the repository root
+npm ci
+npm run --workspace core build
+npm run --workspace web build
+engine/cli/copy-web-dist.sh
+cd engine && cargo build --release -p dolos-cli --features web
+```
+
 The per-language feature flags are defined on `dolos-lib`. To depend on the
 library with only specific languages, enable the corresponding features:
 

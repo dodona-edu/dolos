@@ -137,9 +137,11 @@ pub struct DolosArgs {
     #[arg(
         long,
         default_value = "false",
+        default_value_ifs = [("output_format", "web", "true"), ("output_format", "html", "true")],
         long_help = "Include each file's fingerprints, their source locations and its ignored \
                      positions in the report. This data is required to rerun only the analysis \
-                     with dolos-core, without parsing and fingerprinting the source files again."
+                     with dolos-core, without parsing and fingerprinting the source files again. \
+                     Always on for web output."
     )]
     pub include_analysis_data: bool,
 
@@ -241,8 +243,11 @@ pub struct OutputArgs {
     )]
     pub host: String,
 
-    #[arg(long, long_help = "Open the browser for web output.")]
-    pub open_browser: bool,
+    #[arg(
+        long,
+        long_help = "Do not open the web page in your browser for web output."
+    )]
+    pub no_open: bool,
 }
 
 #[derive(Parser, Debug)]
@@ -359,7 +364,7 @@ mod tests {
         assert_eq!(args.output_format, OutputFormat::Terminal);
         assert_eq!(args.port, 3000);
         assert_eq!(args.host, "localhost");
-        assert!(!args.open_browser);
+        assert!(!args.no_open);
     }
 
     #[test]
@@ -369,12 +374,23 @@ mod tests {
             "-f", "web",
             "-p", "8080",
             "-H", "0.0.0.0",
-            "--open-browser",
+            "--no-open",
         ]);
 
         assert_eq!(args.output_format, OutputFormat::Web);
         assert_eq!(args.port, 8080);
         assert_eq!(args.host, "0.0.0.0");
-        assert!(args.open_browser);
+        assert!(args.no_open);
+    }
+
+    #[rstest]
+    #[case::web("web")]
+    #[case::html("html")]
+    fn web_output_includes_the_analysis_data(#[case] format: &str) {
+        let expected = DolosConfig::builder()
+            .include_analysis_data(true)
+            .build()
+            .unwrap();
+        assert_eq!(config(&["-f", format]).unwrap(), expected);
     }
 }
