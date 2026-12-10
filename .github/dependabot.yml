@@ -107,3 +107,19 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
+
+  # Engine - Cargo
+  # The Rust engine only exists on `dolos3.0` until the Dolos 3.0 release.
+  # Security updates always target the default branch, so this entry only opens version updates.
+  - package-ecosystem: "cargo"
+    directory: "/engine"
+    target-branch: "dolos3.0"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 5
+    groups:
+      engine-dependencies-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
