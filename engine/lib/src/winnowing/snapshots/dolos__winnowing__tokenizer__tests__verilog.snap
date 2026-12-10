@@ -1,831 +1,2485 @@
 ---
 source: lib/src/winnowing/tokenizer.rs
-expression: node_tree(&tokens)
+expression: "names.join(\"\\n\")"
 ---
+(
 source_file
-  package_declaration
-    simple_identifier
-  resetall_compiler_directive
-  undefineall_compiler_directive
-  include_compiler_directive
-    quoted_string
-      quoted_string_item
-  undefine_compiler_directive
-    simple_identifier
-  text_macro_definition
-    text_macro_name
-      simple_identifier
-      list_of_formal_arguments
-        formal_argument
-          simple_identifier
-        formal_argument
-          simple_identifier
-    macro_text
-  text_macro_definition
-    text_macro_name
-      simple_identifier
-    macro_text
-  text_macro_definition
-    text_macro_name
-      simple_identifier
-    macro_text
-  module_declaration
-    module_nonansi_header
-      module_keyword
-      simple_identifier
-      list_of_ports
-        port
-          simple_identifier
-        port
-          simple_identifier
-        port
-          simple_identifier
-        port
-          simple_identifier
-    module_item
-      parameter_declaration
-        list_of_param_assignments
-          param_assignment
-            simple_identifier
-            constant_param_expression
-              constant_mintypmax_expression
-                constant_expression
-                  constant_primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-    module_item
-      parameter_declaration
-        list_of_param_assignments
-          param_assignment
-            simple_identifier
-            constant_param_expression
-              constant_mintypmax_expression
-                constant_expression
-                  constant_expression
-                    constant_primary
-                      primary_literal
-                        integral_number
-                          decimal_number
-                            unsigned_number
-                  constant_expression
-                    constant_primary
-                      simple_identifier
-    module_item
-      port_declaration
-        input_declaration
-          net_port_type
-            data_type_or_implicit
-              implicit_data_type
-                packed_dimension
-                  constant_range
-                    constant_expression
-                      constant_expression
-                        constant_primary
-                          simple_identifier
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                    constant_expression
-                      constant_primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-          list_of_port_identifiers
-            simple_identifier
-            simple_identifier
-    module_item
-      port_declaration
-        output_declaration
-          list_of_port_identifiers
-            simple_identifier
-    module_item
-      port_declaration
-        output_declaration
-          net_port_type
-            data_type_or_implicit
-              implicit_data_type
-                packed_dimension
-                  constant_range
-                    constant_expression
-                      constant_expression
-                        constant_primary
-                          simple_identifier
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                    constant_expression
-                      constant_primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-          list_of_port_identifiers
-            simple_identifier
-    module_item
-      port_declaration
-        input_declaration
-          list_of_port_identifiers
-            simple_identifier
-    module_item
-      net_declaration
-        net_type
-        data_type_or_implicit
-          implicit_data_type
-            packed_dimension
-              constant_range
-                constant_expression
-                  constant_expression
-                    constant_primary
-                      simple_identifier
-                  constant_expression
-                    constant_primary
-                      primary_literal
-                        integral_number
-                          decimal_number
-                            unsigned_number
-                constant_expression
-                  constant_primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-        list_of_net_decl_assignments
-          net_decl_assignment
-            simple_identifier
-          net_decl_assignment
-            simple_identifier
-    module_item
-      conditional_compilation_directive
-        ifdef_condition
-          simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-    module_item
-      conditional_compilation_directive
-        ifdef_condition
-          simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-    module_item
-      conditional_compilation_directive
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-    module_item
-      conditional_compilation_directive
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-              expression
-                primary
-                  hierarchical_identifier
-                    simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              conditional_expression
-                expression
-                  primary
-                    hierarchical_identifier
-                      simple_identifier
-                expression
-                  primary
-                    hierarchical_identifier
-                      simple_identifier
-                expression
-                  primary
-                    hierarchical_identifier
-                      simple_identifier
-    module_item
-      text_macro_usage
-        simple_identifier
-        list_of_actual_arguments
-          actual_argument
-            param_expression
-              mintypmax_expression
-                expression
-                  primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-          actual_argument
-            param_expression
-              mintypmax_expression
-                expression
-                  primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-    module_item
-    simple_identifier
-  ERROR
-    module_keyword
-    simple_identifier
-    ansi_port_declaration
-      net_port_header
-        port_direction
-      simple_identifier
-  line_compiler_directive
-    unsigned_number
-    quoted_string
-      quoted_string_item
-    level
-  port_declaration
-    output_declaration
-      list_of_port_identifiers
-        simple_identifier
-  ERROR
-  ERROR
-  module_declaration
-    module_ansi_header
-      module_keyword
-      simple_identifier
-      list_of_port_declarations
-        ansi_port_declaration
-          net_port_header
-            port_direction
-            net_port_type
-              data_type_or_implicit
-                implicit_data_type
-                  packed_dimension
-                    constant_range
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-          simple_identifier
-        ansi_port_declaration
-          net_port_header
-            port_direction
-            net_port_type
-              data_type_or_implicit
-                implicit_data_type
-                  packed_dimension
-                    constant_range
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-          simple_identifier
-        ansi_port_declaration
-          net_port_header
-            port_direction
-            net_port_type
-              data_type_or_implicit
-                implicit_data_type
-                  packed_dimension
-                    constant_range
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-          simple_identifier
-        ansi_port_declaration
-          net_port_header
-            port_direction
-          simple_identifier
-    net_declaration
-      net_type
-      data_type_or_implicit
-        implicit_data_type
-          packed_dimension
-            constant_range
-              constant_expression
-                constant_primary
-                  primary_literal
-                    integral_number
-                      decimal_number
-                        unsigned_number
-              constant_expression
-                constant_primary
-                  primary_literal
-                    integral_number
-                      decimal_number
-                        unsigned_number
-      list_of_net_decl_assignments
-        net_decl_assignment
-          simple_identifier
-    module_instantiation
-      simple_identifier
-      parameter_value_assignment
-        list_of_parameter_value_assignments
-          ordered_parameter_assignment
-            param_expression
-              mintypmax_expression
-                expression
-                  primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-      hierarchical_instance
-        name_of_instance
-          simple_identifier
-        list_of_port_connections
-          named_port_connection
-            simple_identifier
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          named_port_connection
-            simple_identifier
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          named_port_connection
-            conditional_compilation_directive
-              ifdef_condition
-                simple_identifier
-            simple_identifier
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          named_port_connection
-            conditional_compilation_directive
-            simple_identifier
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          named_port_connection
-            simple_identifier
-            expression
-              primary
-                primary_literal
-                  integral_number
-                    binary_number
-                      unsigned_number
-                      binary_base
-                      binary_value
-    module_instantiation
-      simple_identifier
-      parameter_value_assignment
-        list_of_parameter_value_assignments
-          ordered_parameter_assignment
-            param_expression
-              mintypmax_expression
-                expression
-                  primary
-                    primary_literal
-                      integral_number
-                        decimal_number
-                          unsigned_number
-      hierarchical_instance
-        name_of_instance
-          simple_identifier
-        list_of_port_connections
-          ordered_port_connection
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          ordered_port_connection
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-          ordered_port_connection
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-                select
-                  constant_range
-                    constant_expression
-                      constant_expression
-                        constant_primary
-                          simple_identifier
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-                    constant_expression
-                      constant_primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-          ordered_port_connection
-            expression
-              primary
-                primary_literal
-                  integral_number
-                    binary_number
-                      unsigned_number
-                      binary_base
-                      binary_value
-    continuous_assign
-      list_of_net_assignments
-        net_assignment
-          net_lvalue
-            simple_identifier
-          expression
-            primary
-              hierarchical_identifier
-                simple_identifier
-  module_declaration
-    module_nonansi_header
-      module_keyword
-      simple_identifier
-      parameter_port_list
-        parameter_port_declaration
-          parameter_declaration
-            list_of_param_assignments
-              param_assignment
-                simple_identifier
-                constant_param_expression
-                  constant_mintypmax_expression
-                    constant_expression
-                      constant_primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-        parameter_port_declaration
-          parameter_declaration
-            list_of_param_assignments
-              param_assignment
-                simple_identifier
-                constant_param_expression
-                  constant_mintypmax_expression
-                    constant_expression
-                      constant_primary
-                        constant_mintypmax_expression
-                          constant_expression
-                            constant_expression
-                              constant_primary
-                                simple_identifier
-                            constant_expression
-                              constant_primary
-                                primary_literal
-                                  integral_number
-                                    decimal_number
-                                      unsigned_number
-        parameter_port_declaration
-          parameter_declaration
-            list_of_param_assignments
-              param_assignment
-                simple_identifier
-                constant_param_expression
-                  constant_mintypmax_expression
-                    constant_expression
-                      constant_expression
-                        constant_primary
-                          simple_identifier
-                      constant_expression
-                        constant_primary
-                          simple_identifier
-                      constant_expression
-                        constant_primary
-                          primary_literal
-                            integral_number
-                              decimal_number
-                                unsigned_number
-      list_of_ports
-    module_item
-      module_declaration
-        module_nonansi_header
-          module_keyword
-          simple_identifier
-          list_of_ports
-        module_item
-          always_construct
-            always_keyword
-            statement
-              statement_item
-                blocking_assignment
-                  operator_assignment
-                    variable_lvalue
-                      hierarchical_identifier
-                        simple_identifier
-                    assignment_operator
-                    expression
-                      primary
-                        hierarchical_identifier
-                          simple_identifier
-                          simple_identifier
-                        select
-                          constant_range
-                            constant_expression
-                              constant_primary
-                                primary_literal
-                                  integral_number
-                                    decimal_number
-                                      unsigned_number
-                            constant_expression
-                              constant_primary
-                                primary_literal
-                                  integral_number
-                                    decimal_number
-                                      unsigned_number
-    module_item
-      always_construct
-        always_keyword
-        statement
-          statement_item
-            procedural_timing_control_statement
-              event_control
-                clocking_event
-                  event_expression
-                    edge_identifier
-                    expression
-                      primary
-                        hierarchical_identifier
-                          simple_identifier
-              statement_or_null
-                statement
-                  statement_item
-                    seq_block
-                      statement_or_null
-                        statement
-                          statement_item
-                            nonblocking_assignment
-                              variable_lvalue
-                                hierarchical_identifier
-                                  simple_identifier
-                                  simple_identifier
-                              expression
-                                primary
-                                  hierarchical_identifier
-                                    simple_identifier
-                      statement_or_null
-                        statement
-                          statement_item
-                            subroutine_call_statement
-                              subroutine_call
-                                tf_call
-                                  hierarchical_identifier
-                                    simple_identifier
-                                    simple_identifier
-                                  list_of_arguments
-                                    expression
-                                      primary
-                                        hierarchical_identifier
-                                          simple_identifier
-                      statement_or_null
-                        statement
-                          statement_item
-                            nonblocking_assignment
-                              variable_lvalue
-                                variable_lvalue
-                                  hierarchical_identifier
-                                    simple_identifier
-                                variable_lvalue
-                                  hierarchical_identifier
-                                    simple_identifier
-                                variable_lvalue
-                                  hierarchical_identifier
-                                    simple_identifier
-                              expression
-                                primary
-                                  hierarchical_identifier
-                                    simple_identifier
-                      statement_or_null
-                        statement
-                          statement_item
-                            nonblocking_assignment
-                              variable_lvalue
-                                hierarchical_identifier
-                                  simple_identifier
-                              expression
-                                text_macro_usage
-                                  simple_identifier
-                            ERROR
-                              simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              unary_operator
-              primary
-                mintypmax_expression
-                  expression
-                    expression
-                      primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-                    expression
-                      primary
-                        hierarchical_identifier
-                          simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-              constant_select
-                constant_range
-                  constant_expression
-                    constant_expression
-                      constant_primary
-                        simple_identifier
-                    constant_expression
-                      constant_primary
-                        primary_literal
-                          integral_number
-                            decimal_number
-                              unsigned_number
-                  constant_expression
-                    constant_primary
-                      primary_literal
-                        integral_number
-                          decimal_number
-                            unsigned_number
-            expression
-              primary
-                hierarchical_identifier
-                  simple_identifier
-    module_item
-      continuous_assign
-        list_of_variable_assignments
-          variable_assignment
-            variable_lvalue
-              hierarchical_identifier
-                simple_identifier
-            ERROR
-              text_macro_usage
-                simple_identifier
-            expression
-              primary
-                primary_literal
-                  integral_number
-                    binary_number
-                      binary_base
-                      binary_value
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              primary
-                function_subroutine_call
-                  subroutine_call
-                    system_tf_call
-                      system_tf_identifier
-                      list_of_arguments
-                        expression
-                          primary
-                            hierarchical_identifier
-                              simple_identifier
-    module_item
-      continuous_assign
-        list_of_net_assignments
-          net_assignment
-            net_lvalue
-              simple_identifier
-            expression
-              primary
-                function_subroutine_call
-                  subroutine_call
-                    method_call
-                      primary
-                        hierarchical_identifier
-                          simple_identifier
-                      method_call_body
-                        simple_identifier
-                        list_of_arguments
-                          expression
-                            primary
-                              primary_literal
-                                integral_number
-                                  decimal_number
-                                    unsigned_number
-                          expression
-                            primary
-                              primary_literal
-                                integral_number
-                                  decimal_number
-                                    unsigned_number
-  module_declaration
-    module_nonansi_header
-      module_keyword
-      simple_identifier
-      list_of_ports
-    module_item
-      always_construct
-        always_keyword
-        statement
-          statement_item
-            blocking_assignment
-              operator_assignment
-                variable_lvalue
-                  hierarchical_identifier
-                    simple_identifier
-                assignment_operator
-                expression
-                  primary
-                    hierarchical_identifier
-                      simple_identifier
-                      simple_identifier
-                    select
-                      constant_range
-                        constant_expression
-                          constant_primary
-                            primary_literal
-                              integral_number
-                                decimal_number
-                                  unsigned_number
-                        constant_expression
-                          constant_primary
-                            primary_literal
-                              integral_number
-                                decimal_number
-                                  unsigned_number
+(
+package_declaration
+(
+simple_identifier
+)
+)
+(
+resetall_compiler_directive
+)
+(
+undefineall_compiler_directive
+)
+(
+include_compiler_directive
+(
+quoted_string
+(
+quoted_string_item
+)
+)
+)
+(
+undefine_compiler_directive
+(
+simple_identifier
+)
+)
+(
+text_macro_definition
+(
+text_macro_name
+(
+simple_identifier
+)
+(
+list_of_formal_arguments
+(
+formal_argument
+(
+simple_identifier
+)
+)
+(
+formal_argument
+(
+simple_identifier
+)
+)
+)
+)
+(
+macro_text
+)
+)
+(
+text_macro_definition
+(
+text_macro_name
+(
+simple_identifier
+)
+)
+(
+macro_text
+)
+)
+(
+text_macro_definition
+(
+text_macro_name
+(
+simple_identifier
+)
+)
+(
+macro_text
+)
+)
+(
+module_declaration
+(
+module_nonansi_header
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+list_of_ports
+(
+port
+(
+simple_identifier
+)
+)
+(
+port
+(
+simple_identifier
+)
+)
+(
+port
+(
+simple_identifier
+)
+)
+(
+port
+(
+simple_identifier
+)
+)
+)
+)
+(
+module_item
+(
+parameter_declaration
+(
+list_of_param_assignments
+(
+param_assignment
+(
+simple_identifier
+)
+(
+constant_param_expression
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+parameter_declaration
+(
+list_of_param_assignments
+(
+param_assignment
+(
+simple_identifier
+)
+(
+constant_param_expression
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+port_declaration
+(
+input_declaration
+(
+net_port_type
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+list_of_port_identifiers
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+module_item
+(
+port_declaration
+(
+output_declaration
+(
+list_of_port_identifiers
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+module_item
+(
+port_declaration
+(
+output_declaration
+(
+net_port_type
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+list_of_port_identifiers
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+module_item
+(
+port_declaration
+(
+input_declaration
+(
+list_of_port_identifiers
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+module_item
+(
+net_declaration
+(
+net_type
+)
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+list_of_net_decl_assignments
+(
+net_decl_assignment
+(
+simple_identifier
+)
+)
+(
+net_decl_assignment
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+module_item
+(
+conditional_compilation_directive
+(
+ifdef_condition
+(
+simple_identifier
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+conditional_compilation_directive
+(
+ifdef_condition
+(
+simple_identifier
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+conditional_compilation_directive
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+conditional_compilation_directive
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+conditional_expression
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+text_macro_usage
+(
+simple_identifier
+)
+(
+list_of_actual_arguments
+(
+actual_argument
+(
+param_expression
+(
+mintypmax_expression
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+actual_argument
+(
+param_expression
+(
+mintypmax_expression
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+)
+(
+simple_identifier
+)
+)
+(
+ERROR
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+ansi_port_declaration
+(
+net_port_header
+(
+port_direction
+)
+)
+(
+simple_identifier
+)
+)
+)
+(
+line_compiler_directive
+(
+unsigned_number
+)
+(
+quoted_string
+(
+quoted_string_item
+)
+)
+(
+level
+)
+)
+(
+port_declaration
+(
+output_declaration
+(
+list_of_port_identifiers
+(
+simple_identifier
+)
+)
+)
+)
+(
+ERROR
+)
+(
+ERROR
+)
+(
+module_declaration
+(
+module_ansi_header
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+list_of_port_declarations
+(
+ansi_port_declaration
+(
+net_port_header
+(
+port_direction
+)
+(
+net_port_type
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+simple_identifier
+)
+)
+(
+ansi_port_declaration
+(
+net_port_header
+(
+port_direction
+)
+(
+net_port_type
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+simple_identifier
+)
+)
+(
+ansi_port_declaration
+(
+net_port_header
+(
+port_direction
+)
+(
+net_port_type
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+simple_identifier
+)
+)
+(
+ansi_port_declaration
+(
+net_port_header
+(
+port_direction
+)
+)
+(
+simple_identifier
+)
+)
+)
+)
+(
+net_declaration
+(
+net_type
+)
+(
+data_type_or_implicit
+(
+implicit_data_type
+(
+packed_dimension
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+list_of_net_decl_assignments
+(
+net_decl_assignment
+(
+simple_identifier
+)
+)
+)
+)
+(
+module_instantiation
+(
+simple_identifier
+)
+(
+parameter_value_assignment
+(
+list_of_parameter_value_assignments
+(
+ordered_parameter_assignment
+(
+param_expression
+(
+mintypmax_expression
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+hierarchical_instance
+(
+name_of_instance
+(
+simple_identifier
+)
+)
+(
+list_of_port_connections
+(
+named_port_connection
+(
+simple_identifier
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+named_port_connection
+(
+simple_identifier
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+named_port_connection
+(
+conditional_compilation_directive
+(
+ifdef_condition
+(
+simple_identifier
+)
+)
+)
+(
+simple_identifier
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+named_port_connection
+(
+conditional_compilation_directive
+)
+(
+simple_identifier
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+named_port_connection
+(
+simple_identifier
+)
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+binary_number
+(
+unsigned_number
+)
+(
+binary_base
+)
+(
+binary_value
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_instantiation
+(
+simple_identifier
+)
+(
+parameter_value_assignment
+(
+list_of_parameter_value_assignments
+(
+ordered_parameter_assignment
+(
+param_expression
+(
+mintypmax_expression
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+hierarchical_instance
+(
+name_of_instance
+(
+simple_identifier
+)
+)
+(
+list_of_port_connections
+(
+ordered_port_connection
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+ordered_port_connection
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+ordered_port_connection
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+(
+select
+(
+constant_range
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+ordered_port_connection
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+binary_number
+(
+unsigned_number
+)
+(
+binary_base
+)
+(
+binary_value
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_declaration
+(
+module_nonansi_header
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+parameter_port_list
+(
+parameter_port_declaration
+(
+parameter_declaration
+(
+list_of_param_assignments
+(
+param_assignment
+(
+simple_identifier
+)
+(
+constant_param_expression
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+parameter_port_declaration
+(
+parameter_declaration
+(
+list_of_param_assignments
+(
+param_assignment
+(
+simple_identifier
+)
+(
+constant_param_expression
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_primary
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+parameter_port_declaration
+(
+parameter_declaration
+(
+list_of_param_assignments
+(
+param_assignment
+(
+simple_identifier
+)
+(
+constant_param_expression
+(
+constant_mintypmax_expression
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+list_of_ports
+)
+)
+(
+module_item
+(
+module_declaration
+(
+module_nonansi_header
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+list_of_ports
+)
+)
+(
+module_item
+(
+always_construct
+(
+always_keyword
+)
+(
+statement
+(
+statement_item
+(
+blocking_assignment
+(
+operator_assignment
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+assignment_operator
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+(
+select
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+always_construct
+(
+always_keyword
+)
+(
+statement
+(
+statement_item
+(
+procedural_timing_control_statement
+(
+event_control
+(
+clocking_event
+(
+event_expression
+(
+edge_identifier
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+(
+statement_or_null
+(
+statement
+(
+statement_item
+(
+seq_block
+(
+statement_or_null
+(
+statement
+(
+statement_item
+(
+nonblocking_assignment
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+(
+statement_or_null
+(
+statement
+(
+statement_item
+(
+subroutine_call_statement
+(
+subroutine_call
+(
+tf_call
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+(
+list_of_arguments
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+statement_or_null
+(
+statement
+(
+statement_item
+(
+nonblocking_assignment
+(
+variable_lvalue
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+(
+statement_or_null
+(
+statement
+(
+statement_item
+(
+nonblocking_assignment
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+expression
+(
+text_macro_usage
+(
+simple_identifier
+)
+)
+)
+)
+(
+ERROR
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+unary_operator
+)
+(
+primary
+(
+mintypmax_expression
+(
+expression
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+(
+constant_select
+(
+constant_range
+(
+constant_expression
+(
+constant_expression
+(
+constant_primary
+(
+simple_identifier
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_variable_assignments
+(
+variable_assignment
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+ERROR
+(
+text_macro_usage
+(
+simple_identifier
+)
+)
+)
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+binary_number
+(
+binary_base
+)
+(
+binary_value
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+primary
+(
+function_subroutine_call
+(
+subroutine_call
+(
+system_tf_call
+(
+system_tf_identifier
+)
+(
+list_of_arguments
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_item
+(
+continuous_assign
+(
+list_of_net_assignments
+(
+net_assignment
+(
+net_lvalue
+(
+simple_identifier
+)
+)
+(
+expression
+(
+primary
+(
+function_subroutine_call
+(
+subroutine_call
+(
+method_call
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+method_call_body
+(
+simple_identifier
+)
+(
+list_of_arguments
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+expression
+(
+primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+module_declaration
+(
+module_nonansi_header
+(
+module_keyword
+)
+(
+simple_identifier
+)
+(
+list_of_ports
+)
+)
+(
+module_item
+(
+always_construct
+(
+always_keyword
+)
+(
+statement
+(
+statement_item
+(
+blocking_assignment
+(
+operator_assignment
+(
+variable_lvalue
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+)
+)
+(
+assignment_operator
+)
+(
+expression
+(
+primary
+(
+hierarchical_identifier
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+(
+select
+(
+constant_range
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+(
+constant_expression
+(
+constant_primary
+(
+primary_literal
+(
+integral_number
+(
+decimal_number
+(
+unsigned_number
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)

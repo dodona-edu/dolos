@@ -1,142 +1,418 @@
 ---
 source: lib/src/winnowing/tokenizer.rs
-expression: node_tree(&tokens)
+expression: "names.join(\"\\n\")"
 ---
+(
 program
-  php_tag
-  function_definition
-    name
-    formal_parameters
-      simple_parameter
-        variable_name
-          name
-      simple_parameter
-        variable_name
-          name
-    compound_statement
-      expression_statement
-        assignment_expression
-          variable_name
-            name
-          function_call_expression
-            name
-            arguments
-              argument
-                variable_name
-                  name
-      expression_statement
-        assignment_expression
-          variable_name
-            name
-          encapsed_string
-      expression_statement
-        assignment_expression
-          variable_name
-            name
-          function_call_expression
-            name
-            arguments
-              argument
-                string
-                  string_content
-      expression_statement
-        assignment_expression
-          variable_name
-            name
-          function_call_expression
-            name
-            arguments
-              argument
-                string
-                  string_content
-      while_statement
-        parenthesized_expression
-          function_call_expression
-            name
-            arguments
-              argument
-                variable_name
-                  name
-        compound_statement
-          expression_statement
-            assignment_expression
-              variable_name
-                name
-              function_call_expression
-                name
-                arguments
-                  argument
-                    variable_name
-                      name
-          if_statement
-            parenthesized_expression
-              binary_expression
-                binary_expression
-                  variable_name
-                    name
-                  variable_name
-                    name
-                binary_expression
-                  variable_name
-                    name
-                  variable_name
-                    name
-            compound_statement
-              expression_statement
-                assignment_expression
-                  variable_name
-                    name
-                  binary_expression
-                    parenthesized_expression
-                      binary_expression
-                        parenthesized_expression
-                          binary_expression
-                            binary_expression
-                              variable_name
-                                name
-                              variable_name
-                                name
-                            variable_name
-                              name
-                        integer
-                    variable_name
-                      name
-          expression_statement
-            assignment_expression
-              variable_name
-                name
-              function_call_expression
-                name
-                arguments
-                  argument
-                    variable_name
-                      name
-                  argument
-                    integer
-          expression_statement
-            augmented_assignment_expression
-              variable_name
-                name
-              function_call_expression
-                name
-                arguments
-                  argument
-                    variable_name
-                      name
-      return_statement
-        variable_name
-          name
-  echo_statement
-    sequence_expression
-      function_call_expression
-        name
-        arguments
-          argument
-            encapsed_string
-              string_content
-          argument
-            integer
-      encapsed_string
-        escape_sequence
-  text_interpolation
-    php_end_tag
+(
+php_tag
+)
+(
+function_definition
+(
+name
+)
+(
+formal_parameters
+(
+simple_parameter
+(
+variable_name
+(
+name
+)
+)
+)
+(
+simple_parameter
+(
+variable_name
+(
+name
+)
+)
+)
+)
+(
+compound_statement
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+)
+)
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+encapsed_string
+)
+)
+)
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+string
+(
+string_content
+)
+)
+)
+)
+)
+)
+)
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+string
+(
+string_content
+)
+)
+)
+)
+)
+)
+)
+(
+while_statement
+(
+parenthesized_expression
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+)
+(
+compound_statement
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+)
+)
+(
+if_statement
+(
+parenthesized_expression
+(
+binary_expression
+(
+binary_expression
+(
+variable_name
+(
+name
+)
+)
+(
+variable_name
+(
+name
+)
+)
+)
+(
+binary_expression
+(
+variable_name
+(
+name
+)
+)
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+(
+compound_statement
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+binary_expression
+(
+parenthesized_expression
+(
+binary_expression
+(
+parenthesized_expression
+(
+binary_expression
+(
+binary_expression
+(
+variable_name
+(
+name
+)
+)
+(
+variable_name
+(
+name
+)
+)
+)
+(
+variable_name
+(
+name
+)
+)
+)
+)
+(
+integer
+)
+)
+)
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+)
+)
+(
+expression_statement
+(
+assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+variable_name
+(
+name
+)
+)
+)
+(
+argument
+(
+integer
+)
+)
+)
+)
+)
+)
+(
+expression_statement
+(
+augmented_assignment_expression
+(
+variable_name
+(
+name
+)
+)
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+return_statement
+(
+variable_name
+(
+name
+)
+)
+)
+)
+)
+(
+echo_statement
+(
+sequence_expression
+(
+function_call_expression
+(
+name
+)
+(
+arguments
+(
+argument
+(
+encapsed_string
+(
+string_content
+)
+)
+)
+(
+argument
+(
+integer
+)
+)
+)
+)
+(
+encapsed_string
+(
+escape_sequence
+)
+)
+)
+)
+(
+text_interpolation
+(
+php_end_tag
+)
+)
+)

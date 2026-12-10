@@ -1,147 +1,433 @@
 ---
 source: lib/src/winnowing/tokenizer.rs
-expression: node_tree(&tokens)
+expression: "names.join(\"\\n\")"
 ---
+(
 source_file
-  function_declaration
-    function_signature
-      type
-        type_identifier
-      identifier
-      formal_parameter_list
-        formal_parameter
-          type
-            type_identifier
-          identifier
-        formal_parameter
-          type
-            type_identifier
-          identifier
-    function_body
-      block
-        for_statement
-          identifier
-          list_literal
-            call_expression
-              member_expression
-                string_literal
-                  string_literal_single_quotes
-                    template_chars_single_single
-                identifier
-              arguments
-                decimal_integer_literal
-            call_expression
-              member_expression
-                string_literal
-                  string_literal_single_quotes
-                    template_chars_single_single
-                identifier
-              arguments
-                decimal_integer_literal
-          block
-            if_statement
-              logical_and_expression
-                relational_expression
-                  identifier
-                  relational_operator
-                  identifier
-                relational_expression
-                  identifier
-                  relational_operator
-                  additive_expression
-                    identifier
-                    additive_operator
-                    decimal_integer_literal
-              block
-                return_statement
-                  additive_expression
-                    identifier
-                    additive_operator
-                    multiplicative_expression
-                      parenthesized_expression
-                        additive_expression
-                          additive_expression
-                            identifier
-                            additive_operator
-                            identifier
-                          additive_operator
-                          identifier
-                      multiplicative_operator
-                      decimal_integer_literal
-        return_statement
-          identifier
-  function_declaration
-    function_signature
-      type
-        type_identifier
-      identifier
-      formal_parameter_list
-        formal_parameter
-          type
-            type_identifier
-          identifier
-        formal_parameter
-          type
-            type_identifier
-          identifier
-    function_body
-      call_expression
-        member_expression
-          identifier
-          identifier
-        arguments
-          call_expression
-            member_expression
-              member_expression
-                identifier
-                identifier
-              identifier
-            arguments
-              function_expression
-                formal_parameter_list
-                  formal_parameter
-                    identifier
-                function_expression_body
-                  call_expression
-                    identifier
-                    arguments
-                      identifier
-                      identifier
-  function_declaration
-    function_signature
-      type
-        void_type
-      identifier
-      formal_parameter_list
-    function_body
-      block
-        local_variable_declaration
-          initialized_variable_declaration
-            identifier
-            string_literal
-              string_literal_single_quotes
-                template_chars_single_single
-        local_variable_declaration
-          initialized_variable_declaration
-            identifier
-            call_expression
-              identifier
-              arguments
-                identifier
-                decimal_integer_literal
-        expression_statement
-          call_expression
-            identifier
-            arguments
-              identifier
-        expression_statement
-          call_expression
-            identifier
-            arguments
-              call_expression
-                identifier
-                arguments
-                  identifier
-                  unary_expression
-                    prefix_operator
-                    decimal_integer_literal
+(
+function_declaration
+(
+function_signature
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+(
+formal_parameter_list
+(
+formal_parameter
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+)
+(
+formal_parameter
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+)
+)
+)
+(
+function_body
+(
+block
+(
+for_statement
+(
+identifier
+)
+(
+list_literal
+(
+call_expression
+(
+member_expression
+(
+string_literal
+(
+string_literal_single_quotes
+(
+template_chars_single_single
+)
+)
+)
+(
+identifier
+)
+)
+(
+arguments
+(
+decimal_integer_literal
+)
+)
+)
+(
+call_expression
+(
+member_expression
+(
+string_literal
+(
+string_literal_single_quotes
+(
+template_chars_single_single
+)
+)
+)
+(
+identifier
+)
+)
+(
+arguments
+(
+decimal_integer_literal
+)
+)
+)
+)
+(
+block
+(
+if_statement
+(
+logical_and_expression
+(
+relational_expression
+(
+identifier
+)
+(
+relational_operator
+)
+(
+identifier
+)
+)
+(
+relational_expression
+(
+identifier
+)
+(
+relational_operator
+)
+(
+additive_expression
+(
+identifier
+)
+(
+additive_operator
+)
+(
+decimal_integer_literal
+)
+)
+)
+)
+(
+block
+(
+return_statement
+(
+additive_expression
+(
+identifier
+)
+(
+additive_operator
+)
+(
+multiplicative_expression
+(
+parenthesized_expression
+(
+additive_expression
+(
+additive_expression
+(
+identifier
+)
+(
+additive_operator
+)
+(
+identifier
+)
+)
+(
+additive_operator
+)
+(
+identifier
+)
+)
+)
+(
+multiplicative_operator
+)
+(
+decimal_integer_literal
+)
+)
+)
+)
+)
+)
+)
+)
+(
+return_statement
+(
+identifier
+)
+)
+)
+)
+)
+(
+function_declaration
+(
+function_signature
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+(
+formal_parameter_list
+(
+formal_parameter
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+)
+(
+formal_parameter
+(
+type
+(
+type_identifier
+)
+)
+(
+identifier
+)
+)
+)
+)
+(
+function_body
+(
+call_expression
+(
+member_expression
+(
+identifier
+)
+(
+identifier
+)
+)
+(
+arguments
+(
+call_expression
+(
+member_expression
+(
+member_expression
+(
+identifier
+)
+(
+identifier
+)
+)
+(
+identifier
+)
+)
+(
+arguments
+(
+function_expression
+(
+formal_parameter_list
+(
+formal_parameter
+(
+identifier
+)
+)
+)
+(
+function_expression_body
+(
+call_expression
+(
+identifier
+)
+(
+arguments
+(
+identifier
+)
+(
+identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+function_declaration
+(
+function_signature
+(
+type
+(
+void_type
+)
+)
+(
+identifier
+)
+(
+formal_parameter_list
+)
+)
+(
+function_body
+(
+block
+(
+local_variable_declaration
+(
+initialized_variable_declaration
+(
+identifier
+)
+(
+string_literal
+(
+string_literal_single_quotes
+(
+template_chars_single_single
+)
+)
+)
+)
+)
+(
+local_variable_declaration
+(
+initialized_variable_declaration
+(
+identifier
+)
+(
+call_expression
+(
+identifier
+)
+(
+arguments
+(
+identifier
+)
+(
+decimal_integer_literal
+)
+)
+)
+)
+)
+(
+expression_statement
+(
+call_expression
+(
+identifier
+)
+(
+arguments
+(
+identifier
+)
+)
+)
+)
+(
+expression_statement
+(
+call_expression
+(
+identifier
+)
+(
+arguments
+(
+call_expression
+(
+identifier
+)
+(
+arguments
+(
+identifier
+)
+(
+unary_expression
+(
+prefix_operator
+)
+(
+decimal_integer_literal
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)

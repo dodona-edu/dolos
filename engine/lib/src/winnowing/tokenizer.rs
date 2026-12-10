@@ -117,26 +117,6 @@ mod tests {
     /// The `samples/` directory at the root of the repository, with one directory per language.
     const SAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../samples");
 
-    /// The node kinds of `tokens`, one node per line, indented by its depth.
-    fn node_tree(tokens: &[Token]) -> String {
-        let mut names = tokens.iter().map(|token| token.name.as_str());
-        let mut tree = String::new();
-        let mut depth = 0;
-        while let Some(name) = names.next() {
-            if name == "(" {
-                // The node kind always follows its `(`.
-                let kind = names.next().expect("node kind after (");
-                tree.push_str(&"  ".repeat(depth));
-                tree.push_str(kind);
-                tree.push('\n');
-                depth += 1;
-            } else {
-                depth -= 1;
-            }
-        }
-        tree
-    }
-
     #[rstest]
     #[case::bash(Language::Bash, "bash/caesar.sh")]
     #[case::c(Language::C, "c/caesar.c")]
@@ -171,7 +151,8 @@ mod tests {
         let content = fs::read_to_string(Path::new(SAMPLES).join(sample)).unwrap();
         let tokens = Tokenizer::new(language, false).tokenize(&content);
         let name = sample.split('/').next().unwrap();
-        insta::assert_snapshot!(name, node_tree(&tokens));
+        let names: Vec<&str> = tokens.iter().map(|token| token.name.as_str()).collect();
+        insta::assert_snapshot!(name, names.join("\n"));
     }
 
     #[test]

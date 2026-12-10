@@ -1,187 +1,553 @@
 ---
 source: lib/src/winnowing/tokenizer.rs
-expression: node_tree(&tokens)
+expression: "names.join(\"\\n\")"
 ---
+(
 source_file
-  function_declaration
-    simple_identifier
-    parameter
-      simple_identifier
-      simple_identifier
-      user_type
-        type_identifier
-    parameter
-      simple_identifier
-      simple_identifier
-      user_type
-        type_identifier
-    user_type
-      type_identifier
-    function_body
-      statements
-        guard_statement
-          value_binding_pattern
-          simple_identifier
-          navigation_expression
-            simple_identifier
-            navigation_suffix
-              simple_identifier
-          navigation_expression
-            simple_identifier
-            navigation_suffix
-              simple_identifier
-          else
-          statements
-            control_transfer_statement
-              simple_identifier
-        property_declaration
-          value_binding_pattern
-          pattern
-            simple_identifier
-          ternary_expression
-            navigation_expression
-              simple_identifier
-              navigation_suffix
-                simple_identifier
-            call_expression
-              simple_identifier
-              call_suffix
-                value_arguments
-                  value_argument
-                    value_argument_label
-                      simple_identifier
-                    line_string_literal
-                      line_str_text
-            call_expression
-              simple_identifier
-              call_suffix
-                value_arguments
-                  value_argument
-                    value_argument_label
-                      simple_identifier
-                    line_string_literal
-                      line_str_text
-        property_declaration
-          value_binding_pattern
-          pattern
-            simple_identifier
-          multiplicative_expression
-            tuple_expression
-              additive_expression
-                multiplicative_expression
-                  tuple_expression
-                    additive_expression
-                      call_expression
-                        simple_identifier
-                        call_suffix
-                          value_arguments
-                            value_argument
-                              additive_expression
-                                simple_identifier
-                                simple_identifier
-                      simple_identifier
-                  integer_literal
-                integer_literal
-            integer_literal
-        control_transfer_statement
-          call_expression
-            simple_identifier
-            call_suffix
-              value_arguments
-                value_argument
-                  call_expression
-                    navigation_expression
-                      simple_identifier
-                      navigation_suffix
-                        simple_identifier
-                    call_suffix
-                      value_arguments
-                        value_argument
-                          call_expression
-                            additive_expression
-                              simple_identifier
-                              simple_identifier
-                            call_suffix
-                              value_arguments
-                                value_argument
-                                  simple_identifier
-  function_declaration
-    simple_identifier
-    parameter
-      simple_identifier
-      simple_identifier
-      user_type
-        type_identifier
-    parameter
-      simple_identifier
-      user_type
-        type_identifier
-    user_type
-      type_identifier
-    function_body
-      statements
-        call_expression
-          simple_identifier
-          call_suffix
-            value_arguments
-              value_argument
-                call_expression
-                  navigation_expression
-                    simple_identifier
-                    navigation_suffix
-                      simple_identifier
-                  call_suffix
-                    lambda_literal
-                      statements
-                        call_expression
-                          simple_identifier
-                          call_suffix
-                            value_arguments
-                              value_argument
-                                simple_identifier
-                              value_argument
-                                value_argument_label
-                                  simple_identifier
-                                simple_identifier
-  property_declaration
-    value_binding_pattern
-    pattern
-      simple_identifier
-    line_string_literal
-      line_str_text
-  property_declaration
-    value_binding_pattern
-    pattern
-      simple_identifier
-    call_expression
-      simple_identifier
-      call_suffix
-        value_arguments
-          value_argument
-            simple_identifier
-          value_argument
-            value_argument_label
-              simple_identifier
-            integer_literal
-  call_expression
-    simple_identifier
-    call_suffix
-      value_arguments
-        value_argument
-          simple_identifier
-  call_expression
-    simple_identifier
-    call_suffix
-      value_arguments
-        value_argument
-          call_expression
-            simple_identifier
-            call_suffix
-              value_arguments
-                value_argument
-                  simple_identifier
-                value_argument
-                  value_argument_label
-                    simple_identifier
-                  prefix_expression
-                    integer_literal
+(
+function_declaration
+(
+simple_identifier
+)
+(
+parameter
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+(
+user_type
+(
+type_identifier
+)
+)
+)
+(
+parameter
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+(
+user_type
+(
+type_identifier
+)
+)
+)
+(
+user_type
+(
+type_identifier
+)
+)
+(
+function_body
+(
+statements
+(
+guard_statement
+(
+value_binding_pattern
+)
+(
+simple_identifier
+)
+(
+navigation_expression
+(
+simple_identifier
+)
+(
+navigation_suffix
+(
+simple_identifier
+)
+)
+)
+(
+navigation_expression
+(
+simple_identifier
+)
+(
+navigation_suffix
+(
+simple_identifier
+)
+)
+)
+(
+else
+)
+(
+statements
+(
+control_transfer_statement
+(
+simple_identifier
+)
+)
+)
+)
+(
+property_declaration
+(
+value_binding_pattern
+)
+(
+pattern
+(
+simple_identifier
+)
+)
+(
+ternary_expression
+(
+navigation_expression
+(
+simple_identifier
+)
+(
+navigation_suffix
+(
+simple_identifier
+)
+)
+)
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+value_argument_label
+(
+simple_identifier
+)
+)
+(
+line_string_literal
+(
+line_str_text
+)
+)
+)
+)
+)
+)
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+value_argument_label
+(
+simple_identifier
+)
+)
+(
+line_string_literal
+(
+line_str_text
+)
+)
+)
+)
+)
+)
+)
+)
+(
+property_declaration
+(
+value_binding_pattern
+)
+(
+pattern
+(
+simple_identifier
+)
+)
+(
+multiplicative_expression
+(
+tuple_expression
+(
+additive_expression
+(
+multiplicative_expression
+(
+tuple_expression
+(
+additive_expression
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+additive_expression
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+(
+simple_identifier
+)
+)
+)
+(
+integer_literal
+)
+)
+(
+integer_literal
+)
+)
+)
+(
+integer_literal
+)
+)
+)
+(
+control_transfer_statement
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+call_expression
+(
+navigation_expression
+(
+simple_identifier
+)
+(
+navigation_suffix
+(
+simple_identifier
+)
+)
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+call_expression
+(
+additive_expression
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+function_declaration
+(
+simple_identifier
+)
+(
+parameter
+(
+simple_identifier
+)
+(
+simple_identifier
+)
+(
+user_type
+(
+type_identifier
+)
+)
+)
+(
+parameter
+(
+simple_identifier
+)
+(
+user_type
+(
+type_identifier
+)
+)
+)
+(
+user_type
+(
+type_identifier
+)
+)
+(
+function_body
+(
+statements
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+call_expression
+(
+navigation_expression
+(
+simple_identifier
+)
+(
+navigation_suffix
+(
+simple_identifier
+)
+)
+)
+(
+call_suffix
+(
+lambda_literal
+(
+statements
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+simple_identifier
+)
+)
+(
+value_argument
+(
+value_argument_label
+(
+simple_identifier
+)
+)
+(
+simple_identifier
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+(
+property_declaration
+(
+value_binding_pattern
+)
+(
+pattern
+(
+simple_identifier
+)
+)
+(
+line_string_literal
+(
+line_str_text
+)
+)
+)
+(
+property_declaration
+(
+value_binding_pattern
+)
+(
+pattern
+(
+simple_identifier
+)
+)
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+simple_identifier
+)
+)
+(
+value_argument
+(
+value_argument_label
+(
+simple_identifier
+)
+)
+(
+integer_literal
+)
+)
+)
+)
+)
+)
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+simple_identifier
+)
+)
+)
+)
+)
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+call_expression
+(
+simple_identifier
+)
+(
+call_suffix
+(
+value_arguments
+(
+value_argument
+(
+simple_identifier
+)
+)
+(
+value_argument
+(
+value_argument_label
+(
+simple_identifier
+)
+)
+(
+prefix_expression
+(
+integer_literal
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
+)
