@@ -86,6 +86,7 @@ tree-sitter-grammars = { path = "../grammars" }
 tracing = { version = "0.1.44", default-features = false, features = ["std"] }
 
 [dev-dependencies]
+insta = "1.49.0"
 serde = { version = "1.0.228", features = ["derive"] }
 rstest = "0.29.0"
 tempfile = "3.27.0"
