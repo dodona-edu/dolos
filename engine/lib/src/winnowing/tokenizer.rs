@@ -110,7 +110,68 @@ mod tests {
     use super::*;
     use crate::winnowing::fingerprints::winnow;
     use crate::winnowing::hashes::{RollingHash, hash_token};
+    use rstest::rstest;
     use std::path::Path;
+
+    /// The `samples/` directory at the root of the repository.
+    const SAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../samples");
+
+    /// The node kinds of `tokens`, one node per line, indented by its depth.
+    fn node_tree(tokens: &[Token]) -> String {
+        let mut names = tokens.iter().map(|token| token.name.as_str());
+        let mut tree = String::new();
+        let mut depth = 0;
+        while let Some(name) = names.next() {
+            if name == "(" {
+                // The node kind always follows its `(`.
+                let kind = names.next().expect("node kind after (");
+                tree.push_str(&"  ".repeat(depth));
+                tree.push_str(kind);
+                tree.push('\n');
+                depth += 1;
+            } else {
+                depth -= 1;
+            }
+        }
+        tree
+    }
+
+    #[rstest]
+    #[case::bash(Language::Bash, "bash/caesar.sh")]
+    #[case::c(Language::C, "c/caesar.c")]
+    #[case::cpp(Language::Cpp, "cpp/caesar.cpp")]
+    #[case::csharp(Language::CSharp, "csharp/Caesar.cs")]
+    #[case::dart(Language::Dart, "dart/caesar.dart")]
+    #[case::elixir(Language::Elixir, "elixir/caesar.exs")]
+    #[case::elm(Language::Elm, "elm/Caesar.elm")]
+    #[case::go(Language::Go, "go/Caesar.go")]
+    #[case::groovy(Language::Groovy, "groovy/caesar.groovy")]
+    #[case::haskell(Language::Haskell, "haskell/Caesar.hs")]
+    #[case::java(Language::Java, "java/Caesar.java")]
+    #[case::javascript(Language::Javascript, "javascript/sample.js")]
+    #[case::julia(Language::Julia, "julia/caesar.jl")]
+    #[case::kotlin(Language::Kotlin, "kotlin/Caesar.kt")]
+    #[case::lua(Language::Lua, "lua/caesar.lua")]
+    #[case::modelica(Language::Modelica, "modelica/sample.mo")]
+    #[case::ocaml(Language::Ocaml, "ocaml/Caesar.ml")]
+    #[case::perl(Language::Perl, "perl/caesar.pl")]
+    #[case::php(Language::Php, "php/caesar.php")]
+    #[case::python(Language::Python, "python/caesar.py")]
+    #[case::r(Language::R, "r/caesar.R")]
+    #[case::ruby(Language::Ruby, "ruby/caesar.rb")]
+    #[case::rust(Language::Rust, "rust/caesar.rs")]
+    #[case::scala(Language::Scala, "scala/Caesar.scala")]
+    #[case::sql(Language::Sql, "sql/sample.sql")]
+    #[case::swift(Language::Swift, "swift/Caesar.swift")]
+    #[case::tsx(Language::Tsx, "tsx/sample.tsx")]
+    #[case::typescript(Language::Typescript, "typescript/caesar.ts")]
+    #[case::verilog(Language::Verilog, "verilog/module.v")]
+    fn sample_tokens_match_the_snapshot(#[case] language: Language, #[case] sample: &str) {
+        let content = std::fs::read_to_string(Path::new(SAMPLES).join(sample)).unwrap();
+        let tokens = Tokenizer::new(language, false).tokenize(&content);
+        let name = sample.split('/').next().unwrap();
+        insta::assert_snapshot!(name, node_tree(&tokens));
+    }
 
     #[test]
     fn tokens_wrap_every_named_node_in_brackets() {
