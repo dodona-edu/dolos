@@ -111,9 +111,10 @@ mod tests {
     use crate::winnowing::fingerprints::winnow;
     use crate::winnowing::hashes::{RollingHash, hash_token};
     use rstest::rstest;
+    use std::fs;
     use std::path::Path;
 
-    /// The `samples/` directory at the root of the repository.
+    /// The `samples/` directory at the root of the repository, with one directory per language.
     const SAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../samples");
 
     /// The node kinds of `tokens`, one node per line, indented by its depth.
@@ -136,41 +137,80 @@ mod tests {
         tree
     }
 
+    /// The number of `ERROR` and `MISSING` nodes in the tree of `node`.
+    fn error_count(node: Node) -> usize {
+        let own = usize::from(node.is_error() || node.is_missing());
+        let mut cursor = node.walk();
+        let children: usize = node.children(&mut cursor).map(error_count).sum();
+        own + children
+    }
+
     #[rstest]
-    #[case::bash(Language::Bash, "bash/caesar.sh")]
-    #[case::c(Language::C, "c/caesar.c")]
-    #[case::cpp(Language::Cpp, "cpp/caesar.cpp")]
-    #[case::csharp(Language::CSharp, "csharp/Caesar.cs")]
-    #[case::dart(Language::Dart, "dart/caesar.dart")]
-    #[case::elixir(Language::Elixir, "elixir/caesar.exs")]
-    #[case::elm(Language::Elm, "elm/Caesar.elm")]
-    #[case::go(Language::Go, "go/Caesar.go")]
-    #[case::groovy(Language::Groovy, "groovy/caesar.groovy")]
-    #[case::haskell(Language::Haskell, "haskell/Caesar.hs")]
-    #[case::java(Language::Java, "java/Caesar.java")]
-    #[case::javascript(Language::Javascript, "javascript/sample.js")]
-    #[case::julia(Language::Julia, "julia/caesar.jl")]
-    #[case::kotlin(Language::Kotlin, "kotlin/Caesar.kt")]
-    #[case::lua(Language::Lua, "lua/caesar.lua")]
-    #[case::modelica(Language::Modelica, "modelica/sample.mo")]
-    #[case::ocaml(Language::Ocaml, "ocaml/Caesar.ml")]
-    #[case::perl(Language::Perl, "perl/caesar.pl")]
-    #[case::php(Language::Php, "php/caesar.php")]
-    #[case::python(Language::Python, "python/caesar.py")]
-    #[case::r(Language::R, "r/caesar.R")]
-    #[case::ruby(Language::Ruby, "ruby/caesar.rb")]
-    #[case::rust(Language::Rust, "rust/caesar.rs")]
-    #[case::scala(Language::Scala, "scala/Caesar.scala")]
-    #[case::sql(Language::Sql, "sql/sample.sql")]
-    #[case::swift(Language::Swift, "swift/Caesar.swift")]
-    #[case::tsx(Language::Tsx, "tsx/sample.tsx")]
-    #[case::typescript(Language::Typescript, "typescript/caesar.ts")]
-    #[case::verilog(Language::Verilog, "verilog/module.v")]
-    fn sample_tokens_match_the_snapshot(#[case] language: Language, #[case] sample: &str) {
-        let content = std::fs::read_to_string(Path::new(SAMPLES).join(sample)).unwrap();
+    #[case::bash(Language::Bash, "bash/caesar.sh", 5)]
+    #[case::c(Language::C, "c/caesar.c", 0)]
+    #[case::cpp(Language::Cpp, "cpp/caesar.cpp", 0)]
+    #[case::csharp(Language::CSharp, "csharp/Caesar.cs", 0)]
+    #[case::dart(Language::Dart, "dart/caesar.dart", 0)]
+    #[case::elixir(Language::Elixir, "elixir/caesar.exs", 0)]
+    #[case::elm(Language::Elm, "elm/Caesar.elm", 0)]
+    #[case::go(Language::Go, "go/Caesar.go", 0)]
+    #[case::groovy(Language::Groovy, "groovy/caesar.groovy", 0)]
+    #[case::haskell(Language::Haskell, "haskell/Caesar.hs", 0)]
+    #[case::java(Language::Java, "java/Caesar.java", 0)]
+    #[case::javascript(Language::Javascript, "javascript/sample.js", 0)]
+    #[case::julia(Language::Julia, "julia/caesar.jl", 0)]
+    #[case::kotlin(Language::Kotlin, "kotlin/Caesar.kt", 0)]
+    #[case::lua(Language::Lua, "lua/caesar.lua", 0)]
+    #[case::modelica(Language::Modelica, "modelica/sample.mo", 0)]
+    #[case::ocaml(Language::Ocaml, "ocaml/Caesar.ml", 0)]
+    #[case::perl(Language::Perl, "perl/caesar.pl", 0)]
+    #[case::php(Language::Php, "php/caesar.php", 0)]
+    #[case::python(Language::Python, "python/caesar.py", 0)]
+    #[case::r(Language::R, "r/caesar.R", 0)]
+    #[case::ruby(Language::Ruby, "ruby/caesar.rb", 0)]
+    #[case::rust(Language::Rust, "rust/caesar.rs", 0)]
+    #[case::scala(Language::Scala, "scala/Caesar.scala", 0)]
+    #[case::sql(Language::Sql, "sql/sample.sql", 0)]
+    #[case::swift(Language::Swift, "swift/Caesar.swift", 0)]
+    #[case::tsx(Language::Tsx, "tsx/sample.tsx", 0)]
+    #[case::typescript(Language::Typescript, "typescript/caesar.ts", 0)]
+    #[case::verilog(Language::Verilog, "verilog/module.v", 5)]
+    fn sample_tokens_match_the_snapshot(
+        #[case] language: Language,
+        #[case] sample: &str,
+        #[case] errors: usize,
+    ) {
+        let content = fs::read_to_string(Path::new(SAMPLES).join(sample)).unwrap();
+
+        // The snapshot does not show `MISSING` nodes of anonymous kinds, such as `}`.
+        let mut parser = Parser::new();
+        let grammar = language.tree_sitter_language().unwrap();
+        parser.set_language(&grammar.into()).unwrap();
+        let tree = parser.parse(&content, None).unwrap();
+        assert_eq!(
+            error_count(tree.root_node()),
+            errors,
+            "syntax errors in {sample}"
+        );
+
         let tokens = Tokenizer::new(language, false).tokenize(&content);
         let name = sample.split('/').next().unwrap();
         insta::assert_snapshot!(name, node_tree(&tokens));
+    }
+
+    #[test]
+    fn every_language_has_a_sample_directory() {
+        let named: Vec<Language> = fs::read_dir(SAMPLES)
+            .unwrap()
+            .filter_map(|entry| Language::from_name(entry.unwrap().file_name().to_str()?))
+            .collect();
+        let missing: Vec<Language> = Language::ALL
+            .iter()
+            .copied()
+            .filter(|language| !named.contains(language))
+            .collect();
+
+        assert_eq!(missing, []);
     }
 
     #[test]
