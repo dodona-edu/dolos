@@ -60,6 +60,18 @@ describe("parseFiles", () => {
     expect(files[0].extra.timestamp).toEqual(new Date("2019-07-23T15:12:33Z"));
   });
 
+  it("parses a timestamp that the JavaScript date parser accepts", () => {
+    const info = JSON.stringify({ created_at: "2019-07-23 17:12:33 +02:00" });
+    const { files } = parseFiles([{ id: "0", path: "a.js", content: "", info }]);
+    expect(files[0].extra.timestamp).toEqual(new Date("2019-07-23T15:12:33Z"));
+  });
+
+  it("leaves a timestamp that is not a date undefined", () => {
+    const info = JSON.stringify({ created_at: "yesterday" });
+    const { files } = parseFiles([{ id: "0", path: "a.js", content: "", info }]);
+    expect(files[0].extra.timestamp).toBeUndefined();
+  });
+
   it("assigns DEFAULT_LABEL to every file when files.csv has no info column", () => {
     const { files, labels, hasLabels, hasUnlabeled, hasTimestamps } = parseFiles(withAnalysisData);
     expect(files.every((file) => file.label === DEFAULT_LABEL)).toBe(true);

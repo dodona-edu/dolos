@@ -69,14 +69,14 @@ function parseAnalysisData(row: FileRow): AnalysisData | undefined {
   };
 }
 
-// Parse a `created_at` value as ISO 8601 or in the Dodona format `2019-07-23 17:12:33 +0200`.
+// Parse a `created_at` value with the JavaScript date parser, as Dolos 2 did.
+// The Dodona format `2019-07-23 17:12:33 +0200` is also parsed in browsers whose date parser rejects it.
 function parseTimestamp(value: string | undefined): Date | undefined {
   if (!value) return undefined;
-  const candidates = [
-    DateTime.fromISO(value, { setZone: true }),
-    DateTime.fromFormat(value, "yyyy-MM-dd HH:mm:ss ZZZ", { setZone: true }),
-  ];
-  return candidates.find((candidate) => candidate.isValid)?.toJSDate();
+  const date = new Date(value);
+  if (!isNaN(date.getTime())) return date;
+  const dodona = DateTime.fromFormat(value, "yyyy-MM-dd HH:mm:ss ZZZ", { setZone: true });
+  return dodona.isValid ? dodona.toJSDate() : undefined;
 }
 
 // Parse the name, the label and the timestamp from the `info` JSON column of a row of `files.csv`.
