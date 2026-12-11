@@ -8,10 +8,12 @@ export interface PairRow {
   leftFileId: string;
   rightFileId: string;
   similarity: string;
-  totalOverlap: string;
   longestFragment: string;
-  leftCovered: string;
-  rightCovered: string;
+  overlapLeft: string;
+  overlapRight: string;
+  totalLeft: string;
+  totalRight: string;
+  totalOverlap: string;
 }
 
 export function parsePairs(pairData: PairRow[], files: File[]): Pair[] {
@@ -21,10 +23,12 @@ export function parsePairs(pairData: PairRow[], files: File[]): Pair[] {
     pairs[id] = {
       id,
       similarity: parseFloat(row.similarity),
-      longestFragment: parseFloat(row.longestFragment),
-      totalOverlap: parseFloat(row.totalOverlap),
-      leftCovered: parseFloat(row.leftCovered),
-      rightCovered: parseFloat(row.rightCovered),
+      longestFragment: parseInt(row.longestFragment),
+      totalOverlap: parseInt(row.totalOverlap),
+      leftCovered: parseInt(row.overlapLeft),
+      rightCovered: parseInt(row.overlapRight),
+      leftTotal: parseInt(row.totalLeft),
+      rightTotal: parseInt(row.totalRight),
       leftFile: files[parseInt(row.leftFileId)],
       rightFile: files[parseInt(row.rightFileId)],
       fragments: null,
