@@ -11,9 +11,9 @@
         <span>{{ props.file.extra.fullName }}</span>
       </div>
 
-      <div v-if="props.file.extra.labels" class="file-info-subtitle" :style="{ color: labelColor }">
-        <v-icon :color="labelColor" size="small">mdi-tag-outline</v-icon>
-        {{ props.file.extra.labels }}
+      <div v-if="props.file.extra.labels" class="file-info-subtitle" :style="{ color: props.file.label.color }">
+        <v-icon :color="props.file.label.color" size="small">mdi-tag-outline</v-icon>
+        {{ props.file.label.name }}
       </div>
 
       <div v-if="props.file.extra.timestamp" class="file-info-subtitle text-medium-emphasis">
@@ -33,17 +33,12 @@
 
 <script lang="ts" setup>
 import { File } from "@/api/models";
-import { useFileStore } from "@/stores/report";
-import { storeToRefs } from "pinia";
-import { computed } from "vue";
 
 interface Props {
   file: File;
 }
 
 const props = withDefaults(defineProps<Props>(), {});
-const { legend } = storeToRefs(useFileStore());
-const labelColor = computed(() => legend.value[props.file?.extra?.labels ?? ""].color ?? "");
 </script>
 
 <style lang="scss" scoped>
