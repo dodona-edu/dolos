@@ -85,6 +85,7 @@
 <script lang="ts" setup>
 import { computed, shallowRef, watch } from "vue";
 import { Pair, Metadata } from "@/api/models";
+import { swapPair } from "@/util/SwapPair";
 
 interface Props {
   pair: Pair;
@@ -123,26 +124,8 @@ watch(
   { immediate: true },
 );
 
-// Active pair of files.
-// Used to make the switch between left and right file easier.
-const activePair = computed<Pair>(() => {
-  if (filesSwapped.value) {
-    return {
-      ...props.pair,
-      leftFile: props.pair.rightFile,
-      rightFile: props.pair.leftFile,
-      fragments: props.pair.fragments
-        ? props.pair.fragments.map((fragment) => ({
-            ...fragment,
-            left: fragment.right,
-            right: fragment.left,
-          }))
-        : null,
-    };
-  }
-
-  return props.pair;
-});
+// Active pair of files, with the sides swapped when the user swaps the files.
+const activePair = computed<Pair>(() => (filesSwapped.value ? swapPair(props.pair) : props.pair));
 
 // Swap the files.
 const swapFiles = (): void => {
