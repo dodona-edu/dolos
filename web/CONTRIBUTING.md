@@ -79,6 +79,15 @@ When everything is set up, you can use the following commands during development
 - `npm run test:visual:docker`: runs the visual tests in the Playwright Docker image that made the screenshot baselines, add `-- --update-snapshots` to update them.
   `npm run test:visual` runs the same tests with the browser of `npx playwright install firefox`, but its screenshots can differ from the baselines
 
+The demo report in `public/data` comes from the Pyramidal constants exercise in `demo-datasets.zip`. Generate it again from the `engine/` directory with:
+
+```sh
+unzip ../web/demo-datasets.zip -d <datasets>
+cargo run --release -p dolos-cli -- run -l python -n "Pyramidal constants exercise" -f csv --include-analysis-data -o <report> "<datasets>/exercise - Pyramidal constants/info.csv"
+```
+
+Then copy the CSV files from `<report>` into `public/data` and update the visual test baselines.
+
 You can change the following environment variables to alter how the UI works:
 
 - `VITE_API_URL` (default: http://localhost:3000) points to the Dolos API url

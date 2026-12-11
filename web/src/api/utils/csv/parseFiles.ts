@@ -1,7 +1,8 @@
 import { names, animals, uniqueNamesGenerator } from "unique-names-generator";
+import { DateTime } from "luxon";
 import { AnalysisData, File, Interval, Label, Legend, Region } from "@/api/models";
 import { commonFilenamePrefix } from "@/api/utils/file";
-import { parseJsonArray } from "@/api/utils/json";
+import { isRecord, optionalString, parseJsonArray } from "@/api/utils/json";
 
 export const DEFAULT_LABEL: Label = {
   name: "No label",
@@ -42,6 +43,7 @@ export interface FileRow {
   fingerprints?: string;
   fingerprintRegions?: string;
   ignoredIntervals?: string;
+  info?: string;
 }
 
 function isNumber(value: unknown): value is number {
@@ -67,6 +69,28 @@ function parseAnalysisData(row: FileRow): AnalysisData | undefined {
   };
 }
 
+// Parse a `created_at` value with the JavaScript date parser, as Dolos 2 did.
+// The Dodona format `2019-07-23 17:12:33 +0200` is also parsed in browsers whose date parser rejects it.
+function parseTimestamp(value: string | undefined): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  if (!isNaN(date.getTime())) return date;
+  const dodona = DateTime.fromFormat(value, "yyyy-MM-dd HH:mm:ss ZZZ", { setZone: true });
+  return dodona.isValid ? dodona.toJSDate() : undefined;
+}
+
+// Parse the name, the label and the timestamp from the `info` JSON column of a row of `files.csv`.
+// A value is undefined when the column is empty or absent, or when it has no such key.
+function parseExtra(row: FileRow): File["extra"] {
+  const info: unknown = JSON.parse(row.info || "{}");
+  if (!isRecord(info)) return {};
+  return {
+    fullName: optionalString(info.full_name) || undefined,
+    labels: optionalString(info.labels) || optionalString(info.label) || undefined,
+    timestamp: parseTimestamp(optionalString(info.created_at)),
+  };
+}
+
 export interface ParseFilesResult {
   files: File[];
   labels: Legend;
@@ -89,8 +113,7 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
 
   for (const row of fileData) {
     const ext = row.path.split(".").pop() ?? "";
-    // `files.csv` has no name, labels or timestamp of a file.
-    const extra: File["extra"] = {};
+    const extra = parseExtra(row);
     hasTimestamps = hasTimestamps || !!extra.timestamp;
     const analysisData = parseAnalysisData(row);
     const file = {
