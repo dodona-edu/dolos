@@ -12,6 +12,7 @@
 import { File } from "@/api/models";
 import { useFileStore } from "@/stores/report";
 import { getLargestFieldOfScore } from "@/util/FileInterestingness";
+import { isInBin } from "@/util/HistogramBins";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
@@ -55,7 +56,7 @@ const calculateBinColor = (x0: number, x1: number): string => {
   const defaultColor = "#1976D2";
   const warningColor = "#ff5252";
 
-  if (lineValue.value && (x0 || 0) < lineValue.value && (x1 || 0) >= lineValue.value) {
+  if (lineValue.value !== null && isInBin(lineValue.value, x0, x1)) {
     return warningColor;
   }
 
