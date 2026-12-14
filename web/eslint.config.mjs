@@ -16,12 +16,6 @@ export default withVueTs(
   vueTsConfigs.recommendedTypeChecked,
   pluginVuetify.configs["flat/recommended-v4"],
   {
-    name: "app/ts-rules",
-    rules: {
-      "@typescript-eslint/no-unused-vars": ["error", { destructuredArrayIgnorePattern: "^_" }],
-    },
-  },
-  {
     name: "app/vue-rules",
     files: ["**/*.vue"],
     rules: {

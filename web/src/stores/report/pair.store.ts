@@ -10,9 +10,6 @@ import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunction
 import type { PairFragments } from "@/api/workers/fragments.worker";
 import { endpointSymbol } from "vite-plugin-comlink/symbol";
 
-// Time after which the comparison of a pair is rejected.
-const COMPARE_TIMEOUT_MS = 60_000;
-
 /**
  * Store containing the pair data & helper functions.
  */
@@ -77,7 +74,7 @@ export const usePairStore = defineStore("pairs", () => {
   // Prevent an unhandled rejection before a comparison waits on this promise.
   fragmentsWorkerFailed.catch(() => {});
 
-  // Compute the fragments of two files in the fragments worker. Reject on a worker error or after the timeout.
+  // Compute the fragments of two files in the fragments worker. Reject on a worker error or after one minute.
   async function computeFragments(
     left: AnalysisData,
     right: AnalysisData,
@@ -85,7 +82,7 @@ export const usePairStore = defineStore("pairs", () => {
   ): Promise<PairFragments> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error("The comparison of the pair timed out.")), COMPARE_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new Error("The comparison of the pair timed out.")), 60_000);
     });
     try {
       return await Promise.race([
