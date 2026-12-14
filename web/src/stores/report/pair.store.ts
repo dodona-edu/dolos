@@ -7,7 +7,7 @@ import { useSettingsStore, useFileStore, useMetadataStore } from "@/stores/repor
 import { useAppMode } from "@/composables";
 import { AnalysisData, File, Pair } from "@/api/models";
 import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunctions";
-import { PairFragments } from "@/api/utils/fragments";
+import type { PairFragments } from "@/api/workers/fragments.worker";
 import { endpointSymbol } from "vite-plugin-comlink/symbol";
 
 // Time after which the comparison of a pair is rejected.
@@ -60,29 +60,39 @@ export const usePairStore = defineStore("pairs", () => {
   // If this store has been hydrated.
   const hydrated = shallowRef(false);
 
-  // Data worker
-  type DataWorker = typeof import("../../api/workers/data.worker");
-  const dataWorker = new ComlinkWorker<DataWorker>(new URL("../../api/workers/data.worker.ts", import.meta.url));
+  // Fragments worker
+  type FragmentsWorker = typeof import("../../api/workers/fragments.worker");
+  const fragmentsWorker = new ComlinkWorker<FragmentsWorker>(
+    new URL("../../api/workers/fragments.worker.ts", import.meta.url),
+  );
 
-  // Rejects when the data worker does not load or throws an uncaught error.
-  const dataWorkerFailed = new Promise<never>((_, reject) => {
-    dataWorker[endpointSymbol].addEventListener(
+  // Rejects when the fragments worker does not load or throws an uncaught error.
+  const fragmentsWorkerFailed = new Promise<never>((_, reject) => {
+    fragmentsWorker[endpointSymbol].addEventListener(
       "error",
-      (event) => reject(new Error("The data worker failed.", { cause: event })),
+      (event) => reject(new Error("The fragments worker failed.", { cause: event })),
       { once: true },
     );
   });
   // Prevent an unhandled rejection before a comparison waits on this promise.
-  dataWorkerFailed.catch(() => {});
+  fragmentsWorkerFailed.catch(() => {});
 
-  // Compare two files in the data worker. Reject on a worker error or after the timeout.
-  async function compareFiles(left: AnalysisData, right: AnalysisData, minMatchLength: number): Promise<PairFragments> {
+  // Compute the fragments of two files in the fragments worker. Reject on a worker error or after the timeout.
+  async function computeFragments(
+    left: AnalysisData,
+    right: AnalysisData,
+    minMatchLength: number,
+  ): Promise<PairFragments> {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const timeout = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new Error("The comparison of the pair timed out.")), COMPARE_TIMEOUT_MS);
     });
     try {
-      return await Promise.race([dataWorker.compareFiles(left, right, minMatchLength), dataWorkerFailed, timeout]);
+      return await Promise.race([
+        fragmentsWorker.computeFragments(left, right, minMatchLength),
+        fragmentsWorkerFailed,
+        timeout,
+      ]);
     } finally {
       clearTimeout(timer);
     }
@@ -114,8 +124,8 @@ export const usePairStore = defineStore("pairs", () => {
     }
 
     const minMatchLength = metadataStore.metadata.minLengthMatch;
-    const compared = await compareFiles(left, right, minMatchLength);
-    const pairWithFragments = { ...pair, ...compared };
+    const result = await computeFragments(left, right, minMatchLength);
+    const pairWithFragments = { ...pair, ...result };
     // Skip the store update when the store was hydrated with another report in the meantime.
     if (pairsById.value[pair.id] === pair) pairsById.value[pair.id] = pairWithFragments;
     return pairWithFragments;
