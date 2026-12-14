@@ -1,15 +1,14 @@
-property,value,type
-reportName,Pyramidal constants exercise,string
-kgramLength,23,number
-kgramsInWindow,17,number
-language,python,string
-maxFingerprintCount,null,object
-maxFingerprintPercentage,null,object
-minFragmentLength,0,number
-limitResults,null,object
-minSimilarity,0,number
-sortBy,total overlap,string
-fragmentSortBy,file order,string
-kgramData,false,boolean
-createdAt,2023-04-27T13:54:26.454Z,string
-languageDetected,true,boolean
+property,value
+reportName,Pyramidal constants exercise
+createdAt,2026-12-11T13:40:06.262828765Z
+language,Python
+kgramLength,23
+kgramsInWindow,17
+minLengthMatch,1
+includeComments,false
+includeFragments,false
+includeAnalysisData,true
+maxFingerprintFileCount,null
+sortBy,FileId
+fragmentSortBy,FileOrder
+template,[]
