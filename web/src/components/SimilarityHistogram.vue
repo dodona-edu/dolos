@@ -78,10 +78,11 @@ const histogramContent = histogramChart
 
 // Tooltip
 const tooltip = useD3Tooltip({ relativeToMouse: true });
+const tooltipField = computed(() => (props.field === "similarity" ? "highest similarity" : "longest fragment"));
 const tooltipMessage = (d: d3.Bin<number, number>): string => {
   return `
     There are <b>${d.length}</b> submissions that have a
-    highest similarity between <b>${d.x0}</b> and <b>${d.x1}</b>
+    ${tooltipField.value} between <b>${d.x0}</b> and <b>${d.x1}</b>
   `;
 };
 
@@ -137,7 +138,7 @@ const draw = (): void => {
   // Add the data.
   // Only add the data if there are any files available.
   if (binsData.value.length > 0) {
-    histogramContent
+    const bars = histogramContent
       .selectAll("rect")
       .data(bins)
       .enter()
@@ -147,11 +148,13 @@ const draw = (): void => {
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
       .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
-      .style("cursor", "pointer")
       .on("mouseover", (e: MouseEvent, d) => tooltip.onMouseOver(e, tooltipMessage(d)))
       .on("mousemove", (e: MouseEvent) => tooltip.onMouseMove(e))
-      .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e))
-      .on("click", (_: MouseEvent, d) => {
+      .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e));
+
+    // The Submissions page can only filter on similarity.
+    if (props.field === "similarity") {
+      bars.style("cursor", "pointer").on("click", (_: MouseEvent, d) => {
         const x0 = d.x0 ?? 0;
         const x1 = d.x1 ?? 1;
 
@@ -164,6 +167,7 @@ const draw = (): void => {
           },
         });
       });
+    }
   }
 
   // Add hover line.
