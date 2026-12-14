@@ -3,7 +3,7 @@
 You can improve the report by adding metadata together with your submissions:
 
 - Adding a submission timestamp will enable the **submission timeline**.
-- Adding a **label** to submissions will add a distinctly coloured label to the submissions show in the report. This is useful when you have multiple cohorts in a course.
+- Adding **labels** to submissions will add a distinctly coloured label to the submissions show in the report. This is useful when you have multiple cohorts in a course.
 - Adding a **full_name** will show the name of the submission author instead of the file name.
 
 Metadata does not alter how the plagiarism detection pipeline works.
@@ -24,7 +24,7 @@ The `info.csv` file must have a column `filename` that contains the paths of all
 
 These columns are optional, but will be used to improve the analysis:
 
-- `label`: a string label; the analysis report will use the same color for submissions with the same label (using the column name `labels` will also work, however only a single label is supported)
+- `labels`: a string label; the analysis report will use the same color for submissions with the same label (only a single label is supported)
 - `created_at`: a timestamp of the submission; timestamps are used to construct a timeline of submissions
 - `full_name`: a string with the full name of the submission author (student)
 
@@ -45,7 +45,7 @@ zoe.js
 ```
 
 ```csv [With optional columns]
-filename,label,created_at
+filename,labels,created_at
 alice.js,teacher,2019-07-23 17:12:33 +0200
 bob.js,,2019-07-25 11:02:57 +0200
 carol.js,group1,2019-07-25 14:43:20 +0200

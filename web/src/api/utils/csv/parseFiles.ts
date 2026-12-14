@@ -86,7 +86,7 @@ function parseExtra(row: FileRow): File["extra"] {
   if (!isRecord(info)) return {};
   return {
     fullName: optionalString(info.full_name) || undefined,
-    labels: optionalString(info.labels) || optionalString(info.label) || undefined,
+    labels: optionalString(info.labels) || undefined,
     timestamp: parseTimestamp(optionalString(info.created_at)),
   };
 }

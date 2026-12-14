@@ -53,10 +53,10 @@ describe("parseFiles", () => {
     expect(Object.keys(labels)).toEqual(["group-a", DEFAULT_LABEL.name]);
   });
 
-  it("reads a `label` key and an ISO 8601 timestamp", () => {
+  it("reads an ISO 8601 timestamp and ignores a `label` key", () => {
     const info = JSON.stringify({ label: "group-b", created_at: "2019-07-23T17:12:33+02:00" });
     const { files } = parseFiles([{ id: "0", path: "a.js", content: "", info }]);
-    expect(files[0].extra.labels).toBe("group-b");
+    expect(files[0].extra.labels).toBeUndefined();
     expect(files[0].extra.timestamp).toEqual(new Date("2019-07-23T15:12:33Z"));
   });
 
