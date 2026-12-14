@@ -62,7 +62,7 @@
     "vue": "^3.5.47",
     "vue-eslint-parser": "^10.5.1",
     "vue-router": "^5.6.1",
-    "vue-tsc": "^3.4.0",
+    "vue-tsc": "^3.4.1",
     "vuetify": "^4.3.6",
     "webfontloader": "^1.6.28"
   },
