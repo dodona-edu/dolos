@@ -13,7 +13,7 @@ describe("swapPair", () => {
       rightTotal: 40,
       leftIgnored: [leftRegion],
       rightIgnored: [rightRegion],
-      fragments: [{ left: leftRegion, right: rightRegion, length: 3 }],
+      fragments: [{ left: leftRegion, right: rightRegion }],
     });
 
     expect(swapPair(pair)).toEqual({
@@ -26,7 +26,7 @@ describe("swapPair", () => {
       rightTotal: 30,
       leftIgnored: [rightRegion],
       rightIgnored: [leftRegion],
-      fragments: [{ left: rightRegion, right: leftRegion, length: 3 }],
+      fragments: [{ left: rightRegion, right: leftRegion }],
     });
   });
 });

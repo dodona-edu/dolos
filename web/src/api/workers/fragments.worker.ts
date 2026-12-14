@@ -22,7 +22,6 @@ function matchToFragment(match: Match, leftRegions: Region[], rightRegions: Regi
   return {
     left: spanSelection(leftRegions, match.leftStart, match.leftStart + match.length),
     right: spanSelection(rightRegions, match.rightStart, match.rightStart + match.length),
-    length: match.length,
   };
 }
 
