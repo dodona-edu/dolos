@@ -356,7 +356,7 @@ impl Language {
             Language::Groovy => Grammar {
                 names: &["Groovy"],
                 extensions: &["groovy", "gvy", "gy", "gsh"],
-                tree_sitter: Some(tree_sitter_groovy::LANGUAGE),
+                tree_sitter: Some(dekobon_tree_sitter_groovy::LANGUAGE),
             },
             #[cfg(feature = "lang-haskell")]
             Language::Haskell => Grammar {
@@ -478,7 +478,7 @@ impl Language {
             Language::Verilog => Grammar {
                 names: &["Verilog"],
                 extensions: &["v", "vh"],
-                tree_sitter: Some(tree_sitter_verilog::LANGUAGE),
+                tree_sitter: Some(tree_sitter_systemverilog::LANGUAGE),
             },
         }
     }
