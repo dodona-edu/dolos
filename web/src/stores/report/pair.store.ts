@@ -5,8 +5,13 @@ import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import { singleLinkageCluster } from "@/util/clustering-algorithms/SingleLinkageClustering";
 import { useSettingsStore, useFileStore, useMetadataStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
-import { File, Pair } from "@/api/models";
+import { AnalysisData, File, Pair } from "@/api/models";
 import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunctions";
+import { PairFragments } from "@/api/utils/fragments";
+import { endpointSymbol } from "vite-plugin-comlink/symbol";
+
+// Time after which the comparison of a pair is rejected.
+const COMPARE_TIMEOUT_MS = 60_000;
 
 /**
  * Store containing the pair data & helper functions.
@@ -59,6 +64,30 @@ export const usePairStore = defineStore("pairs", () => {
   type DataWorker = typeof import("../../api/workers/data.worker");
   const dataWorker = new ComlinkWorker<DataWorker>(new URL("../../api/workers/data.worker.ts", import.meta.url));
 
+  // Rejects when the data worker does not load or throws an uncaught error.
+  const dataWorkerFailed = new Promise<never>((_, reject) => {
+    dataWorker[endpointSymbol].addEventListener(
+      "error",
+      (event) => reject(new Error("The data worker failed.", { cause: event })),
+      { once: true },
+    );
+  });
+  // Prevent an unhandled rejection before a comparison waits on this promise.
+  dataWorkerFailed.catch(() => {});
+
+  // Compare two files in the data worker. Reject on a worker error or after the timeout.
+  async function compareFiles(left: AnalysisData, right: AnalysisData, minMatchLength: number): Promise<PairFragments> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("The comparison of the pair timed out.")), COMPARE_TIMEOUT_MS);
+    });
+    try {
+      return await Promise.race([dataWorker.compareFiles(left, right, minMatchLength), dataWorkerFailed, timeout]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // Fetch the pairs from the CSV file.
   async function fetch(): Promise<PairRow[]> {
     const url = dataUrl.value + "/pairs.csv";
@@ -85,9 +114,10 @@ export const usePairStore = defineStore("pairs", () => {
     }
 
     const minMatchLength = metadataStore.metadata.minLengthMatch;
-    const compared = await dataWorker.compareFiles(left, right, minMatchLength);
+    const compared = await compareFiles(left, right, minMatchLength);
     const pairWithFragments = { ...pair, ...compared };
-    pairsById.value[pair.id] = pairWithFragments;
+    // Skip the store update when the store was hydrated with another report in the meantime.
+    if (pairsById.value[pair.id] === pair) pairsById.value[pair.id] = pairWithFragments;
     return pairWithFragments;
   }
 
