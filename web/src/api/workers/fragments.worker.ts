@@ -14,7 +14,7 @@ let ready: ReturnType<typeof init> | undefined;
 // Selection that covers the fingerprints in the half-open interval `[start, end)`.
 function spanSelection(regions: Region[], start: number, end: number): Selection {
   const [startRow, startCol] = regions[start];
-  const [, , endRow, endCol] = regions[end - 1];
+  const [_startRow, _startCol, endRow, endCol] = regions[end - 1];
   return { startRow, startCol, endRow, endCol };
 }
 
