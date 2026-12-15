@@ -1,14 +1,16 @@
 ---
 name: Programming language request
-about: Request support for a new programming language here
-title: 'Programmign language request:'
-labels: ''
+about: Ask Dolos to support a new programming language.
+title: 'Support <language>'
+type: Feature
+labels: grammars
 assignees: ''
-
 ---
 
-**What programming language do you want Dolos to support?**
+<!-- Name the programming language that Dolos should support. -->
 
+**Is your feature request related to a problem?**
+<!-- Optional. What do you want to analyze in this language? -->
 
-**(Optionally) Is there a tree-sitter parser for this language?**
-See if you can find a parser matching your language on this page: https://tree-sitter.github.io/tree-sitter/#parsers
+**Describe the solution you'd like**
+<!-- Is there a tree-sitter grammar for this language? See https://tree-sitter.github.io/tree-sitter/#parsers -->
