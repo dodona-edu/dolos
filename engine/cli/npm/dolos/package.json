@@ -1,0 +1,37 @@
+{
+  "name": "@dodona/dolos",
+  "version": "0.0.0",
+  "description": "The command line interface of Dolos, a source code plagiarism detection tool.",
+  "homepage": "https://dolos.ugent.be",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dodona-edu/dolos.git",
+    "directory": "engine/cli/npm/dolos"
+  },
+  "keywords": [
+    "plagiarism",
+    "source code",
+    "similarity",
+    "dolos"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "dolos": "bin/dolos.js"
+  },
+  "files": [
+    "bin/dolos.js"
+  ],
+  "optionalDependencies": {
+    "@dodona/dolos-darwin-arm64": "0.0.0",
+    "@dodona/dolos-darwin-x64": "0.0.0",
+    "@dodona/dolos-linux-arm64-gnu": "0.0.0",
+    "@dodona/dolos-linux-arm64-musl": "0.0.0",
+    "@dodona/dolos-linux-x64-gnu": "0.0.0",
+    "@dodona/dolos-linux-x64-musl": "0.0.0",
+    "@dodona/dolos-win32-arm64-msvc": "0.0.0",
+    "@dodona/dolos-win32-x64-msvc": "0.0.0"
+  }
+}
