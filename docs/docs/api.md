@@ -223,7 +223,7 @@ They have the [report format](/docs/output-files) of the Dolos CLI, with the ana
     "updated_at": "2024-03-11T14:11:19.141Z",
     "url": "{{ dolosURL }}/datasets/1234567891234567890",
     "id": "1234567891234567890",
-    "programming_language": "Javascript",
+    "programming_language": "javascript",
     "zipfile": "{{ dolosURL }}/rails/active_storage/blobs/redirect/<...>/example.zip",
     "name": "Example"
   }

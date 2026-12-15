@@ -26,7 +26,7 @@ The file has two columns, `property` and `value`, with one row per setting:
 |---------------------------|-------------------------------------------------------------------------------------------------|
 | `reportName`              | the name of the report                                                                          |
 | `createdAt`               | the time of the analysis, such as `2026-12-15T07:26:55.04003168Z`                               |
-| `language`                | the language of the files, such as `Python`, `Javascript` or `CSharp`                           |
+| `language`                | the language of the files, such as `python`, `javascript` or `csharp`                           |
 | `kgramLength`             | the _k_-gram length (`-k`)                                                                      |
 | `kgramsInWindow`          | the window length (`-w`)                                                                        |
 | `minLengthMatch`          | the minimum fragment length (`-s`)                                                              |
@@ -34,9 +34,9 @@ The file has two columns, `property` and `value`, with one row per setting:
 | `includeFragments`        | `true` when the report has `fragments.csv`                                                      |
 | `includeAnalysisData`     | `true` when `files.csv` has the analysis data                                                   |
 | `maxFingerprintFileCount` | the maximum number of files a fingerprint may occur in, from `-m` and `-M`, or `null` without a limit |
-| `sortBy`                  | the order of the pairs, such as `FileId` or `Similarity`                                        |
-| `fragmentSortBy`          | the order of the fragments, such as `FileOrder`                                                 |
-| `template`                | the paths of the templates (`-t`), as a JSON list                                               |
+| `sortBy`                  | the order of the pairs (`--sort-by`), such as `file-id` or `similarity`                         |
+| `fragmentSortBy`          | the order of the fragments (`-b`), such as `file-order`                                         |
+| `template`                | the file name of each template path (`-t`), without its folders, as a JSON list                |
 
 The `language` value is also a valid value for the `-l` option.
 
