@@ -87,6 +87,13 @@ fn every_language_but_char_has_a_grammar() {
 }
 
 #[test]
+fn from_name_accepts_the_id() {
+    for &lang in Language::ALL {
+        assert_eq!(Language::from_name(lang.id()), Some(lang));
+    }
+}
+
+#[test]
 fn from_name_accepts_the_debug_name() {
     for &lang in Language::ALL {
         assert_eq!(Language::from_name(&format!("{lang:?}")), Some(lang));

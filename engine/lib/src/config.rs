@@ -17,6 +17,36 @@ pub enum PairSortBy {
     LongestFragment,
 }
 
+impl PairSortBy {
+    /// Every pair order.
+    pub const ALL: [PairSortBy; 4] = [
+        PairSortBy::FileId,
+        PairSortBy::Similarity,
+        PairSortBy::TotalOverlap,
+        PairSortBy::LongestFragment,
+    ];
+
+    /// Return the name of this order, such as `"file-id"`.
+    ///
+    /// The CLI option `--sort-by` and `metadata.csv` use this name.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use dolos::PairSortBy;
+    ///
+    /// assert_eq!(PairSortBy::LongestFragment.name(), "longest-fragment");
+    /// ```
+    pub fn name(self) -> &'static str {
+        match self {
+            PairSortBy::FileId => "file-id",
+            PairSortBy::Similarity => "similarity",
+            PairSortBy::TotalOverlap => "total-overlap",
+            PairSortBy::LongestFragment => "longest-fragment",
+        }
+    }
+}
+
 /// The order of the fragments of a [`Pair`](crate::Pair).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum FragmentSortBy {
@@ -26,6 +56,34 @@ pub enum FragmentSortBy {
     KgramsDescending,
     /// By the start of the fragment in the left file, then in the right file.
     FileOrder,
+}
+
+impl FragmentSortBy {
+    /// Every fragment order.
+    pub const ALL: [FragmentSortBy; 3] = [
+        FragmentSortBy::KgramsAscending,
+        FragmentSortBy::KgramsDescending,
+        FragmentSortBy::FileOrder,
+    ];
+
+    /// Return the name of this order, such as `"file-order"`.
+    ///
+    /// The CLI option `--fragment-sort-by` and `metadata.csv` use this name.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use dolos::FragmentSortBy;
+    ///
+    /// assert_eq!(FragmentSortBy::KgramsAscending.name(), "kgrams-ascending");
+    /// ```
+    pub fn name(self) -> &'static str {
+        match self {
+            FragmentSortBy::KgramsAscending => "kgrams-ascending",
+            FragmentSortBy::KgramsDescending => "kgrams-descending",
+            FragmentSortBy::FileOrder => "file-order",
+        }
+    }
 }
 
 /// Validated configuration for a Dolos analysis run.

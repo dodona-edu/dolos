@@ -216,7 +216,7 @@ fn files_csv_holds_the_info_csv_columns_as_json() {
 }
 
 #[test]
-fn repeated_template_option_gives_a_template_of_several_files() {
+fn metadata_holds_the_file_name_of_each_template() {
     let tmp = TempDir::new().unwrap();
     let report_dir = csv_report(&tmp, &["-t", SAMPLE1, "-t", SAMPLE2]);
 
@@ -224,7 +224,7 @@ fn repeated_template_option_gives_a_template_of_several_files() {
         .into_iter()
         .find(|row| &row[0] == "template")
         .unwrap();
-    assert_eq!(&template[1], &format!(r#"["{SAMPLE1}","{SAMPLE2}"]"#));
+    assert_eq!(&template[1], r#"["sample1.js","sample2.js"]"#);
 }
 
 #[test]
@@ -239,7 +239,7 @@ fn default_sort_orders_are_written_to_the_metadata() {
     };
     assert_eq!(
         (value("sortBy"), value("fragmentSortBy")),
-        ("FileId".to_string(), "FileOrder".to_string())
+        ("file-id".to_string(), "file-order".to_string())
     );
 }
 
@@ -319,7 +319,7 @@ fn language_char_is_written_to_the_metadata() {
 
     let rows = read_rows(&report_dir.join("metadata.csv"));
     let language = rows.iter().find(|row| &row[0] == "language").unwrap();
-    assert_eq!(&language[1], "Char");
+    assert_eq!(&language[1], "char");
 }
 
 #[test]

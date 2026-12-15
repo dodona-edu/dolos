@@ -1,7 +1,7 @@
 property,value
 reportName,simple-dataset
 createdAt,2026-11-27T08:15:51.528610886Z
-language,Javascript
+language,javascript
 kgramLength,23
 kgramsInWindow,17
 minLengthMatch,1
@@ -9,6 +9,6 @@ includeComments,false
 includeFragments,false
 includeAnalysisData,true
 maxFingerprintFileCount,null
-sortBy,FileId
-fragmentSortBy,FileOrder
+sortBy,file-id
+fragmentSortBy,file-order
 template,[]
