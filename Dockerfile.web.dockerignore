@@ -2,10 +2,6 @@
 *
 !package.json
 !package-lock.json
-!cli/package.json
-!core/package.json
-!lib/package.json
-!parsers/package.json
 !web/
 !engine/
 engine/target/

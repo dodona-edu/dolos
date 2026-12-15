@@ -22,14 +22,10 @@ WORKDIR /repo
 
 # Install the dependencies in their own layer, so a source change does not install them again.
 COPY package.json package-lock.json ./
-COPY cli/package.json cli/
-COPY core/package.json core/
-COPY lib/package.json lib/
-COPY parsers/package.json parsers/
 COPY web/package.json web/
 COPY --from=wasm /engine/core-wasm/pkg engine/core-wasm/pkg
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --ignore-scripts --no-audit --no-fund
+    npm ci --no-audit --no-fund
 
 COPY web/ web/
 # The API URL is a placeholder. The container fills it in when it starts.

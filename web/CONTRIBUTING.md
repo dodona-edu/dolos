@@ -43,27 +43,18 @@ The mode in which the UI is built changes how the routing works, take a look at 
 
 ## Useful commands
 
-Make sure you have cloned the repository recursively, because the `parsers` module needs the submodules to compile:
+The web app uses the WebAssembly package of the engine. Build it first, in the **engine** directory (this needs [wasm-pack](https://github.com/wasm-bindgen/wasm-pack) and the Rust target `wasm32-unknown-unknown`):
 
 ```shell
-git clone --recursive git://github.com/dodona-edu/dolos.git
-
-# or, if you have cloned the repository already:
-git submodule update --init --recursive
+# in the engine directory:
+wasm-pack build core-wasm --target web --release
 ```
 
-Next, go to the **root directory** and ensure the npm dependencies are installed, up-to-date and the different modules are linked by running
+Next, go to the **root directory** and ensure the npm dependencies are installed and up-to-date by running
 
 ```shell
 # in the root directory:
 npm install
-```
-
-Then make sure to build the dolos-core manually by going to the **core** directory and running
-
-```shell
-# in the core directory:
-npm run build
 ```
 
 When everything is set up, you can use the following commands during development:

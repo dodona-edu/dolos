@@ -27,8 +27,6 @@ jobs:
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
-        with:
-          ignore-scripts: "true"
 
       - name: Build web 🔧
         working-directory: web
@@ -70,8 +68,6 @@ jobs:
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
-        with:
-          ignore-scripts: "true"
 
       - name: Lint 📏
         working-directory: web
@@ -99,8 +95,6 @@ jobs:
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
-        with:
-          ignore-scripts: "true"
 
       - name: Test 🧪
         working-directory: web
@@ -120,8 +114,6 @@ jobs:
 
       - name: Setup Node and dependencies 📚
         uses: ./.github/actions/setup-node-deps
-        with:
-          ignore-scripts: "true"
 
       # Runs the tests in the Playwright Docker image that matches @playwright/test.
       - name: Visual regression tests 📸

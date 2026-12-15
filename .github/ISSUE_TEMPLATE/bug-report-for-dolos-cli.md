@@ -1,8 +1,8 @@
 ---
 name: Bug report for Dolos CLI
-about: Report a bug found with the Dolos CLI or docker iamge
+about: Report a bug found with the Dolos CLI or Docker image
 title: ''
-labels: bug, Dolos CLI
+labels: bug, cli
 assignees: rien
 
 ---
