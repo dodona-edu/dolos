@@ -24,6 +24,8 @@ fn main() -> ExitCode {
 fn run(command: Command) -> anyhow::Result<()> {
     match command {
         Command::Run { files, dolos_args, output_args } => {
+            // Fail before the analysis, which can take long.
+            views::check(&output_args)?;
             let report = Dolos::new(files, dolos_args.try_into()?)?.build_report();
             views::show(output_args, &report)?;
         }
