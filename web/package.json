@@ -5,10 +5,6 @@
   "homepage": "https://dolos.ugent.be",
   "license": "MIT",
   "type": "module",
-  "exports": {
-    "types": "./index.d.ts",
-    "default": "./index.js"
-  },
   "scripts": {
     "dev": "vite",
     "dev:server": "VITE_API_URL=http://localhost:3000 VITE_MODE=server vite",
