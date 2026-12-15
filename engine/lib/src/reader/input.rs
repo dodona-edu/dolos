@@ -99,6 +99,11 @@ impl Input {
         Ok(path)
     }
 
+    /// Return `true` when the input has no files.
+    pub fn is_empty(&self) -> bool {
+        self.files.is_empty()
+    }
+
     /// Detect the language that the most file extensions belong to.
     /// [`Language::Char`] counts only when no file belongs to another language.
     ///

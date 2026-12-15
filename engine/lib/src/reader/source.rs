@@ -24,10 +24,16 @@ impl Source {
     /// name from the input, the source is named after the files that remain.
     ///
     /// # Errors
-    /// Fails when the paths cannot be read, the language cannot be detected or
-    /// fewer than 2 readable files remain.
+    /// Fails when the paths cannot be read, the input has no files, the
+    /// language cannot be detected or fewer than 2 readable files remain.
     pub fn create(paths: Vec<PathBuf>, language: Option<Language>) -> Result<Self> {
         let input = Input::open(paths)?;
+        if input.is_empty() {
+            return Err(Error::new(
+                ErrorKind::InvalidInput,
+                "the input has no files",
+            ));
+        }
         let language = match language {
             Some(language) => language,
             None => input.detect_language()?,
@@ -66,6 +72,26 @@ mod tests {
     #[test]
     fn create_rejects_empty_input() {
         assert!(Source::create(vec![], None).is_err());
+    }
+
+    #[rstest]
+    #[case::detected_language(None)]
+    #[case::given_language(Some(Language::Javascript))]
+    fn create_rejects_an_empty_directory(#[case] language: Option<Language>) {
+        let dir = tempfile::TempDir::new().unwrap();
+        let err = Source::create(vec![dir.path().into()], language)
+            .err()
+            .unwrap();
+        assert_eq!(err.to_string(), "the input has no files");
+    }
+
+    #[test]
+    fn create_rejects_a_csv_file_without_rows() {
+        let dir = tempfile::TempDir::new().unwrap();
+        let csv = dir.path().join("info.csv");
+        std::fs::write(&csv, "filename,labels\n").unwrap();
+        let err = Source::create(vec![csv], None).err().unwrap();
+        assert_eq!(err.to_string(), "the input has no files");
     }
 
     #[test]

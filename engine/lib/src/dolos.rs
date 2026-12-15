@@ -72,6 +72,8 @@ impl Dolos {
     ///
     /// Selecting the files:
     ///
+    /// - [`InvalidInput`] when the directory, the CSV file or the archive has
+    ///   no files, with or without a configured language.
     /// - [`InvalidInput`] when no language is configured and none can be
     ///   detected: no file has a known extension, or several languages share
     ///   the highest file count.
