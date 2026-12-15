@@ -1,4 +1,6 @@
 use assert_cmd::Command;
+use assert_cmd::assert::OutputAssertExt;
+use assert_cmd::cargo::CommandCargoExt;
 use predicates::prelude::*;
 use rstest::rstest;
 use std::path::{Path, PathBuf};
@@ -283,6 +285,20 @@ fn csv_output_rejects_an_existing_directory() {
     .assert()
     .failure()
     .stderr(predicate::str::contains("already exists"));
+}
+
+#[test]
+fn a_closed_output_pipe_stops_without_an_error() {
+    let (reader, writer) = std::io::pipe().unwrap();
+    drop(reader);
+
+    std::process::Command::cargo_bin("dolos")
+        .unwrap()
+        .args(["run", SAMPLE1, SAMPLE2, "-q"])
+        .stdout(writer)
+        .assert()
+        .success()
+        .stderr("");
 }
 
 #[test]
