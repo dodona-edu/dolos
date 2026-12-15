@@ -10,22 +10,277 @@ concurrency:
 
 permissions: {}
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
+  version:
+    name: "Check the version 🏷️"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      # The npm packages get the version of the tag. dolos --version prints the crate version.
+      - name: Compare the tag with the version of dolos-cli 🏷️
+        id: version
+        working-directory: engine
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          crate_version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "dolos-cli") | .version')
+          if [ "$version" != "$crate_version" ]; then
+            echo "::error::The tag $TAG does not match the version $crate_version of dolos-cli."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  cli:
+    name: "Build the CLI for ${{ matrix.platform }} 🔧"
+    needs: version
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - platform: linux-x64-gnu
+            target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+          - platform: linux-x64-musl
+            target: x86_64-unknown-linux-musl
+            runner: ubuntu-24.04
+          - platform: linux-arm64-gnu
+            target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+          - platform: linux-arm64-musl
+            target: aarch64-unknown-linux-musl
+            runner: ubuntu-24.04-arm
+          - platform: win32-x64-msvc
+            target: x86_64-pc-windows-msvc
+            runner: windows-2025
+          - platform: win32-arm64-msvc
+            target: aarch64-pc-windows-msvc
+            runner: windows-11-arm
+          - platform: darwin-x64
+            target: x86_64-apple-darwin
+            runner: macos-15-intel
+          - platform: darwin-arm64
+            target: aarch64-apple-darwin
+            runner: macos-15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      TARGET: ${{ matrix.target }}
+      VERSION: ${{ needs.version.outputs.version }}
+      BINARY: engine/target/${{ matrix.target }}/release/dolos${{ startsWith(matrix.platform, 'win32') && '.exe' || '' }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Rust 🦀
+        run: rustup update stable && rustup default stable && rustup target add "$TARGET"
+
+      # The grammars are C code, so the musl targets need a C compiler for musl.
+      - name: Setup musl 🔧
+        if: endsWith(matrix.target, '-musl')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+          echo "TARGET_CC=musl-gcc" >> "$GITHUB_ENV"
+
+      - name: Build the CLI 🔧
+        working-directory: engine
+        run: cargo build --release --locked -p dolos-cli --target "$TARGET"
+
+      - name: Run the CLI 🧪
+        run: |
+          "$BINARY" --version
+          "$BINARY" run samples/javascript/sample.js samples/javascript/copy_of_sample.js
+
+      - name: Setup Node 📚
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Pack @dodona/dolos-${{ matrix.platform }} 📦
+        run: |
+          node engine/cli/npm/assemble.mjs platform "$PLATFORM" "$BINARY" "$VERSION" "npm/dolos-$PLATFORM"
+          npm pack "./npm/dolos-$PLATFORM" --pack-destination npm
+
+      - name: Upload the package 📤
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-dolos-${{ matrix.platform }}
+          path: npm/*.tgz
+          if-no-files-found: error
+
+  launcher:
+    name: "Pack @dodona/dolos 📦"
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Node 📚
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Pack @dodona/dolos 📦
+        run: |
+          node engine/cli/npm/assemble.mjs launcher "$VERSION" npm/dolos
+          npm pack ./npm/dolos --pack-destination npm
+
+      - name: Upload the package 📤
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-dolos
+          path: npm/*.tgz
+          if-no-files-found: error
+
+  core-wasm:
+    name: "Build @dodona/dolos-core 🕸"
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Setup Rust 🦀
+        run: rustup update stable && rustup default stable && rustup target add wasm32-unknown-unknown
+
+      - name: Install wasm-pack 🔧
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+
+      - name: Build the WebAssembly package 🔧
+        working-directory: engine
+        run: wasm-pack build core-wasm --target web --release -- --locked
+
+      - name: Setup Node 📚
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Set the package name and version 🏷️
+        working-directory: engine/core-wasm/pkg
+        run: npm pkg set name=@dodona/dolos-core version="$VERSION"
+
+      - name: Run the TypeScript boundary test 🧪
+        working-directory: engine/core-wasm/tests-typescript
+        run: npm ci && npm run typecheck && npm test
+
+      - name: Pack @dodona/dolos-core 📦
+        run: npm pack ./engine/core-wasm/pkg --pack-destination npm
+
+      - name: Upload the package 📤
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-dolos-core
+          path: npm/*.tgz
+          if-no-files-found: error
+
+  web:
+    name: "Build @dodona/dolos-web 🌐"
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v7
+
+      - name: Build the WebAssembly core 🕸
+        uses: ./.github/actions/build-core-wasm
+
+      - name: Setup Node and dependencies 📚
+        uses: ./.github/actions/setup-node-deps
+
+      - name: Build web 🔧
+        working-directory: web
+        run: npm run build
+
+      # The web package keeps its own version, so give the file a fixed name.
+      - name: Pack @dodona/dolos-web 📦
+        run: |
+          npm pack --workspace web --pack-destination npm
+          mv npm/dodona-dolos-web-*.tgz npm/dodona-dolos-web.tgz
+
+      - name: Upload the package 📤
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-dolos-web
+          path: npm/*.tgz
+          if-no-files-found: error
+
+  publish-platforms:
+    name: "Publish @dodona/dolos-${{ matrix.platform }} 📦"
+    needs: [version, cli, launcher, core-wasm, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      matrix:
+        platform:
+          - linux-x64-gnu
+          - linux-x64-musl
+          - linux-arm64-gnu
+          - linux-arm64-musl
+          - win32-x64-msvc
+          - win32-arm64-msvc
+          - darwin-x64
+          - darwin-arm64
+    steps:
+      - name: Setup Node 📚
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Download the package 📥
+        uses: actions/download-artifact@v8
+        with:
+          name: npm-dolos-${{ matrix.platform }}
+          path: npm
+
+      - name: Publish @dodona/dolos-${{ matrix.platform }} to npm
+        uses: JS-DevTools/npm-publish@v4
+        with:
+          package: npm/dodona-dolos-${{ matrix.platform }}-${{ needs.version.outputs.version }}.tgz
+          strategy: all
+          access: public
+
   publish:
-    name: "Publish packages on NPM 📦"
+    name: "Publish packages on npm 📦"
+    needs: [version, publish-platforms]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
       id-token: write
     steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v7
+      - name: Setup Node 📚
+        uses: actions/setup-node@v7
         with:
-          submodules: true
-
-      - name: Setup Node and dependencies 📚
-        uses: ./.github/actions/setup-node-deps
+          node-version: 24
 
       - name: Draft release
         id: create_release
@@ -37,80 +292,66 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build core 🔧
-        working-directory: core
-        run: npm run build
+      - name: Download the packages 📥
+        uses: actions/download-artifact@v8
+        with:
+          pattern: npm-*
+          path: npm
+          merge-multiple: true
 
-      - name: Build parsers 🔧
-        working-directory: parsers
-        run: npm run build
-
-      - name: Build lib 🔧
-        working-directory: lib
-        run: npm run build
-
-      - name: Build CLI 🔧
-        working-directory: cli
-        run: npm run build -- --force
-
-      - name: Build web 🔧
-        working-directory: web
-        run: npm run build
-
-      - name: Publish @dodona/dolos-core to NPM
+      - name: Publish @dodona/dolos to npm
         uses: JS-DevTools/npm-publish@v4
         with:
-          package: ./core/package.json
+          package: npm/dodona-dolos-${{ needs.version.outputs.version }}.tgz
           strategy: all
           access: public
 
-      - name: Publish @dodona/dolos-parsers to NPM
+      - name: Publish @dodona/dolos-core to npm
         uses: JS-DevTools/npm-publish@v4
         with:
-          package: ./parsers/package.json
+          package: npm/dodona-dolos-core-${{ needs.version.outputs.version }}.tgz
           strategy: all
           access: public
 
-      - name: Publish @dodona/dolos-lib to NPM
+      - name: Publish @dodona/dolos-web to npm
         uses: JS-DevTools/npm-publish@v4
         with:
-          package: ./lib/package.json
-          strategy: all
-          access: public
-
-      - name: Publish @dodona/dolos-web to NPM
-        uses: JS-DevTools/npm-publish@v4
-        with:
-          package: ./web/package.json
-          strategy: all
-          access: public
-
-      - name: Publish @dodona/dolos to NPM
-        uses: JS-DevTools/npm-publish@v4
-        with:
-          package: ./cli/package.json
+          package: npm/dodona-dolos-web.tgz
           strategy: all
           access: public
 
   demo:
     name: "Publish demo 🚀"
-    needs: publish
+    needs: [version, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
 
-      - name: Setup Node 📚
-        uses: actions/setup-node@v7
+      - name: Download the CLI package 📥
+        uses: actions/download-artifact@v8
         with:
-          node-version: 24
+          name: npm-dolos-linux-x64-gnu
+          path: packages
+
+      - name: Download the web package 📥
+        uses: actions/download-artifact@v8
+        with:
+          name: npm-dolos-web
+          path: packages
 
       - name: Install dolos
         run: |
-          npm install -g @dodona/dolos
-          dolos --version
+          mkdir cli
+          tar -xzf "packages/dodona-dolos-linux-x64-gnu-$VERSION.tgz" -C cli
+          echo "$PWD/cli/package" >> "$GITHUB_PATH"
+
+      - name: Check dolos
+        run: dolos --version
 
       - name: Setup SSH 🔑
         uses: ./.github/actions/setup-ssh
@@ -130,29 +371,28 @@ jobs:
 
       - name: Run analysis on samples
         working-directory: analysis
-        run: dolos -l javascript -f csv -o samples-results samples/info.csv
+        run: dolos run -l javascript -f csv --include-analysis-data -o samples-results samples/info.csv
 
       - name: Run analysis on SOCO Java
         working-directory: analysis
-        run: dolos -l java -f csv -o java-results soco/java-labels.csv
+        run: dolos run -l java -f csv --include-analysis-data -o java-results soco/java-labels.csv
 
       - name: Run analysis on SOCO C
         working-directory: analysis
-        run: dolos -l c -f csv -o c-results soco/c-labels.csv
+        run: dolos run -l c -f csv --include-analysis-data -o c-results soco/c-labels.csv
 
       - name: Run analysis on Pyramidal constants exercise
         working-directory: analysis
-        run: dolos -l python -f csv -o pyramidal-exercise-results "exercise - Pyramidal constants/info.csv"
+        run: dolos run -l python -f csv --include-analysis-data -o pyramidal-exercise-results "exercise - Pyramidal constants/info.csv"
 
       - name: Run analysis on Pyramidal constants evaluation
         working-directory: analysis
-        run: dolos -l python -f csv -o pyramidal-evaluation-results "evaluation - Pyramidal constants/info.csv"
+        run: dolos run -l python -f csv --include-analysis-data -o pyramidal-evaluation-results "evaluation - Pyramidal constants/info.csv"
 
       - name: Deploy results to demo site
         working-directory: analysis
         run: |
-          npm pack @dodona/dolos-web
-          tar xzf dodona-dolos-web-*.tgz
+          tar xzf ../packages/dodona-dolos-web.tgz
           mkdir -p demo/sample
           mkdir -p demo/soco
           mkdir -p demo/pyramidal-constants/exercise
@@ -174,24 +414,22 @@ jobs:
 
   docker:
     name: "Publish docker containers 🚢"
-    needs: publish
+    needs: [version, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     env:
-      VERSION: ${{ github.ref_name }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-        with:
-          submodules: true
 
       - name: Build the Dolos images
         run: |
-          docker build . -f Dockerfile.cli -t "ghcr.io/dodona-edu/dolos-cli:${VERSION#v}"
-          docker build . -f Dockerfile.web -t "ghcr.io/dodona-edu/dolos-web:${VERSION#v}"
-          docker build api/ -t "ghcr.io/dodona-edu/dolos-api:${VERSION#v}"
+          docker build . -f Dockerfile.cli -t "ghcr.io/dodona-edu/dolos-cli:$VERSION"
+          docker build . -f Dockerfile.web -t "ghcr.io/dodona-edu/dolos-web:$VERSION"
+          docker build api/ -t "ghcr.io/dodona-edu/dolos-api:$VERSION"
 
       - name: Login to the container registry
         env:
@@ -200,9 +438,9 @@ jobs:
 
       - name: Tag the new images with latest
         run: |
-          docker tag "ghcr.io/dodona-edu/dolos-cli:${VERSION#v}" ghcr.io/dodona-edu/dolos-cli:latest
-          docker tag "ghcr.io/dodona-edu/dolos-web:${VERSION#v}" ghcr.io/dodona-edu/dolos-web:latest
-          docker tag "ghcr.io/dodona-edu/dolos-api:${VERSION#v}" ghcr.io/dodona-edu/dolos-api:latest
+          docker tag "ghcr.io/dodona-edu/dolos-cli:$VERSION" ghcr.io/dodona-edu/dolos-cli:latest
+          docker tag "ghcr.io/dodona-edu/dolos-web:$VERSION" ghcr.io/dodona-edu/dolos-web:latest
+          docker tag "ghcr.io/dodona-edu/dolos-api:$VERSION" ghcr.io/dodona-edu/dolos-api:latest
 
       - name: Push the images
         run: |
