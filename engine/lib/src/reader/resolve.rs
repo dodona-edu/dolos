@@ -123,7 +123,7 @@ fn collect_recursive(dir: &Path) -> Result<Vec<PathBuf>> {
 }
 
 /// Return the directory of a CSV file, or `.` for a bare file name.
-fn csv_dir(csv_path: &Path) -> &Path {
+pub(super) fn csv_dir(csv_path: &Path) -> &Path {
     match csv_path.parent() {
         Some(dir) if !dir.as_os_str().is_empty() => dir,
         _ => Path::new("."),

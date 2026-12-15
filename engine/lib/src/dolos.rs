@@ -47,7 +47,9 @@ impl Dolos {
     ///     `.tbz`, `.tbz2`): extracted, then read as a directory.
     ///
     ///   The other columns of the CSV file fill the
-    ///   [`FileInfo`](crate::FileInfo) of each file.
+    ///   [`FileInfo`](crate::FileInfo) of each file. For a directory, a CSV
+    ///   file or an archive, a file outside it is skipped with a warning: an
+    ///   absolute path, a path with `..` or a symbolic link that leads outside.
     /// - `config`: the analysis configuration. See [`DolosConfig::builder`].
     ///
     /// # Errors

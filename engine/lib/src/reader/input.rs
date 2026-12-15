@@ -2,7 +2,7 @@ use crate::file::{File, FileInfo};
 use std::collections::HashMap;
 use std::fs;
 use std::io::{Error, ErrorKind, Result};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use tempfile::TempDir;
 use tree_sitter_grammars::Language;
 
@@ -15,6 +15,9 @@ pub struct Input {
     /// separate files.
     pub name: Option<String>,
     base_dir: PathBuf,
+    /// The canonical form of `base_dir` when the files must stay inside it.
+    /// `None` for separate files.
+    root: Option<PathBuf>,
     /// The paths relative to `base_dir`, with the `info.csv` data of each file.
     /// The paths are the display paths of the files.
     files: Vec<(PathBuf, FileInfo)>,
@@ -36,23 +39,18 @@ impl Input {
             [] => Err(Error::new(ErrorKind::InvalidInput, "no input paths given")),
             [path] if path.is_dir() => {
                 let (name, files) = resolve::from_directory(path)?;
-                Ok(Self::new(Some(name), path, files, None))
+                Self::new(Some(name), path, files, None).confined()
             }
             [path] if path.extension().is_some_and(|ext| ext == "csv") => {
                 let (name, files) = resolve::from_csv(path)?;
-                let base_dir = path.parent().unwrap_or(Path::new("."));
-                Ok(Self::new(Some(name), base_dir, files, None))
+                let base_dir = resolve::csv_dir(path);
+                Self::new(Some(name), base_dir, files, None).confined()
             }
             [path] => match archive::try_extract(path)? {
                 Some(extracted) => {
                     let dir = extracted.temp_dir.path().to_path_buf();
                     let (_, files) = resolve::from_directory(&dir)?;
-                    Ok(Self::new(
-                        Some(extracted.name),
-                        dir,
-                        files,
-                        Some(extracted.temp_dir),
-                    ))
+                    Self::new(Some(extracted.name), dir, files, Some(extracted.temp_dir)).confined()
                 }
                 None => Ok(Self::new(None, "", resolve::from_files(paths)?, None)),
             },
@@ -72,7 +70,33 @@ impl Input {
             .into_iter()
             .map(|(p, info)| (p.strip_prefix(&base_dir).unwrap_or(&p).to_path_buf(), info))
             .collect();
-        Self { name, base_dir, files, _extracted: extracted }
+        Self { name, base_dir, root: None, files, _extracted: extracted }
+    }
+
+    /// Read only the files inside `base_dir`.
+    fn confined(mut self) -> Result<Self> {
+        self.root = Some(self.base_dir.canonicalize()?);
+        Ok(self)
+    }
+
+    /// Return the path to read `relative_path` from.
+    ///
+    /// # Errors
+    /// Fails for a confined input when the path is absolute, has a `..`
+    /// component, cannot be resolved or resolves to a file outside `base_dir`.
+    fn locate(&self, relative_path: &Path) -> Result<PathBuf> {
+        let path = self.base_dir.join(relative_path);
+        let Some(root) = &self.root else {
+            return Ok(path);
+        };
+        let lexically_inside = relative_path
+            .components()
+            .all(|c| matches!(c, Component::Normal(_) | Component::CurDir));
+        if !lexically_inside || !path.canonicalize()?.starts_with(root) {
+            let message = "the path leads outside the input";
+            return Err(Error::new(ErrorKind::PermissionDenied, message));
+        }
+        Ok(path)
     }
 
     /// Detect the language that the most file extensions belong to.
@@ -121,11 +145,11 @@ impl Input {
     }
 
     /// Read the files of `language`, in order. Skip, with a warning, the files
-    /// of another language and the files that cannot be read. `noun` names the
-    /// files in the warnings, such as `template file`.
-    pub fn read_files(self, language: Language, noun: &str) -> Vec<File> {
-        let (kept, other_language): (Vec<_>, Vec<_>) = self
-            .files
+    /// of another language, the files that cannot be read and, for a directory,
+    /// a CSV file or an archive, the files outside it. `noun` names the files in
+    /// the warnings, such as `template file`.
+    pub fn read_files(mut self, language: Language, noun: &str) -> Vec<File> {
+        let (kept, other_language): (Vec<_>, Vec<_>) = std::mem::take(&mut self.files)
             .into_iter()
             .partition(|(path, _)| language.matches(path));
         match other_language.len() {
@@ -136,7 +160,7 @@ impl Input {
 
         let mut files = Vec::new();
         for (relative_path, info) in kept {
-            match fs::read_to_string(self.base_dir.join(&relative_path)) {
+            match self.locate(&relative_path).and_then(fs::read_to_string) {
                 Ok(content) => files.push(File {
                     id: files.len(),
                     relative_path,
@@ -214,5 +238,44 @@ mod tests {
             .read_files(Language::Javascript, "file");
         let paths: Vec<&Path> = files.iter().map(|f| f.relative_path.as_path()).collect();
         assert_eq!(paths, [Path::new("fixtures/sample1.js")]);
+    }
+
+    /// Create `outside.js` and the directory `input` with `a.js` next to it.
+    fn input_next_to_outside_file() -> (tempfile::TempDir, PathBuf) {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path().join("input");
+        fs::create_dir(&dir).unwrap();
+        fs::write(dir.join("a.js"), "let a = 1;").unwrap();
+        fs::write(tmp.path().join("outside.js"), "let b = 2;").unwrap();
+        (tmp, dir)
+    }
+
+    fn read_paths(input: Input) -> Vec<PathBuf> {
+        input
+            .read_files(Language::Javascript, "file")
+            .into_iter()
+            .map(|f| f.relative_path)
+            .collect()
+    }
+
+    #[test]
+    fn read_files_skips_info_csv_rows_outside_the_directory() {
+        let (tmp, dir) = input_next_to_outside_file();
+        let absolute = tmp.path().join("outside.js");
+        let csv = format!("filename\na.js\n../outside.js\n{}\n", absolute.display());
+        fs::write(dir.join("info.csv"), csv).unwrap();
+
+        let input = Input::open(vec![dir]).unwrap();
+        assert_eq!(read_paths(input), [PathBuf::from("a.js")]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn read_files_skips_a_symlink_to_a_file_outside_the_directory() {
+        let (_tmp, dir) = input_next_to_outside_file();
+        std::os::unix::fs::symlink("../outside.js", dir.join("link.js")).unwrap();
+
+        let input = Input::open(vec![dir]).unwrap();
+        assert_eq!(read_paths(input), [PathBuf::from("a.js")]);
     }
 }
