@@ -3,7 +3,7 @@ name: Bug report for the Dolos web app
 about: Report a bug found with the web app (https://dolos.ugent.be/server)
 title: ''
 labels: bug
-assignees: rien
+assignees: ''
 
 ---
 
