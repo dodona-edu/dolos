@@ -7,6 +7,7 @@ import { useRoute, useRouter } from "vue-router";
 const router = useRouter();
 const route = useRoute();
 const error = ref<string | undefined>();
+const stderr = ref<string | undefined>();
 const task = ref<string>("Fetching report info");
 const reports = useReportsStore();
 
@@ -38,8 +39,11 @@ onMounted(async () => {
     return;
   }
 
-  if (report.status === "failed" || report.status === "error") {
-    error.value = report.error ?? "Unknown error";
+  if (report.status === "purged") {
+    error.value = "This report has been deleted on the server and is no longer available.";
+  } else if (report.status === "failed" || report.status === "error") {
+    error.value = `An error occurred while analyzing the dataset (${report.error})`;
+    stderr.value = report.stderr;
   } else {
     const reportRoute = reports.getReportRouteById(reportId);
     // Go to the report.
@@ -50,7 +54,16 @@ onMounted(async () => {
 
 <template>
   <div>
-    <page-error v-if="error" :error="error" />
+    <template v-if="error">
+      <page-error :error="error" />
+      <v-textarea
+        v-if="stderr"
+        class="mt-4"
+        readonly
+        :rows="Math.min(15, stderr.split('\n').length)"
+        :model-value="stderr"
+      />
+    </template>
     <page-loading v-else :text="task" />
   </div>
 </template>
