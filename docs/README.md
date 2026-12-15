@@ -12,8 +12,6 @@ actions:
 - text: Try it out →
   link: /try/
   type: primary
-
-footer: Made by Team Dodona with ❤️
 ---
 
 Dolos is an open source tool and library for source code plagiarism detection

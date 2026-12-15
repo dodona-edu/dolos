@@ -41,7 +41,7 @@ features:
     icon: 🌳
     
   - title: CLI & Library
-    details: Run Dolos from the command line or use it as a library in your own project. For advanced users.
+    details: Run Dolos from the command line, or use it as a library in Rust, Node.js or the browser. For advanced users.
     link: /docs/installation
     linkText: Installation instructions
     icon: 💻
@@ -65,8 +65,6 @@ features:
     linkText: How it works
     icon: 🚀
   
-
-footer: Made by <a href="https://dodona.be/en/about/">Team Dodona</a> with ❤️
 ---
 
 

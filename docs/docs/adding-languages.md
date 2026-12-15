@@ -1,70 +1,56 @@
 # Add a new language
 
-Dolos is built on top of a [generic parser model](/about/languages.md) to achieve loose coupling with specific programming languages. 
-As a result, it is fairly easy to add support for additional programming languages if a suitable parser is available.
+Dolos is built on top of a [generic parser model](/about/languages) to achieve loose coupling with specific programming languages.
+As a result, it is fairly easy to add support for additional programming languages if a suitable [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) parser is available.
 
-Dolos bundles officially supported parsers in the [`dolos-parsers`](https://www.npmjs.com/package/@dodona/dolos-parsers) module.
-[Let us know](https://github.com/dodona-edu/dolos/issues/1029) if you want to use a language that is not supported yet.
-
-In addition, Dolos can automatically discover available [Tree-sitter parsers](https://tree-sitter.github.io/tree-sitter/) on the local system at runtime.
-As such, if you are running Dolos locally, you can quickly add support for a new language by installing a Tree-sitter parser for that language in the `node_modules` on your system (Dolos searches `NODE_PATH`).
-
-As an example, we demonstrate how the **Rust** programming language can be supported.
+Dolos builds the parsers of all supported languages into the program.
+You cannot add a parser to an installed Dolos, a new language needs a change to the source code of Dolos.
+[Let us know](https://github.com/dodona-edu/dolos/issues/1029) if you want to use a language that is not supported yet, or add it yourself as described below.
 
 ## Check availability
 
-To assure that Dolos does not yet support the target programming language, simply run:
+To check whether Dolos supports your programming language, run:
 
 ```shell
-dolos -l rust *.rs
+dolos run -l cobol *.cob
 ```
 
-If no parser is available for the target language, you'll get this error message:
+If Dolos does not know the language, you'll get this error message:
 
 ```
-[error] Error: No tokenizer found for rust
+error: invalid value 'cobol' for '--language <LANGUAGE>': unknown language: 'cobol'
 ```
+
+The page [supported programming languages](/about/languages) lists all languages that Dolos supports.
 
 ## Find a parser
 
-If no parser is available for the target programming language, 
-search an appropriate parser [on the Tree-sitter website](https://tree-sitter.github.io/tree-sitter/#available-parsers)
+Search an appropriate parser in the [list of parsers](https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers) of Tree-sitter
 or [on the Tree-sitter GitHub page](https://github.com/tree-sitter).
-
-There exists a Rust parser named [`tree-sitter-rust`](https://github.com/tree-sitter/tree-sitter-rust).
+Dolos needs the Rust package (crate) of the parser, which most parsers publish on [crates.io](https://crates.io) as `tree-sitter-<language>`.
 
 ::: tip
-If the language you are looking for is not listed on either the website or GitHub, it might be that there is no parser available.
+If the language you are looking for is not listed in either place, it might be that there is no parser available.
 If that is the case, you can [contact us](/about/contact) and we will see if we can help.
 
 It is possible to [create a new parser](https://tree-sitter.github.io/tree-sitter/creating-parsers), but this quickly becomes complicated.
 :::
 
-## Install the parser
+## Add the parser to Dolos
 
-First run the command `dolos --version` to check what version of Tree-sitter is currently used by Dolos.
-The output will look like this:
+The parsers are part of the Rust code of Dolos in the [`engine` directory](https://github.com/dodona-edu/dolos/tree/main/engine) of the Dolos repository.
+Clone the repository, and make these changes in `engine/`:
 
-```
-Dolos v2.2.3
-Node v18.16.0
-Tree-sitter v0.20.1
-```
+1. In `grammars/Cargo.toml`, add the crate of the parser as an optional dependency, add a feature `lang-<language>` that enables it, and add this feature to the `all-languages` feature.
+2. In `grammars/src/lib.rs`, add the language to the `Language` enum and to `Language::ALL`, and give it its names, its file extensions and its parser.
+3. In `lib/Cargo.toml`, add a feature `lang-<language>` that enables `tree-sitter-grammars/lang-<language>`, and add it to the `all-languages` feature.
+4. Add a sample file of the language to the `samples/` directory at the root of the repository, and add it to the sample test in `lib/src/winnowing/tokenizer.rs`.
 
-Tree-sitter parsers must have the same (major) version as the core library,
-so the version must be specified explicitly by suffixing the parser name with `@<version>`.
-Dolos uses Tree-sitter v0.20.0 in the above example above,
-so we need to install `tree-sitter-rust@0.20` in that case.
-You may safely omit the minor version (the third number after the final dot).
-
-Use `npm` to install a Tree-sitter parser for a specific programming language:
+Then build Dolos and run it on your files:
 
 ```shell
-npm install -g tree-sitter-rust@0.20
+cargo run -p dolos-cli -- run -l <language> path/to/files/
 ```
 
-## Start Dolos with the new parser
-
-Dolos automatically detects newly installed parsers as soon as a new analysis is run.
-
-Contact us on [GitHub](https://github.com/dodona-edu/dolos/issues/1029) if you need help with supporting additional programming languages.
+Run the tests with `cargo test --features all-languages`.
+We are happy to receive the new language as a [pull request on GitHub](https://github.com/dodona-edu/dolos/pulls).

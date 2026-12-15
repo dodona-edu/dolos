@@ -85,7 +85,7 @@ We periodically delete older data to free up space on our servers.
 As with our [Dodona](https://dodona.be) platform for learning to code, we provide Dolos as a free service to schools and universities.
 Our servers are hosted by [Ghent University](https://www.ugent.be/en) (Belgium).
 
-You can also [run Dolos locally](installation.html) or [host your own server](docker.html).
+You can also [run Dolos locally](/docs/installation) or [host your own server](/docs/hosting-dolos).
 The source code of Dolos is open and available on Github: [github.com/dodona-edu/dolos/](https://github.com/dodona-edu/dolos/).
 
 ### Supported by

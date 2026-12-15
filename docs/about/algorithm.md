@@ -4,7 +4,7 @@ Conceptually, the plagiarism detection pipeline of Dolos can be split into four 
 
 1. Tokenization
 2. Fingerprinting
-3. Indexing
+3. Matching
 4. Reporting
 
 ## Tokenization
@@ -47,7 +47,7 @@ To measure similarities between (converted) files, Dolos tries to find common
 sequences of tokens. More specifically, it uses subsequences of fixed length called _k_-grams.
 To efficiently make these comparisons and reduce the memory usage, all _k_-grams
 are hashed using a rolling hash function (the one used by Rabin-Karp in their
-string matching algorithm). The length _k_ of _k_-grams can be with the `-k`
+string matching algorithm). The length _k_ of _k_-grams can be set with the `-k`
 option.
 
 To further reduce the memory usage, only a subset of all hashes are stored. The
@@ -59,23 +59,24 @@ with the `-w` option.
 The remaining hashes are the **fingerprints** of the analyzed files. Internally,
 these are stored as simple integers.
 
-## Indexing
+## Matching
 
-Because Dolos needs to compare all files with each other, it is more efficient to
-first create an index containing the fingerprints of all files. For each of the
-fingerprints encountered in any of the files, we store the file and the
-corresponding line number where we encountered that fingerprint.
+Dolos then looks for the sequences of fingerprints that files have in common.
+It builds a generalized suffix tree of the fingerprints of all files at once.
+From this tree, it finds for every pair of files the longest runs of fingerprints that both files contain in the same order.
+Each run is a **fragment** that the two files share.
 
-As soon as a fingerprint is stored in the index twice, this is recorded as a match
-between the two files because they share at least one k-gram.
+Some fingerprints should not count, for example those of code that the teacher gave to every student.
+Dolos leaves out the fingerprints of a [template](/docs/running#ignoring-template-code), and the fingerprints that occur in too many files when you use the `-m` or `-M` option.
+No fragment contains these fingerprints.
 
 ## Reporting
 
-Dolos finally collects all fingerprints that occur in more than one file and
-aggregates the results into a report.
+Dolos finally aggregates the fragments into a report.
+This report contains all file pairs, together with some metrics:
 
-This report contains all file pairs that have at least one common fingerprint, together with some metrics:
+- **similarity**: the fraction of the fingerprints of both files that the pair shares
+- **total overlap**: the number of fingerprints of both files that the pair shares, useful for larger projects
+- **longest fragment**: the length (in fingerprints) of the longest fragment that the two files share, useful when not the whole source code is copied
 
-- **similarity**: the fraction of shared fingerprints between the two files
-- **total overlap**: the absolute value of shared fingerprints, useful for larger projects
-- **longest fragment**: the length (in fingerprints) of the longest subsequence of fingerprints matching between the two files, useful when not the whole source code is copied
+All metrics count fingerprints, not tokens or lines.
