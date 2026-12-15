@@ -80,7 +80,9 @@ impl Dolos {
     ///
     /// Reading the [`template`](crate::DolosConfigBuilder::template):
     ///
-    /// - The errors of reading the input. An empty list gives no error. Neither
+    /// - The errors of reading the input, for each template path as one input
+    ///   path. So each template path can be a file, a directory, a CSV file or
+    ///   an archive. An empty list gives no error. Neither
     ///   does a template without readable files of the language: the analysis
     ///   then has no template.
     ///

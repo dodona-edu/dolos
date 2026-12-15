@@ -106,7 +106,7 @@ pub struct DolosArgs {
         short = 't',
         long,
         long_help = "Template/boilerplate code. Fragments matching the template are ignored. \
-                     Takes a file, a directory, a CSV file or an archive. Repeat the option to give several files."
+                     Takes a file, a directory, a CSV file or an archive. Repeat the option to give several templates."
     )]
     pub template: Vec<PathBuf>,
 

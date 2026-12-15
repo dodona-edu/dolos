@@ -116,6 +116,7 @@ fn analysis_data(file: &File) -> &AnalysisData {
 #[case::template_several_files(SAMPLE12, DolosConfig::builder().template([TEMPLATE, TEMPLATE_INERT, "fixtures/sample1.py"]).build().unwrap(), 0.43548387096774194)]
 #[case::template_directory(SAMPLE12, DolosConfig::builder().template(["fixtures/reader"]).build().unwrap(), 0.0)]
 #[case::template_archive(SAMPLE12, DolosConfig::builder().template(["fixtures/reader.zip"]).build().unwrap(), 0.0)]
+#[case::template_directory_and_archive(SAMPLE12, DolosConfig::builder().template(["fixtures/reader", "fixtures/reader.zip"]).build().unwrap(), 0.0)]
 #[case::cap_below_one_file(SAMPLE123, DolosConfig::builder().max_fingerprint_percentage(0.1).build().unwrap(), 0.0)]
 #[case::cap_at_file_count(SAMPLE123, DolosConfig::builder().max_fingerprint_count(3).build().unwrap(), 0.4803921568627451)]
 fn config_gives_the_expected_similarity(
