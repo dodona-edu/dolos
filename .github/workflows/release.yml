@@ -218,9 +218,11 @@ jobs:
         working-directory: web
         run: npm run build
 
-      # The web package keeps its own version, so give the file a fixed name.
       - name: Pack @dodona/dolos-web 📦
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
         run: |
+          npm pkg set version="$VERSION" --workspace web
           npm pack --workspace web --pack-destination npm
           mv npm/dodona-dolos-web-*.tgz npm/dodona-dolos-web.tgz
 
