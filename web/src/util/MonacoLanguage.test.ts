@@ -2,15 +2,19 @@ import { describe, it, expect } from "vitest";
 import { monacoLanguage } from "./MonacoLanguage";
 
 describe("monacoLanguage", () => {
-  it("returns the lowercase name", () => {
-    expect(monacoLanguage("Python")).toBe("python");
-    expect(monacoLanguage("CSharp")).toBe("csharp");
-    expect(monacoLanguage("Cpp")).toBe("cpp");
-    expect(monacoLanguage("Javascript")).toBe("javascript");
+  it("returns the language id", () => {
+    expect(monacoLanguage("python")).toBe("python");
+    expect(monacoLanguage("csharp")).toBe("csharp");
+    expect(monacoLanguage("cpp")).toBe("cpp");
   });
 
-  it("maps the names that differ from the Monaco id", () => {
-    expect(monacoLanguage("Bash")).toBe("shell");
+  it("maps the ids that differ from the Monaco id", () => {
+    expect(monacoLanguage("bash")).toBe("shell");
+    expect(monacoLanguage("tsx")).toBe("typescript");
+  });
+
+  it("ignores case", () => {
+    expect(monacoLanguage("Javascript")).toBe("javascript");
     expect(monacoLanguage("Tsx")).toBe("typescript");
   });
 });
