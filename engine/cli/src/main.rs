@@ -1,4 +1,4 @@
-use crate::opts::{Command, Opts};
+use crate::opts::{Command, Opts, OutputFormat};
 use clap::Parser;
 use dolos::Dolos;
 use std::process::ExitCode;
@@ -24,6 +24,13 @@ fn main() -> ExitCode {
 fn run(command: Command) -> anyhow::Result<()> {
     match command {
         Command::Run { files, dolos_args, output_args } => {
+            // Fail before the analysis, which can take long.
+            if matches!(
+                output_args.output_format,
+                OutputFormat::Html | OutputFormat::Web
+            ) {
+                views::require_web_frontend()?;
+            }
             let report = Dolos::new(files, dolos_args.try_into()?)?.build_report();
             views::show(output_args, &report)?;
         }

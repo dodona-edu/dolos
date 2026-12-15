@@ -322,6 +322,15 @@ fn language_char_is_written_to_the_metadata() {
     assert_eq!(&language[1], "Char");
 }
 
+#[cfg(not(feature = "web"))]
+#[test]
+fn web_output_without_the_frontend_fails_with_a_hint() {
+    dolos_run(&[SAMPLE1, SAMPLE2], &["-f", "web"])
+        .assert()
+        .code(1)
+        .stderr(predicate::str::contains("cargo feature `web`"));
+}
+
 #[test]
 fn library_errors_print_only_the_message() {
     dolos_run(&[SAMPLE1, SAMPLE2], &["-l", "python", "-qq"])
