@@ -45,16 +45,17 @@ class AnalyzeDatasetJob < ApplicationJob
   end
 
   def execute(zipfile_path)
+    # User values use the `--option=value` form, so the CLI does not read a value that starts with `-` as an option.
     cmd = [
       '-q',
       'run',
       '-f', 'csv',
       '-o', OUTPUT_DIRNAME,
-      '-n', @dataset.name,
+      "--name=#{@dataset.name}",
       '--include-analysis-data',
       '/input.zip'
     ]
-    cmd += ['-l', @dataset.programming_language] if @dataset.programming_language.present?
+    cmd << "--language=#{@dataset.programming_language}" if @dataset.programming_language.present?
     docker_options = {
       Cmd: cmd,
       User: Process.euid.to_s,
