@@ -99,6 +99,11 @@ impl Input {
         Ok(path)
     }
 
+    /// Return the number of files in the input.
+    pub fn len(&self) -> usize {
+        self.files.len()
+    }
+
     /// Detect the language that the most file extensions belong to.
     /// [`Language::Char`] counts only when no file belongs to another language.
     ///

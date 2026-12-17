@@ -24,29 +24,41 @@ impl Source {
     /// name from the input, the source is named after the files that remain.
     ///
     /// # Errors
-    /// Fails when the paths cannot be read, the language cannot be detected or
-    /// fewer than 2 readable files remain.
+    /// Fails when the paths cannot be read, the input has fewer than 2 files,
+    /// the language cannot be detected or fewer than 2 readable files of the
+    /// language remain.
     pub fn create(paths: Vec<PathBuf>, language: Option<Language>) -> Result<Self> {
         let input = Input::open(paths)?;
-        let language = match language {
+        if input.len() < 2 {
+            return Err(Error::new(
+                ErrorKind::InvalidInput,
+                "need at least 2 files to compare",
+            ));
+        }
+        let selected_language = match language {
             Some(language) => language,
             None => input.detect_language()?,
         };
 
         let name = input.name.clone();
-        let files = input.read_files(language, "file");
+        let files = input.read_files(selected_language, "file");
         if files.len() < 2 {
-            return Err(Error::new(
-                ErrorKind::InvalidInput,
-                format!("need at least 2 {} files to compare", language.name()),
-            ));
+            let message = if language.is_none() {
+                "the input has no 2 files with the same language".to_owned()
+            } else {
+                format!(
+                    "need at least 2 {} files to compare",
+                    selected_language.name()
+                )
+            };
+            return Err(Error::new(ErrorKind::InvalidInput, message));
         }
 
         let name = name.unwrap_or_else(|| {
             let paths: Vec<PathBuf> = files.iter().map(|f| f.relative_path.clone()).collect();
             resolve::files_name(&paths)
         });
-        Ok(Self { name, files, language })
+        Ok(Self { name, files, language: selected_language })
     }
 }
 
@@ -68,12 +80,42 @@ mod tests {
         assert!(Source::create(vec![], None).is_err());
     }
 
+    #[rstest]
+    #[case::detected_language(None)]
+    #[case::given_language(Some(Language::Javascript))]
+    fn create_rejects_an_empty_directory(#[case] language: Option<Language>) {
+        let dir = tempfile::TempDir::new().unwrap();
+        let err = Source::create(vec![dir.path().into()], language)
+            .err()
+            .unwrap();
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
+    }
+
+    #[test]
+    fn create_rejects_a_csv_file_without_rows() {
+        let dir = tempfile::TempDir::new().unwrap();
+        let csv = dir.path().join("info.csv");
+        std::fs::write(&csv, "filename,labels\n").unwrap();
+        let err = Source::create(vec![csv], None).err().unwrap();
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
+    }
+
     #[test]
     fn create_rejects_a_single_regular_file() {
         let err = Source::create(vec!["fixtures/sample1.js".into()], None)
             .err()
             .unwrap();
-        assert!(err.to_string().contains("at least 2"), "{err}");
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
+    }
+
+    #[test]
+    fn create_rejects_files_without_a_shared_language() {
+        let paths = vec!["fixtures/sample1.py".into(), "fixtures/sample1.txt".into()];
+        let err = Source::create(paths, None).err().unwrap();
+        assert_eq!(
+            err.to_string(),
+            "the input has no 2 files with the same language"
+        );
     }
 
     #[test]

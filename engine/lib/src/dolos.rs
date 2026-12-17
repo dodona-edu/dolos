@@ -72,11 +72,14 @@ impl Dolos {
     ///
     /// Selecting the files:
     ///
+    /// - [`InvalidInput`] when the input has fewer than 2 files, with or
+    ///   without a configured language. This includes one regular file as
+    ///   input, and a directory, a CSV file or an archive without files.
     /// - [`InvalidInput`] when no language is configured and none can be
     ///   detected: no file has a known extension, or several languages share
     ///   the highest file count.
     /// - [`InvalidInput`] when fewer than 2 readable files of the language
-    ///   remain. This includes one regular file as input.
+    ///   remain.
     ///
     /// Reading the [`template`](crate::DolosConfigBuilder::template):
     ///
