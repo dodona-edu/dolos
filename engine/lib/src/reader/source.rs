@@ -24,16 +24,17 @@ impl Source {
     /// name from the input, the source is named after the files that remain.
     ///
     /// # Errors
-    /// Fails when the paths cannot be read, the input has no files, the
-    /// language cannot be detected or fewer than 2 readable files remain.
+    /// Fails when the paths cannot be read, the input has fewer than 2 files,
+    /// the language cannot be detected or fewer than 2 readable files of the
+    /// language remain.
     pub fn create(paths: Vec<PathBuf>, language: Option<Language>) -> Result<Self> {
         let input = Input::open(paths)?;
-        if input.is_empty() {
-            return Err(Error::new(
-                ErrorKind::InvalidInput,
-                "the input has no files",
-            ));
+        match input.len() {
+            0 => return Err(invalid_input("the input has no files")),
+            1 => return Err(invalid_input("need at least 2 files to compare")),
+            _ => {}
         }
+        let detected = language.is_none();
         let language = match language {
             Some(language) => language,
             None => input.detect_language()?,
@@ -42,10 +43,12 @@ impl Source {
         let name = input.name.clone();
         let files = input.read_files(language, "file");
         if files.len() < 2 {
-            return Err(Error::new(
-                ErrorKind::InvalidInput,
-                format!("need at least 2 {} files to compare", language.name()),
-            ));
+            let message = if detected {
+                "the input has no 2 files with the same language".to_owned()
+            } else {
+                format!("need at least 2 {} files to compare", language.name())
+            };
+            return Err(invalid_input(message));
         }
 
         let name = name.unwrap_or_else(|| {
@@ -54,6 +57,10 @@ impl Source {
         });
         Ok(Self { name, files, language })
     }
+}
+
+fn invalid_input(message: impl Into<String>) -> Error {
+    Error::new(ErrorKind::InvalidInput, message.into())
 }
 
 #[cfg(test)]
@@ -99,7 +106,17 @@ mod tests {
         let err = Source::create(vec!["fixtures/sample1.js".into()], None)
             .err()
             .unwrap();
-        assert!(err.to_string().contains("at least 2"), "{err}");
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
+    }
+
+    #[test]
+    fn create_rejects_files_without_a_shared_language() {
+        let paths = vec!["fixtures/sample1.py".into(), "fixtures/sample1.txt".into()];
+        let err = Source::create(paths, None).err().unwrap();
+        assert_eq!(
+            err.to_string(),
+            "the input has no 2 files with the same language"
+        );
     }
 
     #[test]

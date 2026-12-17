@@ -99,9 +99,9 @@ impl Input {
         Ok(path)
     }
 
-    /// Return `true` when the input has no files.
-    pub fn is_empty(&self) -> bool {
-        self.files.is_empty()
+    /// Return the number of files in the input.
+    pub fn len(&self) -> usize {
+        self.files.len()
     }
 
     /// Detect the language that the most file extensions belong to.
