@@ -13,6 +13,8 @@ fn main() -> ExitCode {
 
     match run(opts.command) {
         Ok(()) => ExitCode::SUCCESS,
+        // The reader of the output stopped early, for example `head`.
+        Err(e) if is_broken_pipe(&e) => ExitCode::SUCCESS,
         Err(e) => {
             tracing::error!("{e:#}");
             ExitCode::FAILURE
@@ -29,4 +31,13 @@ fn run(command: Command) -> anyhow::Result<()> {
         }
     }
     Ok(())
+}
+
+/// Return whether `error` comes from a write to a pipe that the reader closed.
+fn is_broken_pipe(error: &anyhow::Error) -> bool {
+    error.chain().any(|cause| {
+        cause
+            .downcast_ref::<std::io::Error>()
+            .is_some_and(|e| e.kind() == std::io::ErrorKind::BrokenPipe)
+    })
 }
