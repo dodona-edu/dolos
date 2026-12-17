@@ -91,6 +91,8 @@ pub enum Language {
 
 /// The names, file extensions and tree-sitter grammar of one language.
 struct Grammar {
+    /// The lowercase identifier, such as `"csharp"`.
+    id: &'static str,
     /// First the name, then its aliases, such as `"golang"`.
     names: &'static [&'static str],
     /// Lowercase file extensions, without the dot.
@@ -173,14 +175,14 @@ impl Language {
         Language::Verilog,
     ];
 
-    /// Return the language with the name or alias `name`, ignoring case.
+    /// Return the language with the identifier, name or alias `name`, ignoring case.
     ///
     /// Returns `None` when no enabled language has that name.
     ///
     /// # Parameters
     ///
-    /// - `name`: a language name, such as `"python"`, or an alias, such as
-    ///   `"golang"`.
+    /// - `name`: a language identifier, such as `"csharp"`, a name, such as
+    ///   `"C#"`, or an alias, such as `"golang"`.
     ///
     /// # Examples
     ///
@@ -193,10 +195,28 @@ impl Language {
     /// # }
     /// ```
     pub fn from_name(name: &str) -> Option<Language> {
-        Self::ALL
-            .iter()
-            .copied()
-            .find(|language| contains_ignoring_case(language.grammar().names, name))
+        Self::ALL.iter().copied().find(|language| {
+            let grammar = language.grammar();
+            grammar.id.eq_ignore_ascii_case(name) || contains_ignoring_case(grammar.names, name)
+        })
+    }
+
+    /// Return the identifier of this language, such as `"csharp"`.
+    ///
+    /// The identifier is lowercase ASCII and [`Language::from_name`] accepts it.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # #[cfg(feature = "lang-csharp")] {
+    /// use tree_sitter_grammars::Language;
+    ///
+    /// assert_eq!(Language::CSharp.id(), "csharp");
+    /// assert_eq!(Language::from_name("csharp"), Some(Language::CSharp));
+    /// # }
+    /// ```
+    pub fn id(self) -> &'static str {
+        self.grammar().id
     }
 
     /// Return the name of this language, such as `"JavaScript"`.
@@ -299,24 +319,28 @@ impl Language {
         match self {
             #[cfg(feature = "lang-bash")]
             Language::Bash => Grammar {
+                id: "bash",
                 names: &["Bash", "shell", "sh"],
                 extensions: &["sh", "bash"],
                 tree_sitter: Some(tree_sitter_bash::LANGUAGE),
             },
             #[cfg(feature = "lang-c")]
             Language::C => Grammar {
+                id: "c",
                 names: &["C"],
                 extensions: &["c", "h"],
                 tree_sitter: Some(tree_sitter_c::LANGUAGE),
             },
             Language::Char => Grammar {
+                id: "char",
                 names: &["char"],
                 extensions: &["txt", "md"],
                 tree_sitter: None,
             },
             #[cfg(feature = "lang-cpp")]
             Language::Cpp => Grammar {
-                names: &["C++", "cpp"],
+                id: "cpp",
+                names: &["C++"],
                 extensions: &[
                     "cpp", "hpp", "cc", "cp", "cxx", "c++", "h", "hh", "hxx", "h++",
                 ],
@@ -324,96 +348,112 @@ impl Language {
             },
             #[cfg(feature = "lang-csharp")]
             Language::CSharp => Grammar {
-                names: &["C#", "csharp"],
+                id: "csharp",
+                names: &["C#"],
                 extensions: &["cs", "csx"],
                 tree_sitter: Some(tree_sitter_c_sharp::LANGUAGE),
             },
             #[cfg(feature = "lang-dart")]
             Language::Dart => Grammar {
+                id: "dart",
                 names: &["Dart"],
                 extensions: &["dart"],
                 tree_sitter: Some(tree_sitter_dart::LANGUAGE),
             },
             #[cfg(feature = "lang-elixir")]
             Language::Elixir => Grammar {
+                id: "elixir",
                 names: &["Elixir"],
                 extensions: &["ex", "exs"],
                 tree_sitter: Some(tree_sitter_elixir::LANGUAGE),
             },
             #[cfg(feature = "lang-elm")]
             Language::Elm => Grammar {
+                id: "elm",
                 names: &["Elm"],
                 extensions: &["elm"],
                 tree_sitter: Some(tree_sitter_elm::LANGUAGE),
             },
             #[cfg(feature = "lang-go")]
             Language::Go => Grammar {
+                id: "go",
                 names: &["Go", "golang"],
                 extensions: &["go"],
                 tree_sitter: Some(tree_sitter_go::LANGUAGE),
             },
             #[cfg(feature = "lang-groovy")]
             Language::Groovy => Grammar {
+                id: "groovy",
                 names: &["Groovy"],
                 extensions: &["groovy", "gvy", "gy", "gsh"],
                 tree_sitter: Some(dekobon_tree_sitter_groovy::LANGUAGE),
             },
             #[cfg(feature = "lang-haskell")]
             Language::Haskell => Grammar {
+                id: "haskell",
                 names: &["Haskell"],
                 extensions: &["hs", "lhs"],
                 tree_sitter: Some(tree_sitter_haskell::LANGUAGE),
             },
             #[cfg(feature = "lang-java")]
             Language::Java => Grammar {
+                id: "java",
                 names: &["Java"],
                 extensions: &["java"],
                 tree_sitter: Some(tree_sitter_java::LANGUAGE),
             },
             #[cfg(feature = "lang-javascript")]
             Language::Javascript => Grammar {
+                id: "javascript",
                 names: &["JavaScript", "js"],
                 extensions: &["js"],
                 tree_sitter: Some(tree_sitter_javascript::LANGUAGE),
             },
             #[cfg(feature = "lang-julia")]
             Language::Julia => Grammar {
+                id: "julia",
                 names: &["Julia"],
                 extensions: &["jl"],
                 tree_sitter: Some(tree_sitter_julia::LANGUAGE),
             },
             #[cfg(feature = "lang-kotlin")]
             Language::Kotlin => Grammar {
+                id: "kotlin",
                 names: &["Kotlin"],
                 extensions: &["kt", "kts"],
                 tree_sitter: Some(tree_sitter_kotlin::LANGUAGE),
             },
             #[cfg(feature = "lang-lua")]
             Language::Lua => Grammar {
+                id: "lua",
                 names: &["Lua"],
                 extensions: &["lua"],
                 tree_sitter: Some(tree_sitter_lua::LANGUAGE),
             },
             #[cfg(feature = "lang-modelica")]
             Language::Modelica => Grammar {
+                id: "modelica",
                 names: &["Modelica"],
                 extensions: &["mo"],
                 tree_sitter: Some(tree_sitter_modelica::LANGUAGE),
             },
             #[cfg(feature = "lang-ocaml")]
             Language::Ocaml => Grammar {
+                id: "ocaml",
                 names: &["OCaml"],
                 extensions: &["ml"],
                 tree_sitter: Some(tree_sitter_ocaml::LANGUAGE_OCAML),
             },
             #[cfg(feature = "lang-perl")]
             Language::Perl => Grammar {
+                id: "perl",
                 names: &["Perl"],
                 extensions: &["pl", "pm", "t"],
                 tree_sitter: Some(tree_sitter_perl::LANGUAGE),
             },
             #[cfg(feature = "lang-php")]
             Language::Php => Grammar {
+                id: "php",
                 names: &["PHP"],
                 extensions: &[
                     "php", "php3", "php4", "php5", "php7", "phps", "phpt", "phtml",
@@ -422,60 +462,70 @@ impl Language {
             },
             #[cfg(feature = "lang-python")]
             Language::Python => Grammar {
+                id: "python",
                 names: &["Python", "py"],
                 extensions: &["py", "py3"],
                 tree_sitter: Some(tree_sitter_python::LANGUAGE),
             },
             #[cfg(feature = "lang-r")]
             Language::R => Grammar {
+                id: "r",
                 names: &["R"],
                 extensions: &["r"],
                 tree_sitter: Some(tree_sitter_r::LANGUAGE),
             },
             #[cfg(feature = "lang-ruby")]
             Language::Ruby => Grammar {
+                id: "ruby",
                 names: &["Ruby"],
                 extensions: &["rb", "rbw"],
                 tree_sitter: Some(tree_sitter_ruby::LANGUAGE),
             },
             #[cfg(feature = "lang-rust")]
             Language::Rust => Grammar {
+                id: "rust",
                 names: &["Rust"],
                 extensions: &["rs"],
                 tree_sitter: Some(tree_sitter_rust::LANGUAGE),
             },
             #[cfg(feature = "lang-scala")]
             Language::Scala => Grammar {
+                id: "scala",
                 names: &["Scala"],
                 extensions: &["scala", "sc"],
                 tree_sitter: Some(tree_sitter_scala::LANGUAGE),
             },
             #[cfg(feature = "lang-sql")]
             Language::Sql => Grammar {
+                id: "sql",
                 names: &["SQL"],
                 extensions: &["sql"],
                 tree_sitter: Some(tree_sitter_sequel::LANGUAGE),
             },
             #[cfg(feature = "lang-swift")]
             Language::Swift => Grammar {
+                id: "swift",
                 names: &["Swift"],
                 extensions: &["swift"],
                 tree_sitter: Some(tree_sitter_swift::LANGUAGE),
             },
             #[cfg(feature = "lang-typescript")]
             Language::Typescript => Grammar {
+                id: "typescript",
                 names: &["TypeScript", "ts"],
                 extensions: &["ts"],
                 tree_sitter: Some(tree_sitter_typescript::LANGUAGE_TYPESCRIPT),
             },
             #[cfg(feature = "lang-tsx")]
             Language::Tsx => Grammar {
+                id: "tsx",
                 names: &["TSX"],
                 extensions: &["tsx"],
                 tree_sitter: Some(tree_sitter_typescript::LANGUAGE_TSX),
             },
             #[cfg(feature = "lang-verilog")]
             Language::Verilog => Grammar {
+                id: "verilog",
                 names: &["Verilog"],
                 extensions: &["v", "vh"],
                 tree_sitter: Some(tree_sitter_systemverilog::LANGUAGE),

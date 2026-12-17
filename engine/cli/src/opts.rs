@@ -1,3 +1,4 @@
+use clap::builder::{PossibleValuesParser, TypedValueParser};
 use clap::{Args, Parser, Subcommand};
 use clap_verbosity_flag::{InfoLevel, Verbosity};
 use dolos::{DolosConfig, FragmentSortBy, PairSortBy};
@@ -8,40 +9,15 @@ fn parse_language(s: &str) -> Result<Language, String> {
     Language::from_name(s).ok_or_else(|| format!("unknown language: '{s}'"))
 }
 
-#[derive(Debug, Clone, Copy, clap::ValueEnum)]
-pub enum CliPairSortBy {
-    FileId,
-    Similarity,
-    TotalOverlap,
-    LongestFragment,
-}
-
-impl From<CliPairSortBy> for PairSortBy {
-    fn from(v: CliPairSortBy) -> Self {
-        match v {
-            CliPairSortBy::FileId => PairSortBy::FileId,
-            CliPairSortBy::Similarity => PairSortBy::Similarity,
-            CliPairSortBy::TotalOverlap => PairSortBy::TotalOverlap,
-            CliPairSortBy::LongestFragment => PairSortBy::LongestFragment,
-        }
-    }
-}
-
-#[derive(Debug, Clone, Copy, clap::ValueEnum)]
-pub enum CliFragmentSortBy {
-    KgramsAscending,
-    KgramsDescending,
-    FileOrder,
-}
-
-impl From<CliFragmentSortBy> for FragmentSortBy {
-    fn from(v: CliFragmentSortBy) -> Self {
-        match v {
-            CliFragmentSortBy::KgramsAscending => FragmentSortBy::KgramsAscending,
-            CliFragmentSortBy::KgramsDescending => FragmentSortBy::KgramsDescending,
-            CliFragmentSortBy::FileOrder => FragmentSortBy::FileOrder,
-        }
-    }
+/// A value parser that accepts the name of one of `values`.
+fn one_of<T>(values: &'static [T], name: fn(T) -> &'static str) -> impl TypedValueParser<Value = T>
+where
+    T: Copy + Send + Sync + 'static,
+{
+    PossibleValuesParser::new(values.iter().map(|&value| name(value))).map(move |chosen| {
+        let found = values.iter().find(|&&value| name(value) == chosen);
+        *found.expect("clap only passes one of the possible values")
+    })
 }
 
 /// Raw CLI arguments for a Dolos analysis run.
@@ -144,22 +120,22 @@ pub struct DolosArgs {
     pub include_analysis_data: bool,
 
     #[arg(
-        value_enum,
         long,
-        default_value = "file-id",
+        value_parser = one_of(&PairSortBy::ALL, PairSortBy::name),
+        default_value = PairSortBy::FileId.name(),
         long_help = "Sort pairs by: file-id (left file id, then right file id), \
                      or from high to low similarity, total-overlap or longest-fragment."
     )]
-    pub sort_by: CliPairSortBy,
+    pub sort_by: PairSortBy,
 
     #[arg(
-        value_enum,
         short = 'b',
         long,
-        default_value = "file-order",
+        value_parser = one_of(&FragmentSortBy::ALL, FragmentSortBy::name),
+        default_value = FragmentSortBy::FileOrder.name(),
         long_help = "Sort fragments within each pair by: kgrams-ascending, kgrams-descending, or file-order."
     )]
-    pub fragment_sort_by: CliFragmentSortBy,
+    pub fragment_sort_by: FragmentSortBy,
 }
 
 impl TryFrom<DolosArgs> for DolosConfig {
@@ -173,8 +149,8 @@ impl TryFrom<DolosArgs> for DolosConfig {
             .compare(a.compare)
             .include_analysis_data(a.include_analysis_data)
             .min_length_match(a.min_length_match)
-            .sort_by(a.sort_by.into())
-            .fragment_sort_by(a.fragment_sort_by.into())
+            .sort_by(a.sort_by)
+            .fragment_sort_by(a.fragment_sort_by)
             .template(a.template);
 
         if let Some(v) = a.name {

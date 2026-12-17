@@ -76,8 +76,11 @@ impl Metadata {
     /// Return the metadata as `(property, value)` pairs, in the order of
     /// `metadata.csv`.
     ///
-    /// The property names are in camelCase. An absent optional value is
-    /// `"null"`. The template paths are a JSON array of strings.
+    /// The property names are in camelCase. The language is its
+    /// [`id`](Language::id) and the orders are their names, such as
+    /// [`PairSortBy::name`]. An absent optional value is `"null"`. The
+    /// template is a JSON array with the last component of each template
+    /// path, such as `["template.py"]`.
     ///
     /// # Examples
     ///
@@ -102,7 +105,7 @@ impl Metadata {
         [
             ("reportName", self.report_name.clone()),
             ("createdAt", self.created_at.to_string()),
-            ("language", format!("{:?}", self.language)),
+            ("language", self.language.id().to_string()),
             ("kgramLength", self.kgram_length.to_string()),
             ("kgramsInWindow", self.kgrams_in_window.to_string()),
             ("minLengthMatch", self.min_length_match.to_string()),
@@ -110,17 +113,26 @@ impl Metadata {
             ("includeFragments", self.include_fragments.to_string()),
             ("includeAnalysisData", self.include_analysis_data.to_string()),
             ("maxFingerprintFileCount", optional(self.max_fingerprint_file_count.map(|v| v.to_string()))),
-            ("sortBy", format!("{:?}", self.sort_by)),
-            ("fragmentSortBy", format!("{:?}", self.fragment_sort_by)),
-            ("template", json_list(&self.template)),
+            ("sortBy", self.sort_by.name().to_string()),
+            ("fragmentSortBy", self.fragment_sort_by.name().to_string()),
+            ("template", json_file_names(&self.template)),
         ]
     }
 }
 
-/// Render `paths` as a JSON array of strings.
-fn json_list(paths: &[PathBuf]) -> String {
-    let paths: Vec<_> = paths.iter().map(|p| p.display().to_string()).collect();
-    serde_json::to_string(&paths).expect("a list of strings always serializes")
+/// Render the last component of each of `paths` as a JSON array of strings.
+///
+/// A path without a file name, such as `..`, stays as it is.
+fn json_file_names(paths: &[PathBuf]) -> String {
+    let names: Vec<_> = paths
+        .iter()
+        .map(|path| {
+            path.file_name()
+                .unwrap_or(path.as_os_str())
+                .to_string_lossy()
+        })
+        .collect();
+    serde_json::to_string(&names).expect("a list of strings always serializes")
 }
 
 /// Render an optional metadata field, returning `"null"` when absent.
