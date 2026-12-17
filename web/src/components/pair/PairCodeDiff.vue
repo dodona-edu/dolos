@@ -50,6 +50,7 @@ const initialize = (): void => {
     automaticLayout: true,
     renderLineHighlight: "none",
     contextmenu: false,
+    scrollBeyondLastLine: false,
   });
   editor.value.setModel({
     original: leftFileModel,

@@ -38,6 +38,7 @@ const initialize = (): void => {
     renderLineHighlight: "none",
     renderValidationDecorations: "off",
     contextmenu: false,
+    scrollBeyondLastLine: false,
     minimap: {
       enabled: true,
     },
