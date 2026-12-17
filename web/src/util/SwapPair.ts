@@ -12,8 +12,8 @@ export function swapPair(pair: Pair): Pair {
     rightCovered: pair.leftCovered,
     leftTotal: pair.rightTotal,
     rightTotal: pair.leftTotal,
-    leftIgnoredKgrams: pair.rightIgnoredKgrams,
-    rightIgnoredKgrams: pair.leftIgnoredKgrams,
+    leftIgnored: pair.rightIgnored,
+    rightIgnored: pair.leftIgnored,
     fragments: pair.fragments
       ? pair.fragments.map((fragment) => ({ ...fragment, left: fragment.right, right: fragment.left }))
       : null,

@@ -3,10 +3,12 @@ import { PairRow, parseCsv, parsePairs } from "@/api/utils";
 import { shallowRef, computed } from "vue";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import { singleLinkageCluster } from "@/util/clustering-algorithms/SingleLinkageClustering";
-import { useSettingsStore, useFileStore } from "@/stores/report";
+import { useSettingsStore, useFileStore, useMetadataStore } from "@/stores/report";
 import { useAppMode } from "@/composables";
-import { File, Pair } from "@/api/models";
+import { AnalysisData, File, Pair } from "@/api/models";
 import { getClusterElements } from "@/util/clustering-algorithms/ClusterFunctions";
+import type { PairFragments } from "@/api/workers/fragments.worker";
+import { endpointSymbol } from "vite-plugin-comlink/symbol";
 
 /**
  * Store containing the pair data & helper functions.
@@ -29,6 +31,7 @@ export const usePairStore = defineStore("pairs", () => {
   // Reference to the other stores.
   const settingsStore = useSettingsStore();
   const fileStore = useFileStore();
+  const metadataStore = useMetadataStore();
   const { dataUrl } = useAppMode();
 
   // List of pairs to display (with active labels)
@@ -54,6 +57,44 @@ export const usePairStore = defineStore("pairs", () => {
   // If this store has been hydrated.
   const hydrated = shallowRef(false);
 
+  // Fragments worker
+  type FragmentsWorker = typeof import("../../api/workers/fragments.worker");
+  const fragmentsWorker = new ComlinkWorker<FragmentsWorker>(
+    new URL("../../api/workers/fragments.worker.ts", import.meta.url),
+  );
+
+  // Rejects when the fragments worker does not load or throws an uncaught error.
+  const fragmentsWorkerFailed = new Promise<never>((_, reject) => {
+    fragmentsWorker[endpointSymbol].addEventListener(
+      "error",
+      (event) => reject(new Error("The fragments worker failed.", { cause: event })),
+      { once: true },
+    );
+  });
+  // Prevent an unhandled rejection before a comparison waits on this promise.
+  fragmentsWorkerFailed.catch(() => {});
+
+  // Compute the fragments of two files in the fragments worker. Reject on a worker error or after one minute.
+  async function computeFragments(
+    left: AnalysisData,
+    right: AnalysisData,
+    minMatchLength: number,
+  ): Promise<PairFragments> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("The comparison of the pair timed out.")), 60_000);
+    });
+    try {
+      return await Promise.race([
+        fragmentsWorker.computeFragments(left, right, minMatchLength),
+        fragmentsWorkerFailed,
+        timeout,
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // Fetch the pairs from the CSV file.
   async function fetch(): Promise<PairRow[]> {
     const url = dataUrl.value + "/pairs.csv";
@@ -69,6 +110,22 @@ export const usePairStore = defineStore("pairs", () => {
 
     pairsById.value = parsePairs(await fetch(), fileStore.filesActiveById);
     hydrated.value = true;
+  }
+
+  // Populate the fragments and the ignored regions for a given pair.
+  async function populateFragments(pair: Pair): Promise<Pair> {
+    const left = pair.leftFile.analysisData;
+    const right = pair.rightFile.analysisData;
+    if (!left || !right) {
+      throw new Error("The report has no analysis data for the files of this pair.");
+    }
+
+    const minMatchLength = metadataStore.metadata.minLengthMatch;
+    const result = await computeFragments(left, right, minMatchLength);
+    const pairWithFragments = { ...pair, ...result };
+    // Skip the store update when the store was hydrated with another report in the meantime.
+    if (pairsById.value[pair.id] === pair) pairsById.value[pair.id] = pairWithFragments;
+    return pairWithFragments;
   }
 
   // Get a pair by its ID.
@@ -125,6 +182,7 @@ export const usePairStore = defineStore("pairs", () => {
     onlyPair,
     hydrated,
     hydrate,
+    populateFragments,
     getPair,
     getPairs,
     clustering,

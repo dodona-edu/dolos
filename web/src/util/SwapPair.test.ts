@@ -11,8 +11,8 @@ describe("swapPair", () => {
       rightCovered: 20,
       leftTotal: 30,
       rightTotal: 40,
-      leftIgnoredKgrams: [leftRegion],
-      rightIgnoredKgrams: [rightRegion],
+      leftIgnored: [leftRegion],
+      rightIgnored: [rightRegion],
       fragments: [{ left: leftRegion, right: rightRegion }],
     });
 
@@ -24,8 +24,8 @@ describe("swapPair", () => {
       rightCovered: 10,
       leftTotal: 40,
       rightTotal: 30,
-      leftIgnoredKgrams: [rightRegion],
-      rightIgnoredKgrams: [leftRegion],
+      leftIgnored: [rightRegion],
+      rightIgnored: [leftRegion],
       fragments: [{ left: rightRegion, right: leftRegion }],
     });
   });
