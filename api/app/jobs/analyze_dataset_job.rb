@@ -50,11 +50,11 @@ class AnalyzeDatasetJob < ApplicationJob
       'run',
       '-f', 'csv',
       '-o', OUTPUT_DIRNAME,
-      '-n', @dataset.name,
+      "--name=#{@dataset.name}",
       '--include-analysis-data',
       '/input.zip'
     ]
-    cmd += ['-l', @dataset.programming_language] if @dataset.programming_language.present?
+    cmd << "--language=#{@dataset.programming_language}" if @dataset.programming_language.present?
     docker_options = {
       Cmd: cmd,
       User: Process.euid.to_s,
