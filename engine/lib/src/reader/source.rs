@@ -30,7 +30,10 @@ impl Source {
     pub fn create(paths: Vec<PathBuf>, language: Option<Language>) -> Result<Self> {
         let input = Input::open(paths)?;
         if input.len() < 2 {
-            return Err(invalid_input("need at least 2 files to compare"));
+            return Err(Error::new(
+                ErrorKind::InvalidInput,
+                "need at least 2 files to compare",
+            ));
         }
         let detected = language.is_none();
         let language = match language {
@@ -46,7 +49,7 @@ impl Source {
             } else {
                 format!("need at least 2 {} files to compare", language.name())
             };
-            return Err(invalid_input(message));
+            return Err(Error::new(ErrorKind::InvalidInput, message));
         }
 
         let name = name.unwrap_or_else(|| {
@@ -55,10 +58,6 @@ impl Source {
         });
         Ok(Self { name, files, language })
     }
-}
-
-fn invalid_input(message: impl Into<String>) -> Error {
-    Error::new(ErrorKind::InvalidInput, message.into())
 }
 
 #[cfg(test)]
