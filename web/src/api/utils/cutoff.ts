@@ -88,6 +88,7 @@ export function guessSimilarityThreshold(pairs: Pair[], step = 0.03): number {
 
   // Get an array of which bins are local minima (essentially: which bins have a higher neighbour on both sides)
   const localMinima = getLocalMinima(binnedCount);
+  if (localMinima.length === 0) return Math.max(mean, 0.8);
 
   // Each of these bins have a weight based on the square root of their own value (we devalue 'big' local minima)
   // and also based on an approximate chance function which is centered around 0.75.

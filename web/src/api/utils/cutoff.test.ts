@@ -48,4 +48,11 @@ describe("guessSimilarityThreshold", () => {
 
     expect(guessSimilarityThreshold(pairs)).toMatchInlineSnapshot(`0.765`);
   });
+
+  it("returns at least 0.8 when the histogram has no local minimum", () => {
+    const files = [createFile(1), createFile(2)];
+    const pairs = [0.01, 0.02].map((s, i) => createPair(i, files[0], files[1], s));
+
+    expect(guessSimilarityThreshold(pairs)).toBe(0.8);
+  });
 });
