@@ -56,13 +56,7 @@ onMounted(async () => {
   <div>
     <template v-if="error">
       <page-error :error="error" />
-      <v-textarea
-        v-if="stderr"
-        class="mt-4"
-        readonly
-        :rows="Math.min(15, stderr.split('\n').length)"
-        :model-value="stderr"
-      />
+      <upload-stderr v-if="stderr" class="mt-4" :stderr="stderr" />
     </template>
     <page-loading v-else :text="task" />
   </div>
