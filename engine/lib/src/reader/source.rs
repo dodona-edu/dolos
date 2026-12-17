@@ -29,10 +29,8 @@ impl Source {
     /// language remain.
     pub fn create(paths: Vec<PathBuf>, language: Option<Language>) -> Result<Self> {
         let input = Input::open(paths)?;
-        match input.len() {
-            0 => return Err(invalid_input("the input has no files")),
-            1 => return Err(invalid_input("need at least 2 files to compare")),
-            _ => {}
+        if input.len() < 2 {
+            return Err(invalid_input("need at least 2 files to compare"));
         }
         let detected = language.is_none();
         let language = match language {
@@ -89,7 +87,7 @@ mod tests {
         let err = Source::create(vec![dir.path().into()], language)
             .err()
             .unwrap();
-        assert_eq!(err.to_string(), "the input has no files");
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
     }
 
     #[test]
@@ -98,7 +96,7 @@ mod tests {
         let csv = dir.path().join("info.csv");
         std::fs::write(&csv, "filename,labels\n").unwrap();
         let err = Source::create(vec![csv], None).err().unwrap();
-        assert_eq!(err.to_string(), "the input has no files");
+        assert_eq!(err.to_string(), "need at least 2 files to compare");
     }
 
     #[test]
