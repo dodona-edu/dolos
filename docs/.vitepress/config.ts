@@ -32,10 +32,11 @@ export default defineConfig({
         items: [
           { text: 'Install Dolos CLI', link: '/docs/installation' },
           { text: 'Use Dolos CLI', link: '/docs/running' },
-          { text: 'Run Dolos CLI using docker', link: '/docs/docker' },
+          { text: 'Run Dolos CLI using Docker', link: '/docs/docker' },
           { text: 'Add metadata', link: '/docs/adding-metadata' },
+          { text: 'Report format', link: '/docs/output-files' },
           { text: 'Add new languages', link: '/docs/adding-languages' },
-          { text: 'Use the Dolos library', link: '/docs/library' },
+          { text: 'Use the Dolos libraries', link: '/docs/library' },
         ]
       },
       {
@@ -43,6 +44,7 @@ export default defineConfig({
         items: [
           { text: 'How Dolos works', link: '/about/algorithm' },
           { text: 'Supported programming languages', link: '/about/languages' },
+          { text: 'Changes in Dolos 3', link: '/about/dolos-3' },
           { text: 'Research publications', link: '/about/publications' },
           { text: 'Contact us', link: '/about/contact' },
         ]
@@ -55,10 +57,6 @@ export default defineConfig({
     search: {
       provider: 'local'
     },
-
-    footer: {
-      message: "Made by Team Dodona with ❤️"
-    }
   },
 
   vite: {

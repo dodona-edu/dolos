@@ -161,7 +161,8 @@ A [dataset](#dataset-object) represents a ZIP-file with the submissions to be an
 
 A [report](#report-object) represents the resulting report of the analysis.
 
-The resulting **report files** (`metadata.csv`, `files.csv`, `kgrams.csv` and `pairs.csv`) are available on report [data path](#getting-report-data).
+The resulting **report files** (`metadata.csv`, `files.csv` and `pairs.csv`) are available on report [data path](#getting-report-data).
+They have the [report format](/docs/output-files) of the Dolos CLI, with the analysis data in `files.csv`.
 
 ### Report object
 
@@ -173,7 +174,7 @@ The resulting **report files** (`metadata.csv`, `files.csv`, `kgrams.csv` and `p
 | id         | `string`                 | Unique identifier of this report. This should remain secret, as this is the only information needed to access the report and download its files. |
 | error      | `string` or `null`       | If the report status is `error`, a description of the cause of the error, else `null`.                                                           
 | status     | `string` (enum)          | Current status of the repor. See [status enum](#status-enum) for possible values and their meaning.                                              |
-| stderr     | `string`                 | Standard error output of the Dolos API. Contains warnings or informaiton about failures.                                                         |
+| stderr     | `string`                 | Standard error output of the Dolos CLI. Contains warnings or information about failures.                                                         |
 | stdout     | `string`                 | Standard output of the Dolos CLI.                                                                                                                
 | name       | `string`                 | Name of the analysed dataset.                                                                                                                    |
 | html_url   | `string` (URL)           | URL of the HTML representation of the report.                                                                                                    |
@@ -199,7 +200,7 @@ The resulting **report files** (`metadata.csv`, `files.csv`, `kgrams.csv` and `p
 | updated_at           | `string` (ISO timestamp) | Time at which the report was last updated.                                                                                                           |
 | url                  | `string` (URL)           | URL at which information about this dataset can be accessed.                                                                                         |
 | id                   | `string`                 | Unique identifier of this dataset. This should remain secret, as this is the only information needed to download its files.                          |
-| programming_language | `string`                 | If given, name of the programming language of the submissions of this dataset. This is an **empty string** if automatic languagge detection is used. | 
+| programming_language | `string` or `null`       | Name of the programming language of the submissions of this dataset. If no language was given, this is the language that Dolos detected, or `null` before the analysis finished. | 
 | zipfile              | `string` (URL)           | URL from which the dataset ZIP-file can be downloaded.                                                                                               |
 | name                 | `string`                 | Name of this dataset. Defaults to the name of the zipfile name without extension.                                                                    |
 
@@ -214,7 +215,7 @@ The resulting **report files** (`metadata.csv`, `files.csv`, `kgrams.csv` and `p
   "error": null,
   "status": "finished",
   "stderr": "",
-  "stdout": "Writing results to directory: result\nMetadata written.\nPairs written.\nKgrams written.\nFiles written.\nCompleted\n",
+  "stdout": "",
   "name": "Example",
   "html_url": "https://dolos.ugent.be/server#/share/9876543210123456789",
   "dataset": {
@@ -222,7 +223,7 @@ The resulting **report files** (`metadata.csv`, `files.csv`, `kgrams.csv` and `p
     "updated_at": "2024-03-11T14:11:19.141Z",
     "url": "{{ dolosURL }}/datasets/1234567891234567890",
     "id": "1234567891234567890",
-    "programming_language": "",
+    "programming_language": "javascript",
     "zipfile": "{{ dolosURL }}/rails/active_storage/blobs/redirect/<...>/example.zip",
     "name": "Example"
   }
@@ -242,13 +243,13 @@ To submit a ZIP-file for analysis, you need to send a `multipart/form-data` with
 |-------------------------------|--------|----------|---------------------------------------------------------------------------|
 | dataset[zipfile]              | file   | **yes**  | `multipart/form-data` ZIP-file containing submissions to analyze.         | 
 | dataset[name]                 | string | no       | Name of the dataset. Defaults to the zipfile name without file extension. |
-| dataset[programming_language] | string | no       |
+| dataset[programming_language] | string | no       | Name of the programming language, as the `-l` option of the [Dolos CLI](/docs/running) accepts it. Detected automatically if not given. |
 
 ::: warning
 
 ZIP-file submissions are limited to **10 MB** maximum file size.
 
-For larger submissions, we recommend using the [Dolos CLI](/docs/installation) or [Dolos lib](/docs/library).
+For larger submissions, we recommend using the [Dolos CLI](/docs/installation) or the [Dolos libraries](/docs/library).
 
 :::
 
@@ -294,7 +295,6 @@ If a report with the corresponding id exists, the API will return a status `200 
 Where `:file` is one of:
 - `metadata`: report metadata (such as detected programming language)
 - `files`: submission file data
-- `kgrams`: detailed information about matching kgrams 
 - `pairs`: similarity metrics for each file pair
 
 #### Response

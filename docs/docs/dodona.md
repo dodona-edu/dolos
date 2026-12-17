@@ -34,20 +34,22 @@ Within a few seconds, the plagiarism detection report will be ready and you will
 
 ## Run Dolos CLI (offline)
 
-[Installing Dolos CLI](/docs/installation) on your computer if you haven't done so. Run Dolos on the ZIP-file you just downloaded from Dodona: 
+[Install Dolos CLI](/docs/installation) on your computer if you haven't done so. Run Dolos on the ZIP-file you just downloaded from Dodona:
 
 ```shell
-dolos run -f web -l ${LANGUAGE} dodona-exported.zip
+dolos run -f web dodona-exported.zip
 ```
 
-A plagiarism detection report is made available on [localhost:3000](http://localhost:3000). Dolos has also created a `dolos-report-${date}/` directory containing the analysis results in plain text.
+Dolos detects the programming language from the file extensions. Add `-l <language>` to choose the language yourself.
+
+A plagiarism detection report is made available on [localhost:3000](http://localhost:3000). Dolos has also created a `dolos-report-<timestamp>-<name>/` directory containing the analysis results as CSV files.
 
 ::: tip
-Provide metadata on the submissions by passing an `info.csv` file to Dolos.
+The ZIP-file from Dodona contains an `info.csv` file with the [metadata](/docs/adding-metadata) of the submissions, so the report shows the names of the students, their labels and the submission times.
 :::
 
-The plagiarism detection analysis performed by Dolos can be tweaked by passing specific command line arguments. Run `dolos -h` to see a detailed list of all available arguments.
+The plagiarism detection analysis performed by Dolos can be tweaked by passing specific command line arguments. Run `dolos run -h` to see a detailed list of all available arguments.
 
 ### Dolos UI
 
-Running Dolos with the `-f web` flag, will open an interactive report in your browser at [localhost:3000](http://localhost:3000).
+Running Dolos with the `-f web` flag will open an interactive report in your browser at [localhost:3000](http://localhost:3000).

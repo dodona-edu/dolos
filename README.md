@@ -34,7 +34,7 @@ Dolos aims to be:
 
 Dolos is a [web app](https://dolos.ugent.be) that analyses source code files for similarities between them.
 In addition, it offers a command-line interface to run an analysis locally, showing the interactive user interface in your browser by launching a local webserver.
-The analysis results are available in machine readable CSV files and Dolos can be integrated as a [JavaScript library](https://www.npmjs.com/package/@dodona/dolos-lib) in other applications empowering users to integrate plagiarism detection in their personal workflow.
+The analysis results are available in machine readable CSV files and Dolos can be integrated as a [library](https://dolos.ugent.be/docs/library.html) in Rust, Node.js and the browser, empowering users to integrate plagiarism detection in their personal workflow.
 
 You can use our free to use instance of Dolos on <https://dolos.ugent.be>.
 
@@ -46,12 +46,12 @@ Follow our instructions on <https://dolos.ugent.be/docs>.
 
 ## Local installation with Dolos CLI
 
-If you want to run the Dolos CLI instead of using [the web app](https://dolos.ugent.be), you can install Dolos CLI your system using npm:
+If you want to run the Dolos CLI instead of using [the web app](https://dolos.ugent.be), you can install Dolos CLI on your system using npm:
 ```shell
 npm install -g @dodona/dolos
 ```
 
-See [the installation instructions on our website](https://dolos.ugent.be/guide/installation.html) for more complete instructions.
+See [the installation instructions on our website](https://dolos.ugent.be/docs/installation.html) for more complete instructions.
 
 ### Usage
 
@@ -64,7 +64,7 @@ dolos run -f web path/to/your/files/*
 ```
 This will launch a web interface with the analysis results at <http://localhost:3000>.
 
-[More elaborate instructions on how to use Dolos](https://dolos.ugent.be/guide/running.html).
+[More elaborate instructions on how to use Dolos](https://dolos.ugent.be/docs/running.html).
 
 ### Documentation
 
@@ -72,23 +72,7 @@ Visit our web page at <https://dolos.ugent.be/docs>.
 
 ### Building and developing
 
-To develop the parsers, library or CLI components, you will need to clone this repository recursively to include its submodules (the tree-sitter parsers):
-
-```sh
-git clone --recursive git://github.com/dodona-edu/dolos.git
-
-# or, if you have cloned the repository already:
-git submodule update --init --recursive
-```
-
-You only need to run install the dependencies once in the repository root by
-running `npm install`. This will install all dependencies and link them in each
-project's `node_modules`. You should **not** run `npm install` in each project's directory separately.
-
-This will also link the `dist` folder from the core, lib and web projects as their versions match in the `package.json` file.
-This allows you to simultaneously develop the CLI, lib and the web project together.
-
-Each component has its own build instructions in its own directory.
+See the [development setup](#development-setup) below.
 
 ## Local installation using Docker
 
@@ -101,13 +85,16 @@ docker pull ghcr.io/dodona-edu/dolos-cli:latest
 Next, you can run an analysis with Dolos and start a web server to view the results using the following docker command:
 
 ```shell
-docker run --init --network host -v "$PWD:/dolos" dodona/dolos -l javascript -f web *.js
+docker run --rm --init -p 3000:3000 -v "$PWD:/dolos" ghcr.io/dodona-edu/dolos-cli run -f web -H 0.0.0.0 --no-open *.js
 ```
 
+Then visit <http://localhost:3000> in your browser.
 The arguments passed to docker serve the following purpose:
 - `--init` will make sure stopping the container with Control-C works
-- `--network host` allows Dolos's webserver to bind to <http://localhost:3000>
-- `-v "$PWD:/dolos"` gives Dolos acces to your current directory
+- `-p 3000:3000` makes the web server of Dolos available on <http://localhost:3000>
+- `-v "$PWD:/dolos"` gives Dolos access to your current directory
+
+The arguments `-H 0.0.0.0` and `--no-open` let Dolos accept connections from outside the container, and keep it from opening a browser in the container.
 
 
 ## Development setup
@@ -118,21 +105,18 @@ Then run `mise install` in the root of this repository, it installs the versions
 mise does not install everything:
 - Docker, for the development database and the visual tests
 - the system libraries for the Ruby gems of the API: the MySQL client library and libyaml
-- Python and a C compiler for the native parser builds of `npm ci` (you do not need them with `npm ci --ignore-scripts`)
+- [wasm-pack](https://github.com/wasm-bindgen/wasm-pack), for the WebAssembly package that the web app uses
 
 After that, use the usual commands of each part:
 - **Engine**: run `cargo build --features all-languages` and `cargo test --features all-languages` in `engine/`, see the [engine README](engine/README.md)
-- **Web**: run `npm ci` in the root, build the core with `npm run build --workspace=@dodona/dolos-core` and start the web app with `npm run dev` in `web/`.
+- **Web**: build the WebAssembly package with `wasm-pack build core-wasm --target web --release` in `engine/`, run `npm ci` in the root and start the web app with `npm run dev` in `web/`.
   `mise run visual-test` runs the visual tests in the Playwright Docker image, see the [web contributing guide](web/CONTRIBUTING.md)
 - **API**: start the development database with `mise run db`, then run `bundle install` and `bin/rails server` in `api/`, see the [API README](api/README.md)
 
 ## Components
 
-- [CLI](https://github.com/dodona-edu/dolos/tree/main/cli): the command-line interface
-- [Core](https://github.com/dodona-edu/dolos/tree/main/core): the Javascript library with only the core algorithms
-- [Parsers](https://github.com/dodona-edu/dolos/tree/main/parsers): the tree-sitter parsers vendored by Dolos
-- [Lib](https://github.com/dodona-edu/dolos/tree/main/lib): the Node.js library which can parse and analyze files
-- [Web](https://github.com/dodona-edu/dolos/tree/main/web): the graphical user interface in your browser which can be launched using the CLI
+- [Engine](https://github.com/dodona-edu/dolos/tree/main/engine): the Rust code of Dolos: the command-line interface, the library, the core algorithms and the Tree-sitter parsers
+- [Web](https://github.com/dodona-edu/dolos/tree/main/web): the graphical user interface in your browser, which the CLI and the web app show
 - [Docs](https://github.com/dodona-edu/dolos/tree/main/docs): the source code of <https://dolos.ugent.be>
 - [API](https://github.com/dodona-edu/dolos/tree/main/api): the API server running the Dolos web app at <https://dolos.ugent.be/server>
 

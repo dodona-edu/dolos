@@ -3,7 +3,7 @@
 <iframe src="https://player.vimeo.com/video/913639891?h=cbff92408d&loop=1" style="padding-top: 1em; width: 100%; aspect-ratio: 16 / 9;" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 
 Dolos is a source code plagiarism detection tool that [supports a broad range of programming languages](/about/languages).
-It is available as [a web app](/docs/server) for regular users, and as a [command-line tool](/docs/installation) and a [JavaScript library](/docs/library) for more advanced users. The source code of Dolos is [open](https://github.com/dodona-edu/dolos) under the MIT license.
+It is available as [a web app](/docs/server) for regular users, and as a [command-line tool](/docs/installation) and [libraries for Rust, Node.js and the browser](/docs/library) for more advanced users. The source code of Dolos is [open](https://github.com/dodona-edu/dolos) under the MIT license.
 
 - [Online examples to see Dolos in action](/demo/)
 - [Use Dolos on your own data](/docs/server)
