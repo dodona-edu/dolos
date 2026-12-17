@@ -76,12 +76,10 @@ const isDone = computed(
       <!-- Status: Error or Failed -->
       <template v-else-if="props.report.status === 'error' || props.report.status === 'failed'">
         <v-card-text color="error">
-          <v-alert type="error" variant="tonal" class="mt-2 mb-2">
-            <p class="font-weight-bold">Unable to execute the analysis for the uploaded file.</p>
-          </v-alert>
+          <v-alert type="error" variant="tonal" class="mt-2 mb-2"> An error occurred during the analysis. </v-alert>
           <v-expand-transition>
             <div>
-              <v-textarea readonly rows="15" :model-value="props.report.stderr" />
+              <upload-stderr v-if="props.report.stderr" :stderr="props.report.stderr" />
             </div>
           </v-expand-transition>
         </v-card-text>
@@ -89,7 +87,11 @@ const isDone = computed(
 
       <!-- Status: Finished -->
       <template v-else-if="props.report.status === 'finished'">
-        <v-card-text>
+        <v-card-text v-if="props.report.hasWarnings()">
+          <v-alert type="warning" variant="tonal" class="mt-2 mb-2"> Analysis was completed with warnings. </v-alert>
+          <upload-stderr :stderr="props.report.stderr!" />
+        </v-card-text>
+        <v-card-text v-else>
           <v-alert type="success" variant="tonal" class="mt-2 mb-0"> Analysis was completed successfully. </v-alert>
         </v-card-text>
       </template>
