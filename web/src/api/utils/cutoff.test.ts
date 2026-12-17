@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { weightedDistributionIndex, getLocalMinima, guessSimilarityThreshold } from "./cutoff";
+import {
+  DEFAULT_SIMILARITY_THRESHOLD,
+  weightedDistributionIndex,
+  getLocalMinima,
+  guessSimilarityThreshold,
+} from "./cutoff";
 import { createFile, createPair } from "@/test/fixtures";
 
 describe("weightedDistributionIndex", () => {
@@ -47,5 +52,16 @@ describe("guessSimilarityThreshold", () => {
     const pairs = values.map((s, i) => createPair(i, files[0], files[1], s));
 
     expect(guessSimilarityThreshold(pairs)).toMatchInlineSnapshot(`0.765`);
+  });
+
+  it("returns the default threshold when there are no pairs", () => {
+    expect(guessSimilarityThreshold([])).toBe(DEFAULT_SIMILARITY_THRESHOLD);
+  });
+
+  it("returns the default threshold when the histogram has no local minimum", () => {
+    const files = [createFile(1), createFile(2)];
+    const pairs = [0.01, 0.02].map((s, i) => createPair(i, files[0], files[1], s));
+
+    expect(guessSimilarityThreshold(pairs)).toBe(DEFAULT_SIMILARITY_THRESHOLD);
   });
 });

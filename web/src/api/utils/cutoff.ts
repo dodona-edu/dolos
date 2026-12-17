@@ -1,5 +1,8 @@
 import { Pair } from "@/api/models";
 
+/** Similarity threshold used when no threshold can be guessed from the pairs. */
+export const DEFAULT_SIMILARITY_THRESHOLD = 0.75;
+
 /**
  * Count the pairs in (overlapping) bins of similarity 'step'.
  *
@@ -75,6 +78,8 @@ export function getLocalMinima(array: number[]): number[] {
  * @param step
  */
 export function guessSimilarityThreshold(pairs: Pair[], step = 0.03): number {
+  if (pairs.length === 0) return DEFAULT_SIMILARITY_THRESHOLD;
+
   pairs.sort((p1, p2) => p1.similarity - p2.similarity);
 
   let mean = 0;
@@ -88,6 +93,7 @@ export function guessSimilarityThreshold(pairs: Pair[], step = 0.03): number {
 
   // Get an array of which bins are local minima (essentially: which bins have a higher neighbour on both sides)
   const localMinima = getLocalMinima(binnedCount);
+  if (localMinima.length === 0) return Math.max(mean, DEFAULT_SIMILARITY_THRESHOLD);
 
   // Each of these bins have a weight based on the square root of their own value (we devalue 'big' local minima)
   // and also based on an approximate chance function which is centered around 0.75.
