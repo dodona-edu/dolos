@@ -2,13 +2,13 @@ import * as d3 from "d3";
 type SelectionListener<T> = (data: T[]) => void;
 
 export interface xCoord {
-  x?: number
+  x?: number;
 }
 
 interface SvgSize {
-  width: number,
-  height: number,
-  margin: {left: number, right: number, top: number, bottom: number}
+  width: number;
+  height: number;
+  margin: { left: number; right: number; top: number; bottom: number };
 }
 
 export class SelectionTool<T extends xCoord> {
@@ -17,7 +17,7 @@ export class SelectionTool<T extends xCoord> {
   private selected = false;
 
   constructor(
-    private svg: d3.Selection<SVGSVGElement, T, HTMLElement, unknown>,
+    private svg: d3.Selection<SVGSVGElement, undefined, null, undefined>,
     private data: T[],
     private size: () => SvgSize,
     private selectionListener: SelectionListener<T>,
@@ -27,16 +27,8 @@ export class SelectionTool<T extends xCoord> {
   }
 
   private initalizeOnHover(): void {
-    this.svg
-      .append("line")
-      .attr("class", "selectionLine1")
-      .attr("stroke", "black")
-      .attr("visibility", "hidden");
-    this.svg
-      .append("line")
-      .attr("class", "selectionLine2")
-      .attr("stroke", "black")
-      .attr("visibility", "hidden");
+    this.svg.append("line").attr("class", "selectionLine1").attr("stroke", "black").attr("visibility", "hidden");
+    this.svg.append("line").attr("class", "selectionLine2").attr("stroke", "black").attr("visibility", "hidden");
 
     this.svg
       .append("rect")
@@ -47,17 +39,17 @@ export class SelectionTool<T extends xCoord> {
       .attr("width", 150)
       .attr("height", this.size().height);
 
-    this.svg.on("mousemove", o => {
+    this.svg.on("mousemove", (o: MouseEvent) => {
       this.onMouseMove(o);
     });
 
-    this.svg.on("mousedown", (o) => {
+    this.svg.on("mousedown", (o: MouseEvent) => {
       this.dragging = true;
       this.selected = false;
       this.draggingStartedPoint = d3.pointer(o)[0];
     });
 
-    this.svg.on("mouseup", o => {
+    this.svg.on("mouseup", (o: MouseEvent) => {
       this.dragging = false;
       this.selected = true;
 
@@ -73,7 +65,9 @@ export class SelectionTool<T extends xCoord> {
     });
 
     this.svg.on("mouseleave", () => {
-      if (!this.selected) { this.svg.select(".selectionLine1").attr("visibility", "hidden"); }
+      if (!this.selected) {
+        this.svg.select(".selectionLine1").attr("visibility", "hidden");
+      }
     });
   }
 
@@ -121,14 +115,14 @@ export class SelectionTool<T extends xCoord> {
       .attr("visibility", "visible");
 
     this.selectionListener(
-      this.getSelectionData(Math.min(xCoord, this.draggingStartedPoint), Math.max(xCoord, this.draggingStartedPoint))
+      this.getSelectionData(Math.min(xCoord, this.draggingStartedPoint), Math.max(xCoord, this.draggingStartedPoint)),
     );
   }
 
   private getSelectionData(minCoord: number, maxCoord: number): T[] {
     const x = (d: T): number => d.x || 0;
     return this.data.filter(
-      d => x(d) > minCoord - this.size().margin.left &&
-        x(d) < maxCoord - this.size().margin.left);
+      (d) => x(d) > minCoord - this.size().margin.left && x(d) < maxCoord - this.size().margin.left,
+    );
   }
 }

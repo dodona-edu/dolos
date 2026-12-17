@@ -14,12 +14,13 @@ const PREFIXES: Record<string, string> = {
 
 // Lines of stderr, with the colored prefix split off.
 const lines = computed(() =>
-  props.stderr.trimEnd().split("\n").map((line) => {
-    const prefix = Object.keys(PREFIXES).find((p) => line.startsWith(p));
-    return prefix
-      ? { prefix, prefixClass: PREFIXES[prefix], text: line.slice(prefix.length) }
-      : { text: line };
-  })
+  props.stderr
+    .trimEnd()
+    .split("\n")
+    .map((line) => {
+      const prefix = Object.keys(PREFIXES).find((p) => line.startsWith(p));
+      return prefix ? { prefix, prefixClass: PREFIXES[prefix], text: line.slice(prefix.length) } : { text: line };
+    }),
 );
 </script>
 

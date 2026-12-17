@@ -14,8 +14,8 @@
       <div class="submission-info">
         <div class="submission-name">
           <v-tooltip location="top">
-            <template #activator="{ props }">
-              <span v-bind="props">
+            <template #activator="{ props: activatorProps }">
+              <span v-bind="activatorProps">
                 {{ item.name }}
               </span>
             </template>
@@ -29,28 +29,24 @@
     <template #item.label="{ item }">
       <div class="d-flex align-center ga-2">
         <label-dot :label="item.label.name" :color="item.label.color" />
-        <label-text :label="item.label.name" colored />
+        <label-text :label="item.label.name" />
       </div>
     </template>
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          :dense="props.dense"
-          progress
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" :dense="props.dense" progress dim-below-cutoff />
       </span>
     </template>
 
     <template #item.timestamp="{ item }">
       <span class="submission-timestamp">
         <v-tooltip location="top">
-          <template #activator="{ props }">
+          <template #activator="{ props: activatorProps }">
             <span
               v-if="props.order"
-              v-bind="props"
+              v-bind="activatorProps"
+              class="me-1"
               :class="item.order === 1 ? 'text-primary' : 'text-medium-emphasis'"
             >
               #{{ item.order }}
@@ -82,6 +78,7 @@ import { useFileStore } from "@/stores/report";
 import { File } from "@/api/models";
 import { useVModel } from "@vueuse/core";
 import { useRouter } from "vue-router";
+import type { DataTableSortItem } from "vuetify";
 
 interface Props {
   files: File[];
@@ -96,7 +93,9 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  search: undefined,
   itemsPerPage: 25,
+  limit: undefined,
 });
 const emit = defineEmits(["update:search"]);
 const router = useRouter();
@@ -107,12 +106,14 @@ const { similarities, hasTimestamps, hasLabels } = storeToRefs(fileStore);
 const searchValue = useVModel(props, "search", emit);
 
 // Table sort
-const sortBy = computed<any>(() => {
+const sortBy = computed<DataTableSortItem[]>(() => {
   if (props.disableSorting) return [];
-  return [{
-    key: "similarity",
-    order: "desc",
-  }]
+  return [
+    {
+      key: "similarity",
+      order: "desc",
+    },
+  ];
 });
 
 // Table headers
@@ -192,8 +193,7 @@ const items = computed(() => {
 });
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any): void => {
-  router.push({ name: "Submission", params: { fileId: value.item.id } });
+const rowClicked = (e: Event, value: { item: { id: number } }): void => {
+  void router.push({ name: "Submission", params: { fileId: value.item.id } });
 };
 </script>
-

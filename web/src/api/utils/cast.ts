@@ -1,17 +1,14 @@
-import * as d3 from "d3";
-import { MetaRowType } from "@/api/models";
+import { MetadataRow, MetaRowType } from "@/api/models";
 
-export function castToType(row: d3.DSVRowString): MetaRowType {
-  const rowValue = row.value;
-  const rowType = row.type;
-  const newRow = row as MetaRowType;
-  if (rowType === "boolean") {
-    newRow.value = rowValue ? rowValue.toLowerCase() === "true" : false;
-  } else if (rowValue && rowType === "number") {
-    newRow.value = Number.parseFloat(rowValue);
-  } else if (rowType === "object") {
-    // null values will have `rowType` "object"
-    newRow.value = null;
+export function castToType(row: Pick<MetadataRow, "value" | "type">): MetaRowType {
+  const { value, type } = row;
+  if (type === "boolean") {
+    return { type, value: value ? value.toLowerCase() === "true" : false };
+  } else if (value && type === "number") {
+    return { type, value: Number.parseFloat(value) };
+  } else if (type === "object") {
+    // null values will have `type` "object"
+    return { type, value: null };
   }
-  return newRow;
+  return { type, value };
 }

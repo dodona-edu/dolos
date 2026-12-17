@@ -53,11 +53,15 @@ export function useReportLoader() {
   const { dataUrl } = useAppMode();
 
   // When the anonymize toggle flips, re-apply name substitution across all files.
-  watch(() => settingsStore.isAnonymous, () => fileStore.anonymize());
+  watch(
+    () => settingsStore.isAnonymous,
+    () => fileStore.anonymize(),
+  );
   // Re-hydrate when the data source URL changes (server mode: switching reports).
   watch(dataUrl, () => {
     if (dataUrl.value) {
-      hydrate();
+      // hydrate() catches its own errors.
+      void hydrate();
     }
   });
 

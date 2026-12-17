@@ -10,13 +10,12 @@
     <tbody class="graph-list-body">
       <router-link
         v-for="file in files"
-        :key="file.id"
         :id="`file-${file.id}`"
+        :key="file.id"
+        v-slot="{ navigate }"
         class="graph-list-row"
-        :class="{ selected: selectedFiles?.includes(file) }"
         :to="{ name: 'Submission', params: { fileId: String(file.id) } }"
         custom
-        v-slot="{ navigate }"
       >
         <tr @click="navigate">
           <td class="d-flex align-center">
@@ -35,7 +34,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, watch } from "vue";
+import { computed } from "vue";
 import { File } from "@/api/models";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
 import { getClusterElementsArray } from "@/util/clustering-algorithms/ClusterFunctions";
@@ -45,35 +44,19 @@ import { storeToRefs } from "pinia";
 
 interface Props {
   cluster: Cluster;
-  selectedFiles?: File[];
   maxHeight?: string;
-  scroll?: boolean;
-  clickable?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  maxHeight: undefined,
+});
 const { hasTimestamps } = storeToRefs(useFileStore());
 
 // List of files in the cluster.
 // Sorted by timestamp.
 const files = computed(() => {
-  return getClusterElementsArray(props.cluster).sort(
-    timestampSort<File>((f) => f.extra.timestamp || new Date())
-  );
+  return getClusterElementsArray(props.cluster).sort(timestampSort<File>((f) => f.extra.timestamp || new Date()));
 });
-
-watch(
-  () => props.selectedFiles,
-  () => {
-    if (props.selectedFiles && props.selectedFiles.length > 0 && props.scroll) {
-      // const file = props.selectedFiles[0];
-      // TODO: find a suitable replacement
-      // vuetify.goTo(`#file-${file.id}`, {
-      //   container: ".graph-list-body",
-      // });
-    }
-  }
-);
 </script>
 
 <style lang="scss" scoped>

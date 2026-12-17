@@ -7,7 +7,7 @@ import { useReportsStore } from "@/stores";
 import { useRouter } from "vue-router";
 
 type Props = {
-  open: boolean;
+  open?: boolean;
   report: Report;
 };
 const props = withDefaults(defineProps<Props>(), {
@@ -17,9 +17,7 @@ const emit = defineEmits(["update:open", "update:reports"]);
 const router = useRouter();
 const reports = useReportsStore();
 
-const reportShareRoute = computed(() =>
-  reports.getReportShareRouteById(props.report.id)
-);
+const reportShareRoute = computed(() => reports.getReportShareRouteById(props.report.id));
 
 const open = useVModel(props, "open", emit);
 const snackbar = useSnackbar();
@@ -33,13 +31,16 @@ const shareUrl = computed(() => {
 });
 
 // Copy the share URL to the clipboard.
-const copyShareUrl = (): void => {
-  navigator.clipboard.writeText(shareUrl.value);
-
-  snackbar.open({
-    message: "Share URL copied to clipboard.",
-    timeout: 5000,
-  });
+const copyShareUrl = async (): Promise<void> => {
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    snackbar.open({
+      message: "Share URL copied to clipboard.",
+      timeout: 5000,
+    });
+  } catch (error) {
+    console.error(error);
+  }
 };
 </script>
 

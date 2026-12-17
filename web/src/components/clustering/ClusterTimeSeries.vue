@@ -1,18 +1,11 @@
 <template>
-  <div class="timeseries" ref="timeseriesElement">
+  <div ref="timeseriesElement" class="timeseries">
     <graph-legend v-model:legend="legend" readonly />
   </div>
 </template>
 
 <script lang="ts" setup>
-import {
-  shallowRef,
-  watch,
-  toRef,
-  onMounted,
-  onUnmounted,
-  computed,
-} from "vue";
+import { shallowRef, watch, toRef, onMounted, onUnmounted, computed } from "vue";
 import { storeToRefs } from "pinia";
 import { useSettingsStore } from "@/stores/report";
 import { Cluster } from "@/util/clustering-algorithms/ClusterTypes";
@@ -40,7 +33,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  selectedFiles: undefined,
   nodeSize: 8,
+  height: 300,
+  width: undefined,
 });
 const emit = defineEmits(["filedata", "click:node"]);
 
@@ -49,7 +45,7 @@ const { cutoffDebounced } = storeToRefs(useSettingsStore());
 const legend = usePartialLegend(clusterFiles);
 
 // Timeseries template ref.
-const timeseriesElement = shallowRef();
+const timeseriesElement = shallowRef<HTMLElement>();
 
 // Timeseries element size
 const margin = {
@@ -61,12 +57,8 @@ const margin = {
 // Container size
 const size = useElementSize(timeseriesElement);
 // Width & height
-const width = computed(
-  () => (props.width ?? size.width.value) - margin.left - margin.right
-);
-const height = computed(
-  () => (props.height ?? 300) - margin.top - margin.bottom
-);
+const width = computed(() => (props.width ?? size.width.value) - margin.left - margin.right);
+const height = computed(() => props.height - margin.top - margin.bottom);
 
 // Timeseries D3
 const timeseries = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -75,15 +67,13 @@ const timeseriesContent = timeseries.append("g");
 // Selected outline
 
 // Node cursor
-const nodeCursor = computed(() =>
-  props.nodeClickable ? "pointer" : "default"
-);
+const nodeCursor = computed(() => (props.nodeClickable ? "pointer" : "default"));
 
 // Node tooltip
 const tooltip = useD3Tooltip({ relativeToMouse: true });
 
 // Simulation
-const simulation = shallowRef();
+const simulation = shallowRef<d3.Simulation<TimeDataType, undefined>>();
 
 // Get the color for a file.
 const getColor = (f: File): string => {
@@ -104,10 +94,7 @@ const draw = (): void => {
   timeseries
     .attr("width", width.value + margin.left + margin.right)
     .attr("height", height.value + margin.top + margin.bottom);
-  timeseriesContent.attr(
-    "transform",
-    "translate(" + margin.left + "," + margin.top + ")"
-  );
+  timeseriesContent.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
   // Clear the timeseries.
   timeseriesContent.selectAll("*").remove();
@@ -115,12 +102,7 @@ const draw = (): void => {
   // Add the x-axis.
   const xScale = d3
     .scaleTime<number, number>()
-    .domain(
-      d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [
-        Date,
-        Date
-      ]
-    )
+    .domain(d3.extent(files.map((f) => f.file.extra.timestamp ?? new Date())) as [Date, Date])
     .range([0, width.value]);
   const xAxis = timeseriesContent
     .append("g")
@@ -139,19 +121,16 @@ const draw = (): void => {
     .data(files)
     .enter()
     .append("circle")
-    .attr("id", (node: any) => `circle-${node.file.id}`)
+    .attr("id", (node) => `circle-${node.file.id}`)
     .classed("timeseries-node", true)
     .attr("r", props.nodeSize)
     .attr("cx", (d) => xScale(d.file.extra.timestamp ?? new Date()))
     .attr("cy", height.value / 2)
     .attr("fill", (d) => getColor(d.file))
     .attr("visibility", (d) => getVisibility(d.file))
-    .on("mouseover", (e: MouseEvent, node: any) => {
+    .on("mouseover", (e: MouseEvent, node) => {
       if (!props.nodeTooltip) return;
-      tooltip.onMouseOver(
-        e,
-        node.file.extra.fullName ?? node.file.shortPath
-      );
+      tooltip.onMouseOver(e, node.file.extra.fullName ?? node.file.shortPath);
     })
     .on("mousemove", (e: MouseEvent) => {
       if (!props.nodeTooltip) return;
@@ -161,37 +140,29 @@ const draw = (): void => {
       if (!props.nodeTooltip) return;
       tooltip.onMouseOut(e);
     })
-    .on("click", (e: MouseEvent, node: any) => {
+    .on("click", (e: MouseEvent, node) => {
       if (!props.nodeClickable) return;
       emit("click:node", node.file);
     });
 
   // Add the selection tool (if enabled)
   if (props.selection) {
-    // eslint-disable-next-line no-new
     new SelectionTool<TimeDataType>(
-      timeseries as any,
+      timeseries,
       files,
       () => ({ height: height.value, width: width.value, margin }),
       (d: TimeDataType[]) =>
         emit(
           "filedata",
-          d.map((f) => f.file)
-        )
+          d.map((f) => f.file),
+        ),
     );
   }
 
   // Add simulation
   simulation.value = d3
     .forceSimulation<TimeDataType>(files)
-    .force(
-      "x",
-      d3
-        .forceX<TimeDataType>((d) =>
-          xScale(d?.file?.extra?.timestamp || new Date())
-        )
-        .strength(1)
-    )
+    .force("x", d3.forceX<TimeDataType>((d) => xScale(d?.file?.extra?.timestamp || new Date())).strength(1))
     .force("y", d3.forceY(height.value / 2))
     .force("collision", d3.forceCollide().radius(5).strength(0.1))
     .alpha(1)
@@ -223,7 +194,7 @@ watch(
   () => [cutoffDebounced.value, legend.value],
   () => {
     draw();
-  }
+  },
 );
 
 // Watch width changes & update the size.
@@ -237,7 +208,7 @@ watch(
   () => {
     drawSelected();
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 onMounted(() => {

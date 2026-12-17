@@ -1,16 +1,16 @@
 <template>
   <div class="d-flex fill-height">
     <pair-code-match-editor
-      v-model:hoveringMatch="hoveringMatch"
-      v-model:selectedMatch="selectedMatch"
+      v-model:hovering-match="hoveringMatch"
+      v-model:selected-match="selectedMatch"
       class="fill-height w-100"
       side="left"
       :pair="pair"
       :metadata="props.metadata"
     />
     <pair-code-match-editor
-      v-model:selectedMatch="selectedMatch"
-      v-model:hoveringMatch="hoveringMatch"
+      v-model:selected-match="selectedMatch"
+      v-model:hovering-match="hoveringMatch"
       class="fill-height w-100"
       side="right"
       :pair="pair"

@@ -12,11 +12,12 @@
 import { File } from "@/api/models";
 import { useFileStore } from "@/stores/report";
 import { getLargestFieldOfScore } from "@/util/FileInterestingness";
+import { isInBin } from "@/util/HistogramBins";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 interface Props {
-  field: "similarity" | "longestFragment" | "totalOverlap";
+  field: "similarity" | "longestFragment";
   file: File;
 }
 const props = withDefaults(defineProps<Props>(), {});
@@ -39,11 +40,6 @@ const lineValue = computed(() => {
 
   if (!pair) return null;
 
-  if (props.field === "totalOverlap") {
-    const covered = props.file.id === pair?.leftFile.id ? pair.leftCovered : pair?.rightCovered;
-    return (covered ?? 0) / props.file.amountOfKgrams;
-  }
-
   if (props.field === "longestFragment") {
     return (pair?.longestFragment ?? 0) / props.file.amountOfKgrams;
   }
@@ -60,7 +56,7 @@ const calculateBinColor = (x0: number, x1: number): string => {
   const defaultColor = "#1976D2";
   const warningColor = "#ff5252";
 
-  if (lineValue.value && (x0 || 0) < lineValue.value && (x1 || 0) >= lineValue.value) {
+  if (lineValue.value !== null && isInBin(lineValue.value, x0, x1)) {
     return warningColor;
   }
 

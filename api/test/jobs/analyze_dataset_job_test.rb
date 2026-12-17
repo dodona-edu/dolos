@@ -30,6 +30,16 @@ class AnalyzeDatasetJobTest < ActiveJob::TestCase
     assert_equal @report.dataset.name, metadata_name
   end
 
+  test 'should accept a report name that starts with a hyphen' do
+    @report.dataset.update(name: '-week 3')
+
+    AnalyzeDatasetJob.perform_now(@report)
+
+    assert_equal 'finished', @report.status
+    metadata_name = CSV.parse(@report.reload.metadata.download).filter_map { |k, v, _| v if k == 'reportName' }.first
+    assert_equal '-week 3', metadata_name
+  end
+
   test 'should not overwrite programming language' do
     @report.dataset.update(programming_language: 'python')
 

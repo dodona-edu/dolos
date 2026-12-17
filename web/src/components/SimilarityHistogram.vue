@@ -12,7 +12,7 @@ import { useRouter } from "vue-router";
 import * as d3 from "d3";
 
 interface Props {
-  field: "similarity" | "longestFragment" | "totalOverlap";
+  field: "similarity" | "longestFragment";
   ticks: number;
   height?: number;
   width?: number;
@@ -20,7 +20,13 @@ interface Props {
   lineText?: string;
   calculateBinColor?: (x1: number, x2: number) => string;
 }
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  height: 400,
+  width: undefined,
+  lineValue: undefined,
+  lineText: undefined,
+  calculateBinColor: () => "#1976D2",
+});
 const router = useRouter();
 const { scoredFilesList } = storeToRefs(useFileStore());
 
@@ -30,23 +36,17 @@ const binsData = computed(() =>
     if (props.field === "similarity") {
       return score.similarityScore?.similarity || 0;
     }
-    if (props.field === "totalOverlap") {
-      return score.totalOverlapScore?.totalOverlapWrtSize || 0;
-    }
     if (props.field === "longestFragment") {
       return score.longestFragmentScore?.longestFragmentWrtSize || 0;
     }
     return 0;
-  })
+  }),
 );
 
 // Name of the field.
 const fieldName = computed(() => {
   if (props.field === "similarity") {
     return "Similarity";
-  }
-  if (props.field === "totalOverlap") {
-    return "Total Overlap";
   }
   if (props.field === "longestFragment") {
     return "Longest Fragment";
@@ -55,7 +55,7 @@ const fieldName = computed(() => {
 });
 
 // Histogram template ref.
-const histogramElement = shallowRef();
+const histogramElement = shallowRef<HTMLElement>();
 
 // Histogram element size
 const margin = {
@@ -68,7 +68,7 @@ const margin = {
 const size = useElementSize(histogramElement);
 // Width & height
 const width = computed<number>(() => Math.max((props.width ?? size.width.value) - margin.left - margin.right, 0));
-const height = computed<number>(() => Math.max((props.height ?? 400) - margin.top - margin.bottom, 0));
+const height = computed<number>(() => Math.max(props.height - margin.top - margin.bottom, 0));
 
 // Histogram D3
 const histogramChart = d3.create("svg").attr("width", 900).attr("height", 200);
@@ -78,15 +78,16 @@ const histogramContent = histogramChart
 
 // Tooltip
 const tooltip = useD3Tooltip({ relativeToMouse: true });
-const tooltipMessage = (d: any): string => {
+const tooltipField = computed(() => (props.field === "similarity" ? "highest similarity" : "longest fragment"));
+const tooltipMessage = (d: d3.Bin<number, number>): string => {
   return `
     There are <b>${d.length}</b> submissions that have a
-    highest similarity between <b>${d.x0}</b> and <b>${d.x1}</b>
+    ${tooltipField.value} between <b>${d.x0}</b> and <b>${d.x1}</b>
   `;
 };
 
-const histogramXScale = shallowRef();
-const histogramYScale = shallowRef();
+const histogramXScale = shallowRef<d3.ScaleLinear<number, number>>();
+const histogramYScale = shallowRef<d3.ScaleLinear<number, number>>();
 
 // Draw the histogram.
 const draw = (): void => {
@@ -124,7 +125,7 @@ const draw = (): void => {
   const y = d3
     .scaleLinear()
     .range([height.value, 0])
-    .domain([0, d3.max<any, any>(bins, (d) => d.length)]);
+    .domain([0, d3.max(bins, (d) => d.length) ?? 0]);
   histogramContent
     .append("g")
     .call(d3.axisLeft(y))
@@ -137,31 +138,28 @@ const draw = (): void => {
   // Add the data.
   // Only add the data if there are any files available.
   if (binsData.value.length > 0) {
-    histogramContent
+    const bars = histogramContent
       .selectAll("rect")
       .data(bins)
       .enter()
       .append("rect")
       .attr("x", 1)
-      .attr(
-        "transform",
-        (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")"
-      )
+      .attr("transform", (d) => "translate(" + x(d.x0 ?? 0) + "," + y(d.length) + ")")
       .attr("width", (d) => Math.max(0, x(d.x1 ?? 0) - x(d.x0 ?? 0) - 1))
       .attr("height", (d) => height.value - y(d.length))
-      .style("fill", (d) => props.calculateBinColor?.(d.x0 ?? 0, d.x1 ?? 1) ?? "#1976D2")
-      .style("cursor", "pointer")
-      .on("mouseover", (e: MouseEvent, d) =>
-        tooltip.onMouseOver(e, tooltipMessage(d))
-      )
+      .style("fill", (d) => props.calculateBinColor(d.x0 ?? 0, d.x1 ?? 1))
+      .on("mouseover", (e: MouseEvent, d) => tooltip.onMouseOver(e, tooltipMessage(d)))
       .on("mousemove", (e: MouseEvent) => tooltip.onMouseMove(e))
-      .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e))
-      .on("click", (_: MouseEvent, d) => {
+      .on("mouseleave", (e: MouseEvent) => tooltip.onMouseOut(e));
+
+    // The Submissions page can only filter on similarity.
+    if (props.field === "similarity") {
+      bars.style("cursor", "pointer").on("click", (_: MouseEvent, d) => {
         const x0 = d.x0 ?? 0;
         const x1 = d.x1 ?? 1;
 
         // Go to the submissions page.
-        router.push({
+        void router.push({
           name: "Submissions",
           query: {
             startSimilarity: x0.toString(),
@@ -169,6 +167,7 @@ const draw = (): void => {
           },
         });
       });
+    }
   }
 
   // Add hover line.
@@ -235,7 +234,7 @@ const draw = (): void => {
       .attr("stroke-width", 1)
       .attr("pointer-events", "none")
       .attr("z-index", 2);
-    
+
     // Line text
     if (props.lineText) {
       histogramChart
@@ -263,7 +262,10 @@ watch(width, () => draw());
 watch(binsData, () => draw());
 
 // Update the histogram when the line value changes.
-watch(() => props.lineValue, () => draw());
+watch(
+  () => props.lineValue,
+  () => draw(),
+);
 
 onMounted(() => {
   histogramElement.value?.prepend(histogramChart.node() ?? "");

@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
-import { refDebounced } from "@vueuse/shared";
+import { refDebounced } from "@vueuse/core";
 
 export const useSettingsStore = defineStore("settings", () => {
   const isAnonymous = shallowRef(false);

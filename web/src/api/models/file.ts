@@ -22,7 +22,7 @@ interface FileIndeterminate {
     shortPath: string;
     fullName?: string;
     timestamp?: Date;
-  },
+  };
 
   original: {
     path: string;
@@ -30,7 +30,7 @@ interface FileIndeterminate {
     fullName?: string;
     timestamp?: Date;
     labels?: string;
-  },
+  };
 }
 
 interface LoadedFile extends FileIndeterminate {

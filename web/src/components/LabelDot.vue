@@ -1,11 +1,7 @@
 <template>
   <v-tooltip location="top">
-    <template #activator="{ props }">
-      <span
-        class="label-dot"
-        v-bind="props"
-        :style="style"
-      />
+    <template #activator="{ props: activatorProps }">
+      <span class="label-dot" v-bind="activatorProps" :style="style" />
     </template>
     <span>{{ label }}</span>
   </v-tooltip>
@@ -23,7 +19,10 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  label: undefined,
+  color: undefined,
   size: "10px",
+  file: undefined,
 });
 
 // Get the color from either the props or the file label in the legend.

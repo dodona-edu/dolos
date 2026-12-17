@@ -19,6 +19,6 @@ export const useBreadcrumbStore = defineStore("breadcrumbs", () => {
   });
 
   return {
-    previousPage
+    previousPage,
   };
 });

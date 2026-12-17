@@ -30,21 +30,16 @@
 
     <template #item.similarity="{ item }">
       <span class="submission-similarity">
-        <similarity-display
-          :similarity="item.similarity"
-          progress
-          dense
-          dim-below-cutoff
-        />
+        <similarity-display :similarity="item.similarity" progress dense dim-below-cutoff />
       </span>
     </template>
 
     <template #item.cluster="{ item }">
       <v-tooltip location="top">
-        <template #activator="{ props }">
+        <template #activator="{ props: activatorProps }">
           <v-btn
             v-if="item.cluster !== ClusterRelation.NONE"
-            v-bind="props"
+            v-bind="activatorProps"
             :to="{ name: 'Cluster', params: { clusterId: item.clusterIndex } }"
             :color="item.cluster === ClusterRelation.SAME ? 'primary' : ''"
             size="small"
@@ -52,18 +47,12 @@
             icon
             @click.stop=""
           >
-            <v-icon v-if="item.cluster === ClusterRelation.SAME">
-              mdi-circle-multiple
-            </v-icon>
-            <v-icon v-if="item.cluster === ClusterRelation.DIFFERENT">
-              mdi-circle-multiple-outline
-            </v-icon>
+            <v-icon v-if="item.cluster === ClusterRelation.SAME"> mdi-circle-multiple </v-icon>
+            <v-icon v-if="item.cluster === ClusterRelation.DIFFERENT"> mdi-circle-multiple-outline </v-icon>
           </v-btn>
         </template>
 
-        <span v-if="item.cluster === ClusterRelation.SAME">
-          In same cluster as the current submission.
-        </span>
+        <span v-if="item.cluster === ClusterRelation.SAME"> In same cluster as the current submission. </span>
 
         <span v-else-if="item.cluster === ClusterRelation.DIFFERENT">
           In different cluster than the current submission.
@@ -93,6 +82,7 @@ import { useFileStore, usePairStore } from "@/stores/report";
 import { File } from "@/api/models";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
+import type { DataTableSortItem } from "vuetify";
 
 interface Props {
   file: File;
@@ -115,13 +105,15 @@ const cluster = computed(() => {
 });
 
 // Table sort
-const sortBy = computed<any>(() => [{
-  key: "similarity",
-  order: "desc",
-}]);
+const sortBy = computed<DataTableSortItem[]>(() => [
+  {
+    key: "similarity",
+    order: "desc",
+  },
+]);
 
 // Table headers
-const headers = computed<any[]>(() => {
+const headers = computed(() => {
   const h = [];
   h.push({ title: "Submission", key: "name", sortable: true });
 
@@ -157,7 +149,7 @@ const headers = computed<any[]>(() => {
     key: "actions",
     sortable: false,
     filterable: false,
-    align: "end",
+    align: "end" as const,
   });
 
   return h;
@@ -175,8 +167,7 @@ enum ClusterRelation {
 const items = computed(() => {
   return pairs.value.map((pair) => {
     // Get the other file.
-    const otherFile =
-      pair.leftFile === props.file ? pair.rightFile : pair.leftFile;
+    const otherFile = pair.leftFile === props.file ? pair.rightFile : pair.leftFile;
     // Cluster of the other file.
     const otherCluster = pairStore.getCluster(otherFile);
     // If the other file is part of the cluster of the current file.
@@ -203,9 +194,11 @@ const items = computed(() => {
 });
 
 // When a row is clicked.
-const rowClicked = (e: Event, value: any) => {
+const rowClicked = (e: Event, value: { item: { fileId: number } }) => {
   // Go to the pair page.
-  router.push({ name: "Submission", params: { fileId: value.item.fileId } });
+  void router.push({
+    name: "Submission",
+    params: { fileId: value.item.fileId },
+  });
 };
 </script>
-

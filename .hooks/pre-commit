@@ -6,4 +6,10 @@ cd "$(git rev-parse --show-toplevel)/engine" || exit 1
 cargo fmt --all -- --check || failed=1
 cargo clippy --workspace --all-targets --features all-languages -- -D warnings || failed=1
 
+if git diff --cached --name-only | grep -q '^web/'; then
+  cd ../web || exit 1
+  npm run format:check || failed=1
+  npm run check || failed=1
+fi
+
 exit "$failed"

@@ -2,8 +2,7 @@ import { describe, it, expect } from "vitest";
 import { commonFilenamePrefix } from "./file";
 import { createFile } from "@/test/fixtures";
 
-const withPaths = (...paths: string[]) =>
-  paths.map((p, i) => createFile(i, { path: p }));
+const withPaths = (...paths: string[]) => paths.map((p, i) => createFile(i, { path: p }));
 
 describe("commonFilenamePrefix", () => {
   it("returns an empty string for zero or one file", () => {
@@ -16,11 +15,7 @@ describe("commonFilenamePrefix", () => {
   });
 
   it("backs off to the deepest shared directory", () => {
-    expect(
-      commonFilenamePrefix(
-        withPaths("root/sub/a.js", "root/sub/b.js", "root/other/c.js")
-      )
-    ).toBe("root/");
+    expect(commonFilenamePrefix(withPaths("root/sub/a.js", "root/sub/b.js", "root/other/c.js"))).toBe("root/");
   });
 
   it("returns an empty string when there is no shared directory", () => {

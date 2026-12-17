@@ -1,10 +1,7 @@
 <template>
   <div>
     <v-app-bar color="primary" density="compact">
-      <v-app-bar-nav-icon
-        v-if="!display.lgAndUp.value"
-        @click="drawerValue = !drawerValue"
-      />
+      <v-app-bar-nav-icon v-if="!display.lgAndUp.value" @click="drawerValue = !drawerValue" />
 
       <v-toolbar-title class="navbar-title">
         <router-link v-if="reportName" :to="to"> DOLOS - {{ reportName }} </router-link>
@@ -14,13 +11,8 @@
       <v-spacer />
 
       <v-tooltip v-if="currentReport && downloadDatasetUrl" location="bottom">
-        <template #activator="{ props }">
-          <v-btn
-            v-if="currentReport"
-            icon
-            :href="downloadDatasetUrl"
-            v-bind="props"
-          >
+        <template #activator="{ props: activatorProps }">
+          <v-btn v-if="currentReport" icon :href="downloadDatasetUrl" v-bind="activatorProps">
             <v-icon>mdi-download</v-icon>
           </v-btn>
         </template>
@@ -29,12 +21,8 @@
       </v-tooltip>
 
       <v-tooltip v-if="currentReport" location="bottom">
-        <template #activator="{ props }">
-          <v-btn
-            icon
-            @click="shareDialog = true"
-            v-bind="props"
-          >
+        <template #activator="{ props: activatorProps }">
+          <v-btn icon v-bind="activatorProps" @click="shareDialog = true">
             <v-icon>mdi-share-variant</v-icon>
           </v-btn>
         </template>
@@ -43,13 +31,8 @@
       </v-tooltip>
 
       <v-tooltip location="bottom">
-        <template #activator="{ props }">
-          <v-btn
-            v-if="settings !== undefined"
-            v-bind="props"
-            icon
-            @click="settingsValue = !settingsValue"
-          >
+        <template #activator="{ props: activatorProps }">
+          <v-btn v-if="settings !== undefined" v-bind="activatorProps" icon @click="settingsValue = !settingsValue">
             <v-icon v-if="!settings">mdi-cog</v-icon>
             <v-icon v-else>mdi-close</v-icon>
           </v-btn>
@@ -59,11 +42,7 @@
       </v-tooltip>
     </v-app-bar>
 
-    <uploads-table-share-dialog
-      v-if="currentReport"
-      v-model:open="shareDialog"
-      :report="currentReport"
-    />
+    <uploads-table-share-dialog v-if="currentReport" v-model:open="shareDialog" :report="currentReport" />
   </div>
 </template>
 

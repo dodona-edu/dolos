@@ -2,6 +2,7 @@
 import { shallowRef, computed, watch } from "vue";
 import { useReportsStore } from "@/stores";
 import { LANGUAGES } from "@/util/Languages";
+import axios from "axios";
 
 const reports = useReportsStore();
 
@@ -41,9 +42,7 @@ const language = shallowRef<string | null>(null);
 const languages = [{ name: "Automatic", value: null }, ...LANGUAGES];
 
 const accept = shallowRef<boolean>(false);
-const acceptRules = [
-  (v: boolean) => v || "Please accept the conditions if you want to continue.",
-];
+const acceptRules = [(v: boolean) => v || "Please accept the conditions if you want to continue."];
 
 // Upload progress
 const uploadProgress = shallowRef(25);
@@ -108,18 +107,17 @@ const onSubmit = async (): Promise<void> => {
       // Set the report as active.
       reportActiveId.value = report.id;
       step.value = 3;
-    } catch (e: any) {
-      if (e.code == "ERR_NETWORK") {
+    } catch (e) {
+      if (axios.isAxiosError(e) && e.code == "ERR_NETWORK") {
         handleError("Could not connect to the API.");
       } else {
-        handleError("An error occurred while uploading the file: " + e.message);
+        handleError("An error occurred while uploading the file: " + (e instanceof Error ? e.message : String(e)));
       }
     } finally {
       uploadProgress.value = 0;
     }
   }
 };
-
 
 // If the submitted report is ready, show the result page
 watch(
@@ -135,17 +133,18 @@ watch(
 
       if (report.status === "failed" || report.status === "error") {
         stderr.value = report.stderr;
-        handleError(report.stderr?.trim()
-          ? "An error occurred during the analysis."
-          : `An error occurred during the analysis (${report.error}).`);
+        handleError(
+          report.stderr?.trim()
+            ? "An error occurred during the analysis."
+            : `An error occurred during the analysis (${report.error}).`,
+        );
       }
     }
   },
   {
     deep: true,
-  }
+  },
 );
-
 </script>
 
 <template>
@@ -155,18 +154,17 @@ watch(
 
     <v-card-text>
       <v-alert class="mb-2" type="info" variant="tonal" closable>
-        Datasets and reports older than 30 days may be deleted from our server
-        to save space. You can always delete the data yourself.
+        Datasets and reports older than 30 days may be deleted from our server to save space. You can always delete the
+        data yourself.
       </v-alert>
 
-      <v-window class="upload-stepper" v-model="step">
+      <v-window v-model="step" class="upload-stepper">
         <v-window-item :value="1">
           <div v-if="error">
-          <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
-            {{ error }}
-          </v-alert>
-          <upload-stderr v-if="stderr" :stderr="stderr" />
-
+            <v-alert v-if="error" class="mb-4" variant="tonal" type="error" density="compact">
+              {{ error }}
+            </v-alert>
+            <upload-stderr v-if="stderr" :stderr="stderr" />
           </div>
 
           <v-form v-model="valid" class="mt-2" fast-fail @submit="onSubmit">
@@ -185,8 +183,8 @@ watch(
             />
 
             <v-text-field
-              class="mt-4"
               v-model="name"
+              class="mt-4"
               :rules="nameRules"
               label="Analysis name"
               variant="outlined"
@@ -195,8 +193,8 @@ watch(
             />
 
             <v-autocomplete
-              class="mt-4"
               v-model="language"
+              class="mt-4"
               :items="languages"
               label="Programming language"
               item-title="name"
@@ -207,27 +205,16 @@ watch(
             />
 
             <p class="mt-4">
-              When you upload a dataset, it will be analyzed on our server.
-              Only you and the people you share the report with will be able
-              to view the analysis results.
+              When you upload a dataset, it will be analyzed on our server. Only you and the people you share the report
+              with will be able to view the analysis results.
             </p>
-            <v-checkbox
-              v-model="accept"
-              :rules="acceptRules"
-              label="I accept the above conditions."
-              color="primary"
-            />
+            <v-checkbox v-model="accept" :rules="acceptRules" label="I accept the above conditions." color="primary" />
           </v-form>
 
           <v-card-actions class="pa-0">
             <v-spacer />
 
-            <v-btn
-              color="primary"
-              elevation="0"
-              :disabled="!valid"
-              @click="onSubmit"
-            >
+            <v-btn color="primary" elevation="0" :disabled="!valid" @click="onSubmit">
               Analyze
               <v-icon end>mdi-folder-search-outline</v-icon>
             </v-btn>
@@ -250,13 +237,9 @@ watch(
         </v-window-item>
 
         <v-window-item :value="3">
-          <span v-if="reportActive?.status === 'queued'">
-            Waiting for analysis is to start...
-          </span>
+          <span v-if="reportActive?.status === 'queued'"> Waiting for analysis is to start... </span>
 
-          <span v-if="reportActive?.status === 'running'">
-            Running analysis...
-          </span>
+          <span v-if="reportActive?.status === 'running'"> Running analysis... </span>
 
           <v-progress-linear
             :color="reportActive?.status === 'queued' ? 'warning' : 'primary'"
@@ -271,12 +254,7 @@ watch(
           <v-card-actions class="mt-4 pa-0">
             <v-spacer />
 
-            <v-btn
-              color="error"
-              variant="text"
-              elevation="0"
-              @click="handleCancel"
-            >
+            <v-btn color="error" variant="text" elevation="0" @click="handleCancel">
               Cancel analysis
               <v-icon end>mdi-close</v-icon>
             </v-btn>
@@ -285,23 +263,12 @@ watch(
 
         <v-window-item :value="4">
           <template v-if="reportActive?.hasWarnings()">
-            <v-alert
-              type="warning"
-              border="start"
-              class="flex-grow-1 mb-2"
-              variant="tonal"
-            >
+            <v-alert type="warning" border="start" class="flex-grow-1 mb-2" variant="tonal">
               Your dataset has been analysed with warnings.
             </v-alert>
             <upload-stderr :stderr="reportActive.stderr!" />
           </template>
-          <v-alert
-            v-else
-            type="success"
-            border="start"
-            class="flex-grow-1"
-            variant="tonal"
-          >
+          <v-alert v-else type="success" border="start" class="flex-grow-1" variant="tonal">
             Your dataset has been analysed.
           </v-alert>
 
@@ -323,4 +290,3 @@ watch(
     </v-card-text>
   </v-card>
 </template>
-

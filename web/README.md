@@ -5,4 +5,3 @@ Dolos visualisation in your browser using. Please see the [@dodona/dolos](https:
 ### Development
 
 Please refer to [CONTRIBUTING.md](./CONTRIBUTING.md) for instructions on how to develop with the Dolos UI.
-

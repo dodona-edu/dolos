@@ -36,25 +36,23 @@ export default defineConfig((): UserConfig => {
     worker: {
       plugins: () => [
         // Comlink Plugin.
-        comlink()
+        comlink(),
       ],
     },
-    define: { "process.env": {} },
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),
       },
-      extensions: [".js", ".json", ".jsx", ".mjs", ".ts", ".tsx", ".vue"]
     },
     server: {
-      port: 8080
+      port: 8080,
     },
     preview: {
-      port: 8080
+      port: 8080,
     },
     build: {
-      target: "esnext"
-    }
+      target: "esnext",
+    },
   };
   return config;
 });

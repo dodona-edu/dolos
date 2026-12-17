@@ -39,7 +39,7 @@ export function createPair(
   leftFile: File,
   rightFile: File,
   similarity: number,
-  overrides: Partial<Pair> = {}
+  overrides: Partial<Pair> = {},
 ): Pair {
   return {
     id,

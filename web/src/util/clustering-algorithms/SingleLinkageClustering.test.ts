@@ -8,10 +8,7 @@ describe("singleLinkageCluster", () => {
 
   it("merges transitively connected files into one cluster", () => {
     // 1-2 and 2-3 connected => {1,2,3} one cluster; 4 isolated.
-    const pairs = [
-      createPair(1, files[0], files[1], 0.9),
-      createPair(2, files[1], files[2], 0.9),
-    ];
+    const pairs = [createPair(1, files[0], files[1], 0.9), createPair(2, files[1], files[2], 0.9)];
 
     const clusters = singleLinkageCluster(pairs, files, 0.5);
 
@@ -21,10 +18,7 @@ describe("singleLinkageCluster", () => {
   });
 
   it("keeps separate components in separate clusters", () => {
-    const pairs = [
-      createPair(1, files[0], files[1], 0.9),
-      createPair(2, files[2], files[3], 0.9),
-    ];
+    const pairs = [createPair(1, files[0], files[1], 0.9), createPair(2, files[2], files[3], 0.9)];
 
     const clusters = singleLinkageCluster(pairs, files, 0.5);
 

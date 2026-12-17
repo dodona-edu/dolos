@@ -1,0 +1,8 @@
+# Generated files
+dist/
+src/types/imports-components.d.ts
+
+# Playwright output and screenshot baselines
+test-results/
+playwright-report/
+tests/visual/**/*-snapshots/

@@ -39,7 +39,12 @@ type Route = {
 const ROUTES: Route[] = [
   { name: "01-overview", hash: "#/", ready: ".hero-title" },
   { name: "02-pairs", hash: "#/pairs" },
-  { name: "03-pair", hash: "#/pairs/48730", ready: ".monaco-editor", maxDiffPixelRatio: 0.05 },
+  {
+    name: "03-pair",
+    hash: "#/pairs/48730",
+    ready: ".monaco-editor",
+    maxDiffPixelRatio: 0.05,
+  },
   { name: "04-submissions", hash: "#/submissions" },
   { name: "05-submission", hash: "#/submissions/1" },
   { name: "06-graph", hash: "#/graph", canvas: true },
@@ -67,7 +72,7 @@ const ROUTES: Route[] = [
 /** Cheap rolling signature of the canvas pixels (strided for speed). */
 async function canvasSignature(page: Page): Promise<string> {
   return page.evaluate(() => {
-    const c = document.querySelector("canvas") as HTMLCanvasElement | null;
+    const c = document.querySelector("canvas");
     const ctx = c?.getContext("2d");
     if (!c || !ctx || c.width === 0) return "";
     const { data } = ctx.getImageData(0, 0, c.width, c.height);
@@ -80,12 +85,17 @@ async function canvasSignature(page: Page): Promise<string> {
 /** Polls until the canvas stops changing (force simulation settled). */
 async function waitForCanvasStable(page: Page): Promise<void> {
   let prev = "";
-  for (let i = 0; i < 40; i++) {
-    const sig = await canvasSignature(page);
-    if (sig && sig === prev) return;
-    prev = sig;
-    await page.waitForTimeout(500);
-  }
+  await expect
+    .poll(
+      async () => {
+        const sig = await canvasSignature(page);
+        const stable = sig !== "" && sig === prev;
+        prev = sig;
+        return stable;
+      },
+      { message: "canvas did not settle", intervals: [500], timeout: 20_000 },
+    )
+    .toBe(true);
 }
 
 async function gotoRoute(page: Page, route: Route): Promise<void> {
@@ -97,7 +107,7 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify(route.stubReport ?? {}),
-    })
+    }),
   );
 
   await page.goto(`/${route.hash}`);
@@ -119,8 +129,6 @@ async function gotoRoute(page: Page, route: Route): Promise<void> {
   if (route.canvas) {
     await waitForCanvasStable(page);
   }
-  // Final settle for late layout.
-  await page.waitForTimeout(1_000);
 }
 
 for (const route of ROUTES) {

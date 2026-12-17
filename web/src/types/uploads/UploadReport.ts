@@ -1,11 +1,26 @@
-import { UploadReportStatus } from "./UploadReportStatus";
+import { isRecord, optionalString } from "@/api/utils/json";
+import { isUploadReportStatus, UploadReportStatus } from "./UploadReportStatus";
+
+/**
+ * A report as the API returns it.
+ */
+export interface ReportResponse {
+  id: string;
+  name: string;
+  created_at: string;
+  status: UploadReportStatus;
+  url: string;
+  stderr: string | null;
+  error: string | null;
+  dataset?: { zipfile: string | null } | null;
+}
 
 type UploadReport = {
   name: string;
   date: string;
   status: UploadReportStatus;
   statusUrl: string;
-  response?: Record<string, any>;
+  response?: ReportResponse;
   stderr?: string;
 
   // Report ID is the ID of the report, as received from the server.
@@ -21,7 +36,6 @@ type UploadReport = {
   // Or is it an opened shared report.
   isFromSharing: boolean;
 };
-
 
 export class Report {
   readonly fromSharing: boolean;
@@ -50,18 +64,18 @@ export class Report {
     return this.status === "finished" && !!this.stderr?.trim();
   }
 
-  static fromResponse(response: Record<string, any>, slug?: string, fromSharing?: boolean): Report {
+  static fromResponse(response: ReportResponse, slug?: string, fromSharing?: boolean): Report {
     return new Report(
       response.id,
       response.name,
       response.created_at,
       response.status,
       response.url,
-      response.dataset?.zipfile,
-      response.stderr,
-      response.error,
+      response.dataset?.zipfile ?? undefined,
+      response.stderr ?? undefined,
+      response.error ?? undefined,
       slug,
-      fromSharing
+      fromSharing,
     );
   }
 
@@ -72,29 +86,42 @@ export class Report {
       report.date,
       report.status,
       `${import.meta.env.VITE_API_URL}/reports/${report.reportId}`,
-      report.response?.dataset?.zipfile,
+      report.response?.dataset?.zipfile ?? undefined,
       report.stderr,
       undefined,
       report.referenceId,
-      report.isFromSharing
+      report.isFromSharing,
     );
   }
 
   static arrayFromSerialized(serialized: string): Report[] {
-    return (JSON.parse(serialized) as Record<string, any>[])
-      .map(object =>
-        new Report(
-          object.id,
-          object.name,
-          object.date,
-          object.status,
-          object.url,
-          object.datasetURL,
-          object.stderr,
-          object.error,
-          object.slug,
-          object.fromSharing
-        )
-      );
+    const objects: unknown = JSON.parse(serialized);
+    if (!Array.isArray(objects)) {
+      return [];
+    }
+    return objects
+      .filter(isRecord)
+      .map((object) => Report.fromSerialized(object))
+      .filter((report) => report !== undefined);
+  }
+
+  // Returns undefined when the id or the status is missing or invalid.
+  private static fromSerialized(object: Record<string, unknown>): Report | undefined {
+    const { id, status } = object;
+    if (typeof id !== "string" || !isUploadReportStatus(status)) {
+      return undefined;
+    }
+    return new Report(
+      id,
+      optionalString(object.name) ?? "",
+      optionalString(object.date) ?? "",
+      status,
+      optionalString(object.url) ?? "",
+      optionalString(object.datasetURL),
+      optionalString(object.stderr),
+      optionalString(object.error),
+      optionalString(object.slug),
+      object.fromSharing === true,
+    );
   }
 }

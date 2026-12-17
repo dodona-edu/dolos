@@ -1,14 +1,11 @@
 <template>
   <ul v-if="Object.values(legend).length > 0" class="legend">
-    <li
-      v-for="legendDatum of Object.values(legendValue).sort()"
-      :key="legendDatum.name"
-    >
+    <li v-for="legendDatum of Object.values(legendValue).sort()" :key="legendDatum.name">
       <label>
         <input
+          v-model="legendDatum.selected"
           :disabled="readonly"
           type="checkbox"
-          v-model="legendDatum.selected"
           class="legend-checkbox"
           @change="onCheckChange"
         />
@@ -53,18 +50,18 @@ const onCheckChange = (): void => {
   li {
     display: block;
 
-  span.legend-color {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    border: 2px white solid;
-  }
+    span.legend-color {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      border: 2px white solid;
+    }
 
     input.legend-checkbox {
       display: none;
 
       &:not(:checked) {
-      & + .legend-label {
+        & + .legend-label {
           opacity: 0.3;
         }
       }

@@ -16,7 +16,7 @@ export function draw(context: CanvasRenderingContext2D, data: Data): void {
   context.translate(context.canvas.width / 2, context.canvas.height / 2);
 
   for (const group of data.groups) {
-    const color = whiten(group.color, data.selectedGroup == group ? 0.5 : .75);
+    const color = whiten(group.color, data.selectedGroup == group ? 0.5 : 0.75);
     if (group.hull.length > 0) {
       context.beginPath();
       context.moveTo(group.hull[0][0], group.hull[0][1]);

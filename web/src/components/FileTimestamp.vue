@@ -4,9 +4,9 @@
       {{ timeLong }}
     </span>
 
-    <v-tooltip location="top" v-else>
-      <template #activator="{ props }">
-        <span class="short-timestamp" v-bind="props">
+    <v-tooltip v-else location="top">
+      <template #activator="{ props: activatorProps }">
+        <span class="short-timestamp" v-bind="activatorProps">
           {{ timeShort }}
         </span>
       </template>
@@ -27,11 +27,12 @@ interface Props {
   long?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  file: undefined,
+  timestamp: undefined,
+});
 
-const timestamp = computed(
-  () => props.file?.extra?.timestamp ?? props.timestamp ?? new Date()
-);
+const timestamp = computed(() => props.file?.extra?.timestamp ?? props.timestamp ?? new Date());
 const timeShort = computed(() => formatShortDateTime(timestamp.value));
 const timeLong = computed(() => formatLongDateTime(timestamp.value));
 </script>

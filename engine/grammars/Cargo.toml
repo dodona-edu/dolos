@@ -46,7 +46,7 @@ lang-dart = ["dep:tree-sitter-dart"]
 lang-elixir = ["dep:tree-sitter-elixir"]
 lang-elm = ["dep:tree-sitter-elm"]
 lang-go = ["dep:tree-sitter-go"]
-lang-groovy = ["dep:tree-sitter-groovy"]
+lang-groovy = ["dep:dekobon-tree-sitter-groovy"]
 lang-haskell = ["dep:tree-sitter-haskell"]
 lang-java = ["dep:tree-sitter-java"]
 lang-javascript = ["dep:tree-sitter-javascript"]
@@ -66,7 +66,7 @@ lang-sql = ["dep:tree-sitter-sequel"]
 lang-swift = ["dep:tree-sitter-swift"]
 lang-tsx = ["dep:tree-sitter-typescript"]
 lang-typescript = ["dep:tree-sitter-typescript"]
-lang-verilog = ["dep:tree-sitter-verilog"]
+lang-verilog = ["dep:tree-sitter-systemverilog"]
 
 [dependencies]
 tree-sitter-language = "0.1.7"
@@ -80,7 +80,7 @@ tree-sitter-dart = { version = "0.3.0", optional = true }
 tree-sitter-elixir = { version = "0.3.5", optional = true }
 tree-sitter-elm = { version = "5.9.0", optional = true }
 tree-sitter-go = { version = "0.25.0", optional = true }
-tree-sitter-groovy = { version = "0.1.2", optional = true }
+dekobon-tree-sitter-groovy = { version = "0.7.0", optional = true }
 tree-sitter-haskell = { version = "0.24.1", optional = true }
 tree-sitter-java = { version = "0.23.5", optional = true }
 tree-sitter-javascript = { version = "0.25.0", optional = true }
@@ -99,7 +99,7 @@ tree-sitter-scala = { version = "0.26.0", optional = true }
 tree-sitter-sequel = { version = "0.3.11", optional = true }
 tree-sitter-swift = { version = "0.7.3", optional = true }
 tree-sitter-typescript = { version = "0.23.2", optional = true }
-tree-sitter-verilog = { version = "1.0.3", optional = true }
+tree-sitter-systemverilog = { version = "0.5.0", optional = true }
 
 [dev-dependencies]
 rstest = "0.29.0"

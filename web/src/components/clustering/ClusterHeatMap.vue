@@ -23,18 +23,15 @@ interface Props {
   width?: number;
 }
 
-const props = withDefaults(defineProps<Props>(), {});
+const props = withDefaults(defineProps<Props>(), {
+  height: 450,
+  width: undefined,
+});
 const router = useRouter();
 const { filesActiveById } = storeToRefs(useFileStore());
 const { cutoff, cutoffDebounced } = storeToRefs(useSettingsStore());
 const { pairsActiveList } = storeToRefs(usePairStore());
 const { clusterFiles } = useCluster(toRef(props, "cluster"));
-
-// List of selected files.
-const selectedFiles = shallowRef<File[]>([]);
-
-// Pair that is being hovered in the heatmap.
-const hoveredPair = shallowRef<Pair | null>(null);
 
 // Heatmap element & legend template ref.
 const heatmapElement = shallowRef<SVGSVGElement>();
@@ -49,26 +46,17 @@ const margin = {
 // Container size
 const size = useElementSize(heatmapElement);
 // Width & height
-const width = computed(() =>
-  Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right)
-);
-const height = computed(
-  () => (props.height ?? 450) - margin.top - margin.bottom
-);
+const width = computed(() => Math.max(0, (props.width ?? size.width.value) - margin.left - margin.right));
+const height = computed(() => props.height - margin.top - margin.bottom);
 
 // Heatmap D3
-const heatmap = d3
-  .create("svg")
-  .attr("width", width.value)
-  .attr("height", height.value);
+const heatmap = d3.create("svg").attr("width", width.value).attr("height", height.value);
 const heatmapContent = heatmap.append("g");
 const heatmapTooltip = useD3Tooltip({ relativeToMouse: true });
 
 // Heatmap legend D3
 const heatmapLegend = d3.create("svg").attr("width", 50).attr("height", 300);
-const heatmapLegendContent = heatmapLegend
-  .append("g")
-  .attr("transform", "rotate(-90) translate(-205, 0)");
+const heatmapLegendContent = heatmapLegend.append("g").attr("transform", "rotate(-90) translate(-205, 0)");
 
 // Nested pairs map
 const pairMap = computed(() => pairsAsNestedMap(pairsActiveList.value));
@@ -86,10 +74,7 @@ const draw = (): void => {
   heatmap
     .attr("width", width.value + margin.left + margin.right)
     .attr("height", height.value + margin.top + margin.bottom);
-  heatmapContent.attr(
-    "transform",
-    `translate(${margin.left}, ${margin.top / 2})`
-  );
+  heatmapContent.attr("transform", `translate(${margin.left}, ${margin.top / 2})`);
 
   // Clear the heatmap.
   heatmapContent.selectAll("*").remove();
@@ -108,22 +93,10 @@ const draw = (): void => {
     .padding(0.01);
   const xAxis = d3
     .axisBottom(xBand)
-    .tickFormat(
-      (d) =>
-        `${
-          filesActiveById.value[d].extra.fullName ??
-          filesActiveById.value[d].shortPath
-        }`
-    );
+    .tickFormat((d) => `${filesActiveById.value[d].extra.fullName ?? filesActiveById.value[d].shortPath}`);
   const yAxis = d3
     .axisLeft(yBand)
-    .tickFormat(
-      (d) =>
-        `${
-          filesActiveById.value[d].extra.fullName ??
-          filesActiveById.value[d].shortPath
-        }`
-    );
+    .tickFormat((d) => `${filesActiveById.value[d].extra.fullName ?? filesActiveById.value[d].shortPath}`);
 
   // Append the axes to the heatmap.
   heatmapContent
@@ -139,10 +112,7 @@ const draw = (): void => {
 
   // Setup the color scale & legend.
   const scale = ["#e6f2ff", "#1976D2"];
-  const colorScale = d3
-    .scaleLinear<string, number>()
-    .domain([cutoff.value, 1])
-    .range(scale);
+  const colorScale = d3.scaleLinear<string, number>().domain([cutoff.value, 1]).range(scale);
 
   const gradient = heatmapLegendContent
     .append("defs")
@@ -154,17 +124,9 @@ const draw = (): void => {
     .attr("y2", "0%")
     .attr("spreadMethod", "pad");
 
-  gradient
-    .append("stop")
-    .attr("offset", "0%")
-    .attr("stop-color", scale[0])
-    .attr("stop-opacity", 1);
+  gradient.append("stop").attr("offset", "0%").attr("stop-color", scale[0]).attr("stop-opacity", 1);
 
-  gradient
-    .append("stop")
-    .attr("offset", "100%")
-    .attr("stop-color", scale[1])
-    .attr("stop-opacity", 1);
+  gradient.append("stop").attr("offset", "100%").attr("stop-color", scale[1]).attr("stop-opacity", 1);
 
   heatmapLegendContent
     .append("rect")
@@ -174,18 +136,11 @@ const draw = (): void => {
     .attr("height", 25)
     .style("fill", "url(#gradient)");
 
-  const legendScale = d3
-    .scaleLinear()
-    .domain([cutoff.value, 1])
-    .range([0, 200]);
+  const legendScale = d3.scaleLinear().domain([cutoff.value, 1]).range([0, 200]);
 
   const legendAxis = d3.axisBottom(legendScale).tickValues([cutoff.value, 1]);
 
-  heatmapLegendContent
-    .append("g")
-    .attr("class", "legend axis")
-    .attr("transform", "translate(0, 30)")
-    .call(legendAxis);
+  heatmapLegendContent.append("g").attr("class", "legend axis").attr("transform", "translate(0, 30)").call(legendAxis);
 
   heatmapLegendContent
     .append("text")
@@ -208,14 +163,9 @@ const draw = (): void => {
     .attr("y", ([, second]) => yBand(second.id) || 0)
     .attr("width", xBand.bandwidth())
     .attr("height", yBand.bandwidth())
-    .attr(
-      "x-content",
-      ([first, second]) => getPair(first, second)?.similarity || 1
-    )
+    .attr("x-content", ([first, second]) => getPair(first, second)?.similarity || 1)
     .attr("class", "heatmap-tile")
-    .style("fill", ([first, second]) =>
-      colorScale(getPair(first, second)?.similarity || 1)
-    )
+    .style("fill", ([first, second]) => colorScale(getPair(first, second)?.similarity || 1))
     .on("click", onClick)
     .on("mouseover", onMouseOver)
     .on("mousemove", onMouseMove)
@@ -241,14 +191,12 @@ watch(width, () => draw());
 // When the user hovers over a square in the heatmap.
 const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", true);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", true);
   }
 
   const pair = getPair(first, second);
   if (!pair) return;
-
-  selectedFiles.value = [first, second];
-  hoveredPair.value = pair;
 
   // Show the tooltip
   heatmapTooltip.onMouseOver(
@@ -257,7 +205,7 @@ const onMouseOver = (e: MouseEvent, [first, second]: [File, File]): void => {
     <span>${first.extra.fullName ?? first.shortPath} &</span>
     <span>${second.extra.fullName ?? second.shortPath}</span>
     <span>(Similarity: ${(pair.similarity * 100).toFixed(0)}%)</span>
-  `
+  `,
   );
 };
 
@@ -269,11 +217,9 @@ const onMouseMove = (e: MouseEvent): void => {
 
 // When the user stops hovering over a square in the heatmap.
 const onMouseOut = (e: MouseEvent): void => {
-  selectedFiles.value = [];
-  hoveredPair.value = null;
-
   if (e.target) {
-    d3.select(e.target as any).classed("heatmap-tile--hover", false);
+    // The target of the event is the tile element.
+    d3.select(e.target as Element).classed("heatmap-tile--hover", false);
   }
 
   // Hide the tooltip
@@ -285,7 +231,7 @@ const onClick = (_: unknown, [first, second]: [File, File]): void => {
   const pair = getPair(first, second);
 
   if (pair) {
-    router.push({ name: "Pair", params: { pairId: String(pair.id) } });
+    void router.push({ name: "Pair", params: { pairId: String(pair.id) } });
   }
 };
 </script>

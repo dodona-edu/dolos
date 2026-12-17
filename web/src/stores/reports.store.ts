@@ -1,19 +1,18 @@
-import {Report} from "@/types/uploads/UploadReport";
-import {useLocalStorage} from "@vueuse/core";
-import {defineStore} from "pinia";
-import {computed, onMounted, ref, shallowRef} from "vue";
-import {useRoute} from "vue-router";
+import { Report, ReportResponse } from "@/types/uploads/UploadReport";
+import { useLocalStorage } from "@vueuse/core";
+import { defineStore } from "pinia";
+import { computed, onMounted, ref, shallowRef } from "vue";
+import { useRoute } from "vue-router";
 import slugify from "slugify";
 import axios from "axios";
-
 
 export const useReportsStore = defineStore("reports", () => {
   // List of uploaded reports in localstorage.
   const reports = useLocalStorage<Report[]>("dolos:reports", [], {
     serializer: {
-      read: (v: any) => Report.arrayFromSerialized(v),
-      write: (v: any) => JSON.stringify(v),
-    }
+      read: (v: string) => Report.arrayFromSerialized(v),
+      write: (v: Report[]) => JSON.stringify(v),
+    },
   });
 
   function findNextSlug(name: string) {
@@ -22,8 +21,8 @@ export const useReportsStore = defineStore("reports", () => {
 
     let i = 1;
     while (reports.value.find((r) => r.slug === slug)) {
-        i += 1;
-        slug = `${base}-${i}`;
+      i += 1;
+      slug = `${base}-${i}`;
     }
 
     return slug;
@@ -37,23 +36,38 @@ export const useReportsStore = defineStore("reports", () => {
   function startPolling(report: Report) {
     polling.value.set(report.id, 0);
     if (pollingInterval.value == null) {
-      pollingInterval.value = setInterval(poll, POLLING_INTERVAL_MS);
+      // poll() handles its own errors.
+      pollingInterval.value = setInterval(() => void poll(), POLLING_INTERVAL_MS);
     }
   }
 
   async function poll() {
     for (const [reportId, retries] of polling.value.entries()) {
-      const report = await reloadReport(reportId);
-      if (!report.hasFinalStatus() && retries < MAX_POLLS) {
-        polling.value.set(reportId, retries + 1);
-      } else {
+      try {
+        const report = await reloadReport(reportId);
+        if (!report.hasFinalStatus() && retries < MAX_POLLS) {
+          polling.value.set(reportId, retries + 1);
+        } else {
+          polling.value.delete(reportId);
+        }
+      } catch (error) {
         polling.value.delete(reportId);
+        markApiError(reportId, error);
       }
     }
     if (polling.value.size == 0 && pollingInterval.value != null) {
       clearInterval(pollingInterval.value);
       pollingInterval.value = null;
     }
+  }
+
+  // Mark the report as failed after a failed status request.
+  function markApiError(reportId: string, error: unknown) {
+    const report = getReportById(reportId);
+    if (report) {
+      report.status = "api_error";
+    }
+    console.error(error);
   }
 
   // Upload a new report
@@ -65,10 +79,7 @@ export const useReportsStore = defineStore("reports", () => {
       data.append("dataset[programming_language]", language);
     }
 
-    const response = await axios.post(
-      `${import.meta.env.VITE_API_URL}/reports`,
-      data
-    );
+    const response = await axios.post<ReportResponse>(`${import.meta.env.VITE_API_URL}/reports`, data);
 
     if (response.status !== 201) {
       throw new Error(`HTTP error while uploading report: ${response.statusText}`);
@@ -85,11 +96,11 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function addReportFromShared(reportId: string): Promise<Report> {
     const url = getReportUrlById(reportId);
-    const response = await axios.get(url);
+    const response = await axios.get<ReportResponse>(url);
     if (response.status !== 200) {
       throw new Error(`HTTP error while fetching shared report: ${response.statusText}`);
     }
-    const slug = findNextSlug(response.data["name"]);
+    const slug = findNextSlug(response.data.name);
     const report = Report.fromResponse(response.data, slug, true);
     reports.value.push(report);
     return report;
@@ -97,7 +108,7 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function reloadReport(reportId: string): Promise<Report> {
     const url = getReportUrlById(reportId);
-    const response = await axios.get(url);
+    const response = await axios.get<ReportResponse>(url);
 
     const existing = reports.value.findIndex((r) => r.id === reportId);
     if (existing === -1) {
@@ -157,6 +168,7 @@ export const useReportsStore = defineStore("reports", () => {
 
   // Delete a report by reportId.
   function deleteReportById(reportId: string) {
+    polling.value.delete(reportId);
     reports.value = reports.value.filter((r) => r.id !== reportId);
   }
 
@@ -167,9 +179,13 @@ export const useReportsStore = defineStore("reports", () => {
 
   async function reloadAllReports() {
     for (const report of reports.value) {
-      await reloadReport(report.id);
+      try {
+        await reloadReport(report.id);
+      } catch (error) {
+        markApiError(report.id, error);
+      }
     }
-    const pending = reports.value.filter(report => !report.hasFinalStatus());
+    const pending = reports.value.filter((report) => !report.hasFinalStatus());
     for (const report of pending) {
       startPolling(report);
     }

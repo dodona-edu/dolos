@@ -1,8 +1,6 @@
 <template>
   <span>
-    <span v-if="text" class="similarity-value" :class="`text-${color}`">
-      {{ value }}%
-    </span>
+    <span v-if="text" class="similarity-value" :class="`text-${color}`"> {{ value }}% </span>
 
     <v-progress-linear
       v-else-if="progress"
@@ -14,13 +12,7 @@
       <strong :class="textClasses"> {{ value }}% </strong>
     </v-progress-linear>
 
-    <v-progress-circular
-      v-else
-      :size="props.size"
-      :width="3"
-      :model-value="value"
-      :color="color"
-    >
+    <v-progress-circular v-else :size="props.size" :width="3" :model-value="value" :color="color">
       <span class="similarity-value"> {{ value }}% </span>
     </v-progress-circular>
   </span>

@@ -37,9 +37,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
     trace: "retain-on-failure",
   },
-  projects: [
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
-  ],
+  projects: [{ name: "firefox", use: { ...devices["Desktop Firefox"] } }],
   webServer: {
     // Serve a production build rather than the dev server: the bundle is fully
     // compiled and static, so routes paint immediately (no on-demand Vite

@@ -1,12 +1,8 @@
 <template>
-  <v-navigation-drawer
-    v-model="drawer"
-    :rail="display.lgAndUp.value"
-    :expand-on-hover="display.lgAndUp.value"
-  >
+  <v-navigation-drawer v-model="drawer" :rail="display.lgAndUp.value" :expand-on-hover="display.lgAndUp.value">
     <template v-if="props.variant === 'analysis'">
       <v-list v-if="isServer" nav density="compact">
-        <v-list-item  :to="{ name: 'Upload' }" target="_blank" link exact>
+        <v-list-item :to="{ name: 'Upload' }" target="_blank" link exact>
           <template #prepend>
             <v-icon>mdi-chevron-left</v-icon>
           </template>
@@ -88,11 +84,7 @@
       <v-divider />
 
       <v-list nav density="compact">
-        <v-list-item
-          href="https://github.com/dodona-edu/dolos"
-          target="_blank"
-          link
-        >
+        <v-list-item href="https://github.com/dodona-edu/dolos" target="_blank" link>
           <template #prepend>
             <v-icon>mdi-github</v-icon>
           </template>
@@ -117,11 +109,7 @@
       <v-divider />
 
       <v-list nav density="compact">
-        <v-list-item
-          href="https://github.com/dodona-edu/dolos/releases/"
-          target="_blank"
-          link
-        >
+        <v-list-item href="https://github.com/dodona-edu/dolos/releases/" target="_blank" link>
           <template #prepend>
             <v-icon>mdi-tag-outline</v-icon>
           </template>

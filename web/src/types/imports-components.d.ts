@@ -11,7 +11,8 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Breadcrumbs: typeof import('./../components/Breadcrumbs.vue')['default']
+    AppBreadcrumbs: typeof import('./../components/AppBreadcrumbs.vue')['default']
+    AppSnackbar: typeof import('./../components/util/snackbar/AppSnackbar.vue')['default']
     ClusterHeatMap: typeof import('./../components/clustering/ClusterHeatMap.vue')['default']
     ClustersTable: typeof import('./../components/clustering/ClustersTable.vue')['default']
     ClusterTags: typeof import('./../components/clustering/ClusterTags.vue')['default']
@@ -20,7 +21,6 @@ declare module 'vue' {
     FileTimestamp: typeof import('./../components/FileTimestamp.vue')['default']
     GraphCanvas: typeof import('./../components/graph/GraphCanvas.vue')['default']
     GraphElementList: typeof import('./../components/graph/GraphElementList.vue')['default']
-    GraphElementListCard: typeof import('./../components/graph/GraphElementListCard.vue')['default']
     GraphLegend: typeof import('./../components/graph/GraphLegend.vue')['default']
     GraphSelectedInfo: typeof import('./../components/graph/GraphSelectedInfo.vue')['default']
     InfoDot: typeof import('./../components/InfoDot.vue')['default']
@@ -42,15 +42,11 @@ declare module 'vue' {
     SimilarityDisplay: typeof import('./../components/SimilarityDisplay.vue')['default']
     SimilarityHistogram: typeof import('./../components/SimilarityHistogram.vue')['default']
     SimilaritySetting: typeof import('./../components/settings/SimilaritySetting.vue')['default']
-    Snackbar: typeof import('./../components/util/snackbar/Snackbar.vue')['default']
-    SubmissionCard: typeof import('./../components/submission/SubmissionCard.vue')['default']
     SubmissionCode: typeof import('./../components/submission/SubmissionCode.vue')['default']
     SubmissionHistogram: typeof import('./../components/submission/SubmissionHistogram.vue')['default']
     SubmissionsPairsTable: typeof import('./../components/submission/SubmissionsPairsTable.vue')['default']
     SubmissionsTable: typeof import('./../components/submission/SubmissionsTable.vue')['default']
-    SurveyAlert: typeof import('./../components/SurveyAlert.vue')['default']
     UploadFormCard: typeof import('./../components/upload/UploadFormCard.vue')['default']
-    UploadInput: typeof import('./../components/upload/UploadInput.vue')['default']
     UploadsTable: typeof import('./../components/upload/UploadsTable.vue')['default']
     UploadsTableDeleteDialog: typeof import('./../components/upload/UploadsTableDeleteDialog.vue')['default']
     UploadsTableInfoDialog: typeof import('./../components/upload/UploadsTableInfoDialog.vue')['default']
