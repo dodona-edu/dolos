@@ -25,10 +25,6 @@ jobs:
         with:
           ignore-scripts: "true"
 
-      - name: Build core 🔧
-        working-directory: core
-        run: npm run build
-
       - name: Build web 🔧
         working-directory: web
         run: npm run build
@@ -67,11 +63,6 @@ jobs:
         with:
           ignore-scripts: "true"
 
-      # The type-aware lint rules need the types of @dodona/dolos-core.
-      - name: Build core 🔧
-        working-directory: core
-        run: npm run build
-
       - name: Lint 📏
         working-directory: web
         run: npm run lint
@@ -96,10 +87,6 @@ jobs:
         with:
           ignore-scripts: "true"
 
-      - name: Build core 🔧
-        working-directory: core
-        run: npm run build
-
       - name: Test 🧪
         working-directory: web
         run: npm run test
@@ -115,10 +102,6 @@ jobs:
         uses: ./.github/actions/setup-node-deps
         with:
           ignore-scripts: "true"
-
-      - name: Build core 🔧
-        working-directory: core
-        run: npm run build
 
       # Runs the tests in the Playwright Docker image that matches @playwright/test.
       - name: Visual regression tests 📸

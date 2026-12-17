@@ -1,5 +1,6 @@
 import { names, animals, uniqueNamesGenerator } from "unique-names-generator";
-import { File, Label, Legend, Selection } from "@/api/models";
+import { DateTime } from "luxon";
+import { AnalysisData, File, Interval, Label, Legend, Region } from "@/api/models";
 import { commonFilenamePrefix } from "@/api/utils/file";
 import { isRecord, optionalString, parseJsonArray } from "@/api/utils/json";
 
@@ -39,51 +40,59 @@ export interface FileRow {
   id: string;
   path: string;
   content: string;
-  ast: string;
-  mapping: string;
-  amountOfKgrams?: string;
-  ignored?: string;
-  extra?: string;
+  fingerprints?: string;
+  fingerprintRegions?: string;
+  ignoredIntervals?: string;
+  info?: string;
 }
 
-/**
- * The fields of the `extra` column of `files.csv` that the web app reads.
- */
-interface FileExtra {
-  createdAt?: string;
-  fullName?: string;
-  labels?: string;
+function isNumber(value: unknown): value is number {
+  return typeof value === "number";
 }
 
-function parseExtra(json: string): FileExtra {
-  const extra: unknown = JSON.parse(json);
-  if (!isRecord(extra)) {
-    return {};
-  }
+function isRegion(value: unknown): value is Region {
+  return Array.isArray(value) && value.length === 4 && value.every(isNumber);
+}
+
+function isInterval(value: unknown): value is Interval {
+  return Array.isArray(value) && value.length === 2 && value.every(isNumber);
+}
+
+// Parse the analysis data columns of a row of `files.csv`.
+// The columns are empty when the report has no analysis data.
+function parseAnalysisData(row: FileRow): AnalysisData | undefined {
+  if (!row.fingerprints) return undefined;
   return {
-    createdAt: optionalString(extra.createdAt),
-    fullName: optionalString(extra.fullName),
-    labels: optionalString(extra.labels),
+    fingerprints: parseJsonArray(row.fingerprints, isNumber),
+    regions: parseJsonArray(row.fingerprintRegions ?? "[]", isRegion),
+    ignored: parseJsonArray(row.ignoredIntervals ?? "[]", isInterval),
   };
 }
 
-function isString(value: unknown): value is string {
-  return typeof value === "string";
+// Parse a `created_at` value with the JavaScript date parser, as Dolos 2 did.
+// The Dodona format `2019-07-23 17:12:33 +0200` is also parsed in browsers whose date parser rejects it.
+function parseTimestamp(value: string | undefined): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  if (!isNaN(date.getTime())) return date;
+  const dodona = DateTime.fromFormat(value, "yyyy-MM-dd HH:mm:ss ZZZ", { setZone: true });
+  return dodona.isValid ? dodona.toJSDate() : undefined;
 }
 
-function isSelection(value: unknown): value is Selection {
-  return (
-    isRecord(value) &&
-    typeof value.startRow === "number" &&
-    typeof value.startCol === "number" &&
-    typeof value.endRow === "number" &&
-    typeof value.endCol === "number"
-  );
+// Parse the name, the label and the timestamp from the `info` JSON column of a row of `files.csv`.
+// A value is undefined when the column is empty or absent, or when it has no such key.
+function parseExtra(row: FileRow): File["extra"] {
+  const info: unknown = JSON.parse(row.info || "{}");
+  if (!isRecord(info)) return {};
+  return {
+    fullName: optionalString(info.full_name) || undefined,
+    labels: optionalString(info.labels) || undefined,
+    timestamp: parseTimestamp(optionalString(info.created_at)),
+  };
 }
 
 export interface ParseFilesResult {
   files: File[];
-  ignoredFile?: File;
   labels: Legend;
   hasLabels: boolean;
   hasUnlabeled: boolean;
@@ -92,30 +101,29 @@ export interface ParseFilesResult {
 
 export function parseFiles(fileData: FileRow[]): ParseFilesResult {
   const randomName = (): string => uniqueNamesGenerator({ dictionaries: [names], length: 1 });
-  const randomLabel = (): string =>
-    uniqueNamesGenerator({
-      dictionaries: [animals],
-      style: "capital",
-      length: 1,
-    });
+  const randomLabel = (): string => uniqueNamesGenerator({ dictionaries: [animals], style: "capital", length: 1 });
 
   const timeOffset = Math.random() * 1000 * 60 * 60 * 24 * 20;
 
   const files: File[] = [];
   const labels: Legend = {};
-  let ignoredFile: File | undefined;
   let hasLabels = false;
   let hasUnlabeled = false;
   let hasTimestamps = false;
 
   for (const row of fileData) {
     const ext = row.path.split(".").pop() ?? "";
-    const extra = parseExtra(row.extra || "{}");
-    const timestamp = extra.createdAt ? new Date(extra.createdAt) : undefined;
-    hasTimestamps = hasTimestamps || !!timestamp;
-    const ast = parseJsonArray(row.ast, isString);
+    const extra = parseExtra(row);
+    hasTimestamps = hasTimestamps || !!extra.timestamp;
+    const analysisData = parseAnalysisData(row);
+    const file = {
+      id: parseInt(row.id),
+      path: row.path,
+      content: row.content,
+      analysisData,
+      extra,
+    } as File;
 
-    let label: Label;
     if (extra.labels) {
       hasLabels = true;
       if (!labels[extra.labels]) {
@@ -127,46 +135,29 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
           pseudoLabel: "",
         };
       }
-      label = labels[extra.labels];
+      file.label = labels[extra.labels];
     } else {
       hasUnlabeled = true;
-      label = DEFAULT_LABEL;
+      file.label = DEFAULT_LABEL;
     }
 
     const pseudoName = randomName();
     const pseudoPath = `${pseudoName}.${ext}`;
-    const file: File = {
-      id: Number(row.id),
+    file.pseudo = {
+      path: pseudoPath,
+      shortPath: pseudoPath,
+      fullName: pseudoName,
+      timestamp: extra.timestamp ? new Date(extra.timestamp.getTime() - timeOffset) : undefined,
+    };
+    file.original = {
       path: row.path,
       shortPath: "",
-      content: row.content,
-      astAndMappingLoaded: true,
-      ast,
-      mapping: parseJsonArray(row.mapping, isSelection),
-      amountOfKgrams: row.amountOfKgrams ? Number(row.amountOfKgrams) : ast.length,
-      ignored: row.ignored === "true",
-      label,
-      extra: { timestamp, fullName: extra.fullName, labels: extra.labels },
-      pseudo: {
-        path: pseudoPath,
-        shortPath: pseudoPath,
-        fullName: pseudoName,
-        timestamp: timestamp ? new Date(timestamp.getTime() - timeOffset) : undefined,
-      },
-      original: {
-        path: row.path,
-        shortPath: "",
-        fullName: extra.fullName,
-        timestamp,
-        labels: extra.labels,
-      },
+      fullName: extra.fullName,
+      timestamp: extra.timestamp,
+      labels: extra.labels,
     };
 
-    if (!file.ignored) {
-      files[file.id] = file;
-    } else {
-      ignoredFile = file;
-    }
+    files[file.id] = file;
   }
 
   const commonPath = commonFilenamePrefix(Object.values(files));
@@ -186,5 +177,5 @@ export function parseFiles(fileData: FileRow[]): ParseFilesResult {
     labels[DEFAULT_LABEL.name] = DEFAULT_LABEL;
   }
 
-  return { files, ignoredFile, labels, hasLabels, hasUnlabeled, hasTimestamps };
+  return { files, labels, hasLabels, hasUnlabeled, hasTimestamps };
 }
