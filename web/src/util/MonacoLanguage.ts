@@ -8,6 +8,5 @@ const MONACO_IDS: Partial<Record<string, string>> = {
  * Returns the Monaco language id for the language of the report metadata, ignoring case.
  */
 export function monacoLanguage(language: string): string {
-  const id = language.toLowerCase();
-  return MONACO_IDS[id] ?? id;
+  return MONACO_IDS[language.toLowerCase()] ?? language.toLowerCase();
 }
