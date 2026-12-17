@@ -3,4 +3,4 @@ mod terminal;
 mod view;
 mod web;
 
-pub use view::show;
+pub use view::{check, show};

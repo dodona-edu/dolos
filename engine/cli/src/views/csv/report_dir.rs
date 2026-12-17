@@ -1,5 +1,6 @@
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result, anyhow};
 use dolos::Metadata;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 /// A created, empty directory that holds the files of one report.
@@ -18,15 +19,27 @@ impl ReportDirectory {
     /// Fails when the directory already exists or cannot be created.
     pub fn create(destination: Option<PathBuf>, metadata: &Metadata) -> Result<Self> {
         let path = destination.unwrap_or_else(|| PathBuf::from(default_name(metadata)));
-        if path.exists() {
-            bail!(
-                "directory '{}' already exists; choose another --output-destination",
-                path.display()
-            );
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)
+                .with_context(|| format!("could not create directory '{}'", parent.display()))?;
         }
-        std::fs::create_dir_all(&path)
-            .with_context(|| format!("could not create directory '{}'", path.display()))?;
-        Ok(Self { path })
+        match std::fs::create_dir(&path) {
+            Ok(()) => Ok(Self { path }),
+            Err(e) if e.kind() == ErrorKind::AlreadyExists => Err(already_exists(&path)),
+            Err(e) => {
+                Err(e).with_context(|| format!("could not create directory '{}'", path.display()))
+            }
+        }
+    }
+
+    /// Return an error if `path` already exists.
+    ///
+    /// [`ReportDirectory::create`] checks this again when it creates the directory.
+    pub fn check_absent(path: &Path) -> Result<()> {
+        if path.exists() {
+            return Err(already_exists(path));
+        }
+        Ok(())
     }
 
     pub fn path(&self) -> &Path {
@@ -37,6 +50,14 @@ impl ReportDirectory {
     pub fn file(&self, file_name: &str) -> PathBuf {
         self.path.join(file_name)
     }
+}
+
+/// The error for a report directory that already exists.
+fn already_exists(path: &Path) -> anyhow::Error {
+    anyhow!(
+        "directory '{}' already exists; choose another --output-destination",
+        path.display()
+    )
 }
 
 /// Build the default directory name for a report.

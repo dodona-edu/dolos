@@ -274,17 +274,20 @@ fn csv_output_without_destination_creates_a_report_directory() {
     assert!(report_dir.join("fragments.csv").exists());
 }
 
-#[test]
-fn csv_output_rejects_an_existing_directory() {
+#[rstest]
+#[case::csv("csv")]
+#[case::web("web")]
+fn an_existing_destination_fails_before_the_analysis(#[case] format: &str) {
     let tmp = TempDir::new().unwrap();
-    // The destination already exists, so the run must fail.
-    dolos_run(
-        &[SAMPLE1, SAMPLE2],
-        &["-f", "csv", "-o", tmp.path().to_str().unwrap()],
-    )
-    .assert()
-    .failure()
-    .stderr(predicate::str::contains("already exists"));
+    let destination = tmp.path().to_str().unwrap();
+
+    // No step is printed: the run stops before it reads the files.
+    dolos_run(&[SAMPLE1, SAMPLE2], &["-f", format, "-o", destination])
+        .assert()
+        .code(1)
+        .stderr(format!(
+            "error: directory '{destination}' already exists; choose another --output-destination\n"
+        ));
 }
 
 #[test]
