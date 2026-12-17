@@ -45,7 +45,6 @@ class AnalyzeDatasetJob < ApplicationJob
   end
 
   def execute(zipfile_path)
-    # User values use the `--option=value` form, so the CLI does not read a value that starts with `-` as an option.
     cmd = [
       '-q',
       'run',
