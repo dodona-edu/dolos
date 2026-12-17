@@ -35,19 +35,21 @@ impl Source {
                 "need at least 2 files to compare",
             ));
         }
-        let detected = language.is_none();
-        let language = match language {
+        let selected_language = match language {
             Some(language) => language,
             None => input.detect_language()?,
         };
 
         let name = input.name.clone();
-        let files = input.read_files(language, "file");
+        let files = input.read_files(selected_language, "file");
         if files.len() < 2 {
-            let message = if detected {
+            let message = if language.is_none() {
                 "the input has no 2 files with the same language".to_owned()
             } else {
-                format!("need at least 2 {} files to compare", language.name())
+                format!(
+                    "need at least 2 {} files to compare",
+                    selected_language.name()
+                )
             };
             return Err(Error::new(ErrorKind::InvalidInput, message));
         }
@@ -56,7 +58,7 @@ impl Source {
             let paths: Vec<PathBuf> = files.iter().map(|f| f.relative_path.clone()).collect();
             resolve::files_name(&paths)
         });
-        Ok(Self { name, files, language })
+        Ok(Self { name, files, language: selected_language })
     }
 }
 
