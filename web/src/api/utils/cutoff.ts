@@ -1,7 +1,7 @@
 import { Pair } from "@/api/models";
 
 /** Similarity threshold used when no threshold can be guessed from the pairs. */
-export const DEFAULT_SIMILARITY_THRESHOLD = 0.75;
+export const DEFAULT_SIMILARITY_THRESHOLD = 0.8;
 
 /**
  * Count the pairs in (overlapping) bins of similarity 'step'.
