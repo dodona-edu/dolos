@@ -56,7 +56,7 @@ onMounted(async () => {
   <div>
     <template v-if="error">
       <page-error :error="error" />
-      <upload-stderr v-if="stderr" class="mt-4" :stderr="stderr" />
+      <upload-stderr v-if="stderr" class="mt-4 mx-auto" max-width="800" :stderr="stderr" />
     </template>
     <page-loading v-else :text="task" />
   </div>
