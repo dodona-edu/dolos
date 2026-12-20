@@ -68,6 +68,25 @@ jobs:
           workspaces: engine
       - run: cargo test --verbose --features all-languages
 
+  web:
+    name: "Engine ⚙️ - web feature 🌐"
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      # The feature `web` embeds `cli/web-dist/`. A stub replaces the built frontend.
+      - name: Create a stub web-dist
+        run: |
+          mkdir -p cli/web-dist/assets
+          echo '<!doctype html><title>Dolos</title>' > cli/web-dist/index.html
+          echo 'export {};' > cli/web-dist/assets/index.js
+      - run: cargo clippy -p dolos-cli --features web --all-targets -- -D warnings
+      - run: cargo test -p dolos-cli --features web
+
   wasm:
     name: "Engine ⚙️ - wasm 🕸"
     needs: build
