@@ -28,12 +28,12 @@
   "devDependencies": {
     "@ava/typescript": "7.0.0",
     "@types/d3-dsv": "3.0.7",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "ava": "^8.6.0",
-    "typescript-eslint": "^8.74.0" ,
-    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.76.0" ,
+    "eslint": "^10.17.0",
     "@eslint/js": "^10.0.1",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "@dodona/dolos-parsers": "1.5.0",
