@@ -218,12 +218,16 @@ export class FingerprintIndex {
     return new Pair(entry1, entry2);
   }
 
-  public allPairs(sortBy?: string): Array<Pair> {
+  public allPairs(sortBy?: string, minSimilarity?: number): Array<Pair> {
     const pairs = [];
     const entries = Array.from(this.files.values());
     for (let i = 0; i < entries.length; i++) {
       for (let j = i + 1; j < entries.length; j++) {
-        pairs.push(new Pair(entries[i], entries[j]));
+        const new_pair = new Pair(entries[i], entries[j]);
+        if (minSimilarity && new_pair.similarity < minSimilarity) {
+          continue;
+        }
+        pairs.push(new_pair);
       }
     }
 
