@@ -36,7 +36,7 @@ export class Report {
 
   public allPairs(): Array<Pair> {
     if (this.pairs.length === 0) {
-      this.pairs = this.index.allPairs(this.options.sortBy);
+      this.pairs = this.index.allPairs(this.options.sortBy, this.options.minSimilarity);
     }
     return this.pairs;
   }
